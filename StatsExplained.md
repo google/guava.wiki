@@ -147,7 +147,7 @@ double yIntercept = bestFit.transform(0);
 double estimateXWhenYEquals5 = bestFit.inverse().transform(5);
 ```
 
-<a name="link"></a>
+<a name="links"></a>
 ## Links to classes used in these examples
 
 *   [`Arrays`]
