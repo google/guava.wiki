@@ -11,7 +11,7 @@ This package contains a variety of mathematical utilities.
     that are less *mathematical* in nature might instead be found in
     `com.google.common.primitives` classes like [`Ints`].
 *   A variety of statistical calculations (mean, median, etc.) are provided, for
-    both single and paired data sets. Start by reading this [overview](stats.md)
+    both single and paired data sets. Start by reading this [overview][Stats]
     rather than just browsing Javadoc.
 *   [`LinearTransformation`] represents a linear conversion between `double`
     values of the form `y = mx + b`; for example, a conversion between feet and
@@ -136,6 +136,7 @@ a few useful methods to [`DoubleMath`].
 [`DoubleMath`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/DoubleMath.html
 [`IntMath`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/IntMath.html
 [`Ints`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/primitives/Ints.html
+[Stats]: StatsExplained
 [`LinearTransformation`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/LinearTransformation.html
 [`LongMath`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/LongMath.html
 [`IntMath.checkedAdd`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/IntMath.html#checkedAdd-int-int-
