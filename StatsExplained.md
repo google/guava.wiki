@@ -14,7 +14,8 @@ variations may be accepted; check Javadoc for full details.)
 Links to named classes are given at the [bottom](#links) of the page.
 
 
-## Mean (only) of existing values {#mean}
+<a name="mean"></a>
+## Mean (only) of existing values
 
 ```java
 double mean = Stats.meanOf(values);
@@ -22,7 +23,8 @@ double mean = Stats.meanOf(values);
 double mean = doubleStream.average().getAsDouble();
 ```
 
-## Maximum (only) of existing values {#max}
+<a name="max"></a>
+## Maximum (only) of existing values
 
 ```java
 double max = doubleStream.max().getAsDouble();
@@ -36,7 +38,8 @@ double max = Collections.max(collectionOfDouble);
 double max = Ordering.natural().max(iterableOfDouble);
 ```
 
-## Sum (only) of existing values {#sum}
+<a name="sum"></a>
+## Sum (only) of existing values
 
 ```java
 double sum = doubleStream.sum();
@@ -46,7 +49,8 @@ double sum = Arrays.stream(doubleArray).sum();
 double sum = Stats.of(values).sum();
 ```
 
-## Both mean and maximum of existing values {#mean_max}
+<a name="mean_max"></a>
+## Both mean and maximum of existing values
 
 ```java
 DoubleSummaryStatistics stats = doubleStream.summaryStatistics();
@@ -58,7 +62,8 @@ double mean = stats.mean();
 double max = stats.max();
 ```
 
-## Standard deviation of existing values {#stddev}
+<a name="stddev"></a>
+## Standard deviation of existing values
 
 Choose between `populationStandardDeviation` and `sampleStandardDeviation`; see
 the Javadoc of these methods to understand the difference.
@@ -67,7 +72,8 @@ the Javadoc of these methods to understand the difference.
 double stddev = Stats.of(values).populationStandardDeviation();
 ```
 
-## Mean and sample standard deviation of incoming values {#accumulate}
+<a name="accumulate"></a>
+## Mean and sample standard deviation of incoming values
 
 This approach is useful when you don't want to store up all the values in
 advance. Instead, create an "acccumulator", and as you get the values you can
@@ -87,19 +93,22 @@ double stddev = accum.sampleStandardDeviation();
 // or use accum.snapshot() to get an immutable Stats instance
 ```
 
-## Median (only) of existing values {#median}
+<a name="median"></a>
+## Median (only) of existing values
 
 ```java
 double median = Quantiles.median().compute(values);
 ```
 
-## 95th percentile of existing values {#percentile}
+<a name="percentile"></a>
+## 95th percentile of existing values
 
 ```java
 double percentile95 = Quantiles.percentiles().index(95).compute(values);
 ```
 
-## Find the 90th, 99th, and 99.9th percentile {#percentiles}
+<a name="percentiles"></a>
+## Find the 90th, 99th, and 99.9th percentile
 
 ```java
 Map<Integer, Double> largeValues =
@@ -107,7 +116,8 @@ Map<Integer, Double> largeValues =
 double p99 = largeValues.get(990); // for example
 ```
 
-## Find the statistical correlation between two sets of values {#correlation}
+<a name="correlation"></a>
+## Find the statistical correlation between two sets of values
 
 ```java
 PairedStatsAccumulator accum = new PairedStatsAccumulator();
@@ -120,7 +130,8 @@ for (...) {
 double correl = accum.pearsonsCorrelationCoefficient();
 ```
 
-## Find a linear approximation for a set of ordered pairs {#linear}
+<a name="linear"></a>
+## Find a linear approximation for a set of ordered pairs
 
 ```java
 PairedStatsAccumulator accum = new PairedStatsAccumulator();
@@ -136,7 +147,8 @@ double yIntercept = bestFit.transform(0);
 double estimateXWhenYEquals5 = bestFit.inverse().transform(5);
 ```
 
-## Links to classes used in these examples {#link}
+<a name="link"></a>
+## Links to classes used in these examples
 
 *   [`Arrays`]
 *   [`Collections`]
