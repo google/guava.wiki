@@ -42,10 +42,10 @@ to open a new stream to, such as a `File` or `URL`. Sources are readable, while
 sinks are writable. Additionally, sources and sinks are broken down according to
 whether you are dealing with `byte` or `char` data.
 
-            | **Bytes**      | **Chars**
-:---------- | :------------- | :-------------
-**Reading** | [`ByteSource`] | [`CharSource`]
-**Writing** | [`ByteSink`]   | [`CharSink`]
+**Operations** | **Bytes**      | **Chars**
+:------------- | :------------- | :-------------
+**Reading**    | [`ByteSource`] | [`CharSource`]
+**Writing**    | [`ByteSink`]   | [`CharSink`]
 
 The advantage of these APIs is that they provide a common set of operations.
 Once you've wrapped your data source as a `ByteSource`, for example, you get the

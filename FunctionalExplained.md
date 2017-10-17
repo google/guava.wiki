@@ -156,7 +156,7 @@ methods return *views*.
 [collection utilities]: CollectionUtilitiesExplained
 [`CharMatcher`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html
 [`CharMatcher.forPredicate`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#forPredicate(com.google.common.base.Predicate)
-[`CharMatcher` article] StringsExplained#CharMatcher
+[`CharMatcher` article]: StringsExplained#CharMatcher
 [`Ranges` article]: RangesExplained
 [`Functions`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Functions.html
 [`forMap(Map<A, B>)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Functions.html#forMap(java.util.Map)

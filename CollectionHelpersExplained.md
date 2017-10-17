@@ -11,8 +11,7 @@ all, in the business of extending the collections framework ourselves.)
 ## Forwarding Decorators
 
 For all the various collection interfaces, Guava provides `Forwarding` abstract
-classes to simplify using the [decorator pattern]
-(http://en.wikipedia.org/wiki/Decorator_pattern).
+classes to simplify using the [decorator pattern](http://en.wikipedia.org/wiki/Decorator_pattern).
 
 The `Forwarding` classes define one abstract method, `delegate()`, which you
 should override to return the decorated object. Each of the other methods

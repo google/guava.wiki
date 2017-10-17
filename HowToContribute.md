@@ -152,7 +152,7 @@ above. There's no need to write a feature request or anything.
 
 ### Getting Started
 
-Are you ready to start coding? See [this page](contributor-set-up) for
+Are you ready to start coding? See [this page][contributor-set-up] for
 instructions on how to get Guava checked out and building, and how to send in
 code for review.
 
@@ -162,3 +162,4 @@ code for review.
 [utility]: PhilosophyExplained#utility
 [Google Individual CLA]: https://developers.google.com/open-source/cla/individual
 [Google Corporate CLA]: https://developers.google.com/open-source/cla/corporate
+[contributor-set-up]: ContributorSetUp

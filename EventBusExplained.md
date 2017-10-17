@@ -171,14 +171,14 @@ class EventBusChangeRecorder {
 }
 ```
 
-> The intent is actually clearer in the second case: there's less noise code,
-> and the event handler has a clear and meaningful name.
+The intent is actually clearer in the second case: there's less noise code,
+and the event handler has a clear and meaningful name.
 
 #### What about a generic `Handler<T>` interface?
 
-> Some have proposed a generic `Handler<T>` interface for `EventBus` listeners.
-> This runs into issues with Java's use of type erasure, not to mention problems
-> in usability.
+Some have proposed a generic `Handler<T>` interface for `EventBus` listeners.
+This runs into issues with Java's use of type erasure, not to mention problems
+in usability.
 
 Let's say the interface looked something like the following:
 
@@ -188,10 +188,10 @@ interface Handler<T> {
 }
 ```
 
-> Due to erasure, no single class can implement a generic interface more than
-> once with different type parameters. This is a giant step backwards from
-> traditional Java Events, where even if `actionPerformed` and `keyPressed`
-> aren't very meaningful names, at least you can implement both methods!
+Due to erasure, no single class can implement a generic interface more than
+once with different type parameters. This is a giant step backwards from
+traditional Java Events, where even if `actionPerformed` and `keyPressed`
+aren't very meaningful names, at least you can implement both methods!
 
 #### Doesn't `EventBus` destroy static typing and eliminate automated refactoring support?
 
