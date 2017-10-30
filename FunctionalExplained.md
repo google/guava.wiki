@@ -2,9 +2,13 @@
 
 ## Caveats
 
-As of Java 7, functional programming in Java can only be approximated through
-awkward and verbose use of anonymous classes. This is expected to change in Java
-8, but Guava is currently aimed at users of Java 5 and above.
+Java 8 includes the [`java.util.function`] and [`java.util.stream`] packages,
+which supercede Guava's functional programming classes for projects at that
+language level.
+
+While Guava's functional utilities are usable on Java versions prior to Java 8,
+functional programming without Java 8 requires awkward and verbose use of
+anonymous classes.
 
 *Excessive* use of Guava's functional programming idioms can lead to verbose,
 confusing, unreadable, and inefficient code. These are by far the most easily
@@ -153,11 +157,17 @@ methods return *views*.
 | :-------------- | :--------------------------------------------------- |
 | `Iterable`      | [`Iterables.filter(Iterable, Predicate)`]<br>[`FluentIterable.filter(Predicate)`] |
 
+[`java.util.function`]: https://docs.oracle.com/javase/8/docs/api/java/util/function
+[`java.util.stream`]: https://docs.oracle.com/javase/8/docs/api/java/util/stream
+
 [collection utilities]: CollectionUtilitiesExplained
+
 [`CharMatcher`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html
 [`CharMatcher.forPredicate`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#forPredicate(com.google.common.base.Predicate)
+
 [`CharMatcher` article]: StringsExplained#CharMatcher
 [`Ranges` article]: RangesExplained
+
 [`Functions`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Functions.html
 [`forMap(Map<A, B>)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Functions.html#forMap(java.util.Map)
 [`compose(Function<B, C>, Function<A, B>)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Functions.html#compose(com.google.common.base.Function,%20com.google.common.base.Function)
