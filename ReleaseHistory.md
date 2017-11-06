@@ -1,3 +1,5 @@
+### For releases starting with `23.1`, see the GitHub [releases](https://github.com/google/guava/releases) page.
+
 | Release | Date | javadoc | API changes |
 |:--------|:-----|:--------|:------------|
 | [23.0](Release23) | 2017-08-04 | [javadoc](http://google.github.io/guava/releases/23.0/api/docs/) ([android](http://google.github.io/guava/releases/23.0-android/api/docs/)) | [API changes](http://google.github.io/guava/releases/23.0/api/diffs/) ([android](http://google.github.io/guava/releases/23.0-android/api/diffs/)) |
