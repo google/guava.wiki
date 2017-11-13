@@ -184,10 +184,10 @@ implement an iterator which may return `null`.
 [`ForwardingMultimap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ForwardingMultimap.html
 [`ForwardingListMultimap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ForwardingListMultimap.html
 [`ForwardingSetMultimap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ForwardingSetMultimap.html
-[`Iterators.peekingIterator(Iterator)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Iterators.html#peekingIterator(java.util.Iterator)
+[`Iterators.peekingIterator(Iterator)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Iterators.html#peekingIterator-java.util.Iterator-
 [`PeekingIterator`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/PeekingIterator.html
-[`peek()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/PeekingIterator.html#peek()
+[`peek()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/PeekingIterator.html#peek--
 [`AbstractIterator`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/AbstractIterator.html
-[`computeNext()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/AbstractIterator.html#computeNext()
+[`computeNext()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/AbstractIterator.html#computeNext--
 [`AbstractSequentialIterator`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/AbstractSequentialIterator.html
-[`computeNext(T)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/AbstractSequentialIterator.html#computeNext(T)
+[`computeNext(T)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/AbstractSequentialIterator.html#computeNext-T-

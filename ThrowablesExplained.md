@@ -268,12 +268,12 @@ providing three useful methods whose signatures are self-explanatory:
 *   [`String getStackTraceAsString(Throwable)`]
 
 [`Throwables`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Throwables.html
-[`RuntimeException propagate(Throwable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Throwables.html#propagate(java.lang.Throwable)
+[`RuntimeException propagate(Throwable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Throwables.html#propagate-java.lang.Throwable-
 [`void propagateIfInstanceOf(Throwable, Class<X extends Exception>) throws X`]: http://goo.gl/brIfv
 [`void propagateIfPossible(Throwable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Throwables.html#propagateIfPossible-java.lang.Throwable-
 [`void propagateIfPossible(Throwable, Class<X extends Throwable>) throws X`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Throwables.html#propagateIfPossible-java.lang.Throwable-java.lang.Class-
 [multicatch]: http://docs.oracle.com/javase/7/docs/technotes/guides/language/catch-multiple.html
-[`Futures.get`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#getUnchecked(java.util.concurrent.Future)
-[`Throwable getRootCause(Throwable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Throwables.html#getRootCause(java.lang.Throwable)
-[`List<Throwable> getCausalChain(Throwable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Throwables.html#getCausalChain(java.lang.Throwable)
-[`String getStackTraceAsString(Throwable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Throwables.html#getStackTraceAsString(java.lang.Throwable)
+[`Futures.get`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#getUnchecked-java.util.concurrent.Future-
+[`Throwable getRootCause(Throwable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Throwables.html#getRootCause-java.lang.Throwable-
+[`List<Throwable> getCausalChain(Throwable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Throwables.html#getCausalChain-java.lang.Throwable-
+[`String getStackTraceAsString(Throwable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Throwables.html#getStackTraceAsString-java.lang.Throwable-
