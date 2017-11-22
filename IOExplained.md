@@ -162,7 +162,7 @@ contains a number of convenience methods that you might be interested in.
 | [`getFileExtension(String)`]        | Gets the file extension of the file described by the path.        |
 | [`getNameWithoutExtension(String)`] | Gets the name of the file with its extension removed              |
 | [`simplifyPath(String)`]            | Cleans up the path. Not always consistent with your filesystem; test carefully! |
-| [`fileTreeTraverser()`]             | Returns a `TreeTraverser` that can traverse file trees            |
+| [`fileTraverser()`]                 | Returns a `Traverser` that can traverse file trees                |
 
 [`ByteStreams`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteStreams.html
 [`CharStreams`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharStreams.html
@@ -224,4 +224,4 @@ contains a number of convenience methods that you might be interested in.
 [`getFileExtension(String)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/Files.html#getFileExtension-java.lang.String-
 [`getNameWithoutExtension(String)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/Files.html#getNameWithoutExtension-java.lang.String-
 [`simplifyPath(String)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/Files.html#simplifyPath-java.lang.String-
-[`fileTreeTraverser()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/Files.html#fileTreeTraverser--
+[`fileTraverser()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/Files.html#fileTraverser--
