@@ -72,8 +72,10 @@ not be present in your runtime classpath unless you want your app to recognize
 those annotations. In many cases, they need not be present even in your
 *compile-time* classpath. Yet we make them available in your compile-time
 classpath by default to avoid errors in unusual cases. (For examples, see
-[#2721](https://github.com/google/guava/issues/2721) and
-[#2824](https://github.com/google/guava/issues/2824).) If you wish to avoid the
+[#2721](https://github.com/google/guava/issues/2721) /
+[#2824](https://github.com/google/guava/issues/2824) and
+[#1095](https://github.com/google/guava/issues/1095) /
+[#1127](https://github.com/google/guava/issues/1127).) If you wish to avoid the
 dependencies, you can usually safely exclude them.
 
 (Ideally, we would make the annotations available at compile-time but not
