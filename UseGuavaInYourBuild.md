@@ -1,43 +1,25 @@
-# Using Guava in you build
+# Using Guava in your build
 
-Developers may use several different kinds of build system to compile/package
-their code. Guava can be used with any of them. For any code snippet below,
-please substitute the version given with the version of Guava you wish to use.
+## How to configure your build
 
-If you are building for Android, append `-android` to the version string.
+For any code snippet below, please substitute the version given with the version
+of Guava you wish to use.
 
-## Maven
+### [Maven](http://maven.apache.org)
 
-[Apache Maven](http://maven.apache.org) is a system for building projects and
-source code into deployment binaries, executing tests, and other software
-assembly lifecycle actions. It supports managed dependencies from central and
-private repositories. Guava is deployed to the common maven repositories, so to
-use it, you need only add the following snippet to the `<dependencies />`
-section of the project's pom.xml file.
+Add the following snippet to the `<dependencies />` section:
 
 ```xml
 <dependency>
     <groupId>com.google.guava</groupId>
     <artifactId>guava</artifactId>
-    <version>22.0</version> <!-- or 22.0-android for the Android flavor -->
+    <version>23.5-jre</version> <!-- or 23.5-android for the Android flavor -->
 </dependency>
 ```
 
-JSR-305 note: If you are using JSR-305 annotations (Guava's only dependency) in
-your own code, you must declare that dependency directly.
+### [Gradle](http://www.gradle.org/)
 
-Scala note: The Scala compiler, unlike the Java compiler, [requires that
-annotations used by a library be available when compiling against that
-library][scala-annotations]. If you are compiling with Scala, you must [declare
-a dependency on JSR-305][].
-
-## Gradle
-
-[Gradle](http://www.gradle.org/) is a build system that uses a domain specific
-language to construct instructions on how to build, test, assemble, deploy
-software from source. It supports managed dependencies and can make use of the
-maven repository for software artifacts. In order to use guava from Gradle, one
-must ensure the maven standard repositories are available like so:
+Ensure the maven standard repositories are available like so:
 
 ```groovy
 repositories {
@@ -45,68 +27,56 @@ repositories {
 }
 ```
 
-Then one can add the guava dependency in the dependencies section like so:
+Then add the Guava dependency in the dependencies section like so:
 
 ```groovy
 dependencies {
-  compile group: 'com.google.guava', name: 'guava', version: '22.0' # or 22.0-android for the Android flavor
+  compile group: 'com.google.guava', name: 'guava', version: '23.5-jre' # or 23.5-android for the Android flavor
 }
 ```
 
-JSR-305 note: If you are using JSR-305 annotations (Guava's only dependency) in
-your own code, you must declare that dependency directly.
+### [Ivy](http://ant.apache.org/ivy/)
 
-Scala note: The Scala compiler, unlike the Java compiler, [requires that
-annotations used by a library be available when compiling against that
-library][scala-annotations]. If you are compiling with Scala, you must [declare
-a dependency on JSR-305][].
-
-## Ivy
-
-[Ivy](http://ant.apache.org/ivy/) is a dependency management system for builds.
-Ivy users should add the following line to the dependencies section of the
-ivy.xml file for any module that depends on Guava:
+Add the following line to the dependencies section:
 
 ```xml
-<dependency org="com.google.guava" name="guava" rev="22.0" /> <!-- or rev="22.0-android" for the Android flavor -->
+<dependency org="com.google.guava" name="guava" rev="23.5-jre" /> <!-- or rev="23.5-android" for the Android flavor -->
 ```
 
 and make sure that the "public" resolver is used.
 
-JSR-305 note: If you are using JSR-305 annotations (Guava's only dependency) in
-your own code, you must declare that dependency directly.
+### [Buildr](http://buildr.apache.org)
 
-Scala note: The Scala compiler, unlike the Java compiler, [requires that
-annotations used by a library be available when compiling against that
-library][scala-annotations]. If you are compiling with Scala, you must [declare
-a dependency on JSR-305][].
-
-## Buildr
-
-With [Buildr](http://buildr.apache.org), include this:
+Include this:
 
 ```buildr
-compile.with 'com.google.guava:guava:jar:22.0' # or '...:22.0-android' for the Android flavor
+compile.with 'com.google.guava:guava:jar:23.5-jre' # or '...:23.5-android' for the Android flavor
 ```
 
-JSR-305 note: If you are using JSR-305 annotations (Guava's only dependency) in
-your own code, you must declare that dependency directly.
-
-Scala note: The Scala compiler, unlike the Java compiler, [requires that
-annotations used by a library be available when compiling against that
-library][scala-annotations]. If you are compiling with Scala, you must [declare
-a dependency on JSR-305][].
-
-## Manual Dependencies
+### Manual Dependencies
 
 You can also just manually download JARs for the classes, sources and javadocs.
-See the appropriate release page.
+See the appropriate [release](https://github.com/google/guava/releases).
 
-## What about GWT?
+### What about GWT?
 
 In all the examples above, leave "com.google.guava" as it is but replace the
 other occurrence of "guava" with "guava-gwt". (There is no GWT artifact for the
 Android flavor.)
 
-[scala-annotations]: https://issues.scala-lang.org/browse/SI-5420
-[declare a dependency on JSR-305]: http://stackoverflow.com/a/10013226/28465
+## What about Guava's own dependencies?
+
+Guava depends on some artifacts that contain annotations. This is primarily for
+use by static analysis tools and certain compilers, so these annotations need
+not be present in your runtime classpath unless you want your app to recognize
+those annotations. In many cases, they need not be present even in your
+*compile-time* classpath. Yet we make them available in your compile-time
+classpath by default to avoid errors in unusual cases. (For examples, see
+[#2721](https://github.com/google/guava/issues/2721) and
+[#2824](https://github.com/google/guava/issues/2824).) If you wish to avoid the
+dependencies, you can usually safely exclude them.
+
+(Ideally, we would make the annotations available at compile-time but not
+runtime. However, this is [not currently
+possible](https://issues.apache.org/jira/browse/MNG-2205?focusedCommentId=16267311&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-16267311)
+in Maven's model.)
