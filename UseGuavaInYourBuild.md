@@ -102,7 +102,7 @@ all your dependencies. However, the only general solution is for all projects to
 update to at least Guava 21 and for those used as dependencies to avoid `@Beta`
 APIs.
 
-### What if I want to use `@Beta` APIs from a library that people use as a dependency? {#repackaging}
+### What if I want to use `@Beta` APIs from a library that people use as a dependency?
 
 First, please let us know. We may be able to remove `@Beta` from the APIs you
 need. Even if we can't do it immediately, we'd like to know about your need so
