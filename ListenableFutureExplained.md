@@ -130,6 +130,32 @@ ListenableFuture<List<QueryResult>> successfulQueries = Futures.successfulAsList
 Futures.addCallback(successfulQueries, callbackOnSuccessfulQueries);
 ```
 
+## Avoid nested Futures
+
+In cases where code calls a generic interface and returns a Future, it's
+possible to end up with nested `Future`s. For example:
+
+```java
+executorService.submit(new Callable<ListenableFuture<Foo>() {
+  @Override
+  public ListenableFuture<Foo> call() {
+    return otherExecutorService.submit(otherCallable);
+  }
+});
+```
+
+would return a `ListenableFuture<ListenableFuture<Foo>>`. This code is
+incorrect, because if a `cancel` on the outer future races with the completion
+of the outer future, that cancellation will not be propagated to the inner
+future. It's also a common error to check for failure of the other future using
+`get()` or a listener, but unless special care is taken an exception thrown from
+`otherCallable` would be suppressed. To avoid this, all of Guava's
+future-handling methods (and some from the JDK) have *Async versions that safely
+unwrap this nesting - [`transform(ListenableFuture<A>, Function<A, B>,
+Executor)`] and [`transformAsync(ListenableFuture<A>, AsyncFunction<A, B>,
+Executor)`], or [`ExecutorService.submit(Callable)`] and
+[`submitAsync(AsyncCallable<A>, Executor)`], etc.
+
 ## CheckedFuture
 
 Guava also provides a [`CheckedFuture<V, X extends Exception>`] interface. A
@@ -139,32 +165,34 @@ future that executes logic which can throw an exception. To convert a
 `ListenableFuture` to a `CheckedFuture`, use
 [`Futures.makeChecked(ListenableFuture<V>, Function<Exception, X>)`].
 
-[`ListenableFuture`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/ListenableFuture.html
-[`addListener(Runnable, Executor)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/ListenableFuture.html#addListener-java.lang.Runnable-java.util.concurrent.Executor-
-[`Futures.addCallback(ListenableFuture<V>, FutureCallback<V>, Executor)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#addCallback-com.google.common.util.concurrent.ListenableFuture-com.google.common.util.concurrent.FutureCallback-java.util.concurrent.Executor-
-[no-executor-add-callback]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#addCallback-com.google.common.util.concurrent.ListenableFuture-com.google.common.util.concurrent.FutureCallback-
-[`FutureCallback<V>`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/FutureCallback.html
-[`onSuccess(V)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/FutureCallback.html#onSuccess-V-
-[`onFailure(Throwable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/FutureCallback.html#onFailure-java.lang.Throwable-
+[`ListenableFuture`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/ListenableFuture.html
+[`addListener(Runnable, Executor)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/ListenableFuture.html#addListener-java.lang.Runnable-java.util.concurrent.Executor-
+[`Futures.addCallback(ListenableFuture<V>, FutureCallback<V>, Executor)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#addCallback-com.google.common.util.concurrent.ListenableFuture-com.google.common.util.concurrent.FutureCallback-java.util.concurrent.Executor-
+[no-executor-add-callback]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#addCallback-com.google.common.util.concurrent.ListenableFuture-com.google.common.util.concurrent.FutureCallback-
+[`FutureCallback<V>`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/FutureCallback.html
+[`onSuccess(V)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/FutureCallback.html#onSuccess-V-
+[`onFailure(Throwable)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/FutureCallback.html#onFailure-java.lang.Throwable-
 [`ExecutorService.submit(Callable)`]: http://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ExecutorService.html#submit-java.util.concurrent.Callable-
-[`ListeningExecutorService`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/ListeningExecutorService.html
-[`MoreExecutors.listeningDecorator(ExecutorService)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/MoreExecutors.html#listeningDecorator-java.util.concurrent.ExecutorService-
+[`ListeningExecutorService`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/ListeningExecutorService.html
+[`MoreExecutors.listeningDecorator(ExecutorService)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/MoreExecutors.html#listeningDecorator-java.util.concurrent.ExecutorService-
 [`FutureTask`]: http://docs.oracle.com/javase/8/docs/api/java/util/concurrent/FutureTask.html
-[`ListenableFutureTask.create(Callable<V>)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/ListenableFutureTask.html#create-java.util.concurrent.Callable-
-[`ListenableFutureTask.create(Runnable, V)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/ListenableFutureTask.html#create-java.lang.Runnable-V-
-[`AbstractFuture<V>`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/AbstractFuture.html
-[`SettableFuture`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/SettableFuture.html
-[`JdkFutureAdapters.listenInPoolThread(Future)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/JdkFutureAdapters.html
-[`JdkFutureAdapters.listenInPoolThread(Future)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/JdkFutureAdapters.html
-[the implementation of `Futures.allAsList`]: http://google.github.io/guava/releases/snapshot/api/docs/src-html/com/google/common/util/concurrent/Futures.html#line.1276
-[`transformAsync(ListenableFuture<A>, AsyncFunction<A, B>, Executor)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#transformAsync-com.google.common.util.concurrent.ListenableFuture-com.google.common.util.concurrent.AsyncFunction-java.util.concurrent.Executor-
-[`transformAsync(ListenableFuture<A>, AsyncFunction<A, B>)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#transformAsync-com.google.common.util.concurrent.ListenableFuture-com.google.common.util.concurrent.AsyncFunction-
-[`transform(ListenableFuture<A>, Function<A, B>, Executor)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#transform-com.google.common.util.concurrent.ListenableFuture-com.google.common.base.Function-java.util.concurrent.Executor-
-[`transform(ListenableFuture<A>, Function<A, B>)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#transform-com.google.common.util.concurrent.ListenableFuture-com.google.common.base.Function-
-[`allAsList(Iterable<ListenableFuture<V>>)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#allAsList-java.lang.Iterable-
-[`allAsList(ListenableFuture<V>...)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#allAsList-com.google.common.util.concurrent.ListenableFuture...-
-[`successfulAsList(Iterable<ListenableFuture<V>>)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#successfulAsList-java.lang.Iterable-
-[`successfulAsList(ListenableFuture<V>...)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#successfulAsList-com.google.common.util.concurrent.ListenableFuture...-
-[`AsyncFunction<A, B>`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/AsyncFunction.html
-[`CheckedFuture<V, X extends Exception>`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/CheckedFuture.html
-[`Futures.makeChecked(ListenableFuture<V>, Function<Exception, X>)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#makeChecked-com.google.common.util.concurrent.ListenableFuture-com.google.common.base.Function-
+[`ListenableFutureTask.create(Callable<V>)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/ListenableFutureTask.html#create-java.util.concurrent.Callable-
+[`ListenableFutureTask.create(Runnable, V)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/ListenableFutureTask.html#create-java.lang.Runnable-V-
+[`AbstractFuture<V>`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/AbstractFuture.html
+[`SettableFuture`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/SettableFuture.html
+[`JdkFutureAdapters.listenInPoolThread(Future)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/JdkFutureAdapters.html
+[`JdkFutureAdapters.listenInPoolThread(Future)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/JdkFutureAdapters.html
+[the implementation of `Futures.allAsList`]: https://google.github.io/guava/releases/snapshot/api/docs/src-html/com/google/common/util/concurrent/Futures.html#line.1276
+[`transformAsync(ListenableFuture<A>, AsyncFunction<A, B>, Executor)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#transformAsync-com.google.common.util.concurrent.ListenableFuture-com.google.common.util.concurrent.AsyncFunction-java.util.concurrent.Executor-
+[`transformAsync(ListenableFuture<A>, AsyncFunction<A, B>)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#transformAsync-com.google.common.util.concurrent.ListenableFuture-com.google.common.util.concurrent.AsyncFunction-
+[`transform(ListenableFuture<A>, Function<A, B>, Executor)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#transform-com.google.common.util.concurrent.ListenableFuture-com.google.common.base.Function-java.util.concurrent.Executor-
+[`transform(ListenableFuture<A>, Function<A, B>)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#transform-com.google.common.util.concurrent.ListenableFuture-com.google.common.base.Function-
+[`allAsList(Iterable<ListenableFuture<V>>)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#allAsList-java.lang.Iterable-
+[`allAsList(ListenableFuture<V>...)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#allAsList-com.google.common.util.concurrent.ListenableFuture...-
+[`successfulAsList(Iterable<ListenableFuture<V>>)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#successfulAsList-java.lang.Iterable-
+[`successfulAsList(ListenableFuture<V>...)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#successfulAsList-com.google.common.util.concurrent.ListenableFuture...-
+[`AsyncFunction<A, B>`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/AsyncFunction.html
+[`CheckedFuture<V, X extends Exception>`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/CheckedFuture.html
+[`Futures.makeChecked(ListenableFuture<V>, Function<Exception, X>)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#makeChecked-com.google.common.util.concurrent.ListenableFuture-com.google.common.base.Function-
+[`submitAsync(AsyncCallable<A>, Executor)`]:
+https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#submitAsync-com.google.common.util.concurrent.AsyncCallable-java.util.concurrent.Executor-
