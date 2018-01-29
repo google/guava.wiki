@@ -83,9 +83,9 @@ try {
 }
 ```
 
-The canonical way to query a `LoadingCache` is with the method [`get(K)`]`;
-however care must be taken not to call`getUnchecked`on caches
-whose`CacheLoader`s declare checked exceptions.
+The canonical way to query a `LoadingCache` is with the method [`get(K)`];
+however care must be taken not to call `getUnchecked` on caches
+whose `CacheLoader`s declare checked exceptions.
 
 ```java
 LoadingCache<Key, Graph> graphs = CacheBuilder.newBuilder()
