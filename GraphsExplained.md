@@ -147,22 +147,22 @@ low-level operators for dealing with node-to-node relationships, such as
 first-class unique objects; you can think of them as analogous to `Map` keys
 into the `Graph` internal data structures.
 
-The edges of a `Graph` are completely anonymous; they are defined only
-in terms of their endpoints.
+The edges of a `Graph` are completely anonymous; they are defined only in terms
+of their endpoints.
 
 Example use case: `Graph<Airport>`, whose edges connect the airports between
 which one can take a direct flight.
 
 ### ValueGraph
 
-[`ValueGraph`] has all the node-related methods that [`Graph`] does, but adds
-a couple of methods that retrieve a value for a specified edge.
+[`ValueGraph`] has all the node-related methods that [`Graph`] does, but adds a
+couple of methods that retrieve a value for a specified edge.
 
-The edges of a `ValueGraph` each have an associated user-specified value.
-These values need not be unique (as nodes are); the relationship between a
-`ValueGraph` and a `Graph` is analogous to that between a `Map` and a `Set`;
-a `Graph`'s edges are a set of pairs of endpoints, and a `ValueGraph`'s edges
-are a map from pairs of endpoints to values.)
+The edges of a `ValueGraph` each have an associated user-specified value. These
+values need not be unique (as nodes are); the relationship between a
+`ValueGraph` and a `Graph` is analogous to that between a `Map` and a `Set`; a
+`Graph`'s edges are a set of pairs of endpoints, and a `ValueGraph`'s edges are
+a map from pairs of endpoints to values.)
 
 [`ValueGraph`] provides an `asGraph()` method which returns a `Graph` view of
 the `ValueGraph`. This allows methods which operate on `Graph` instances to
@@ -177,10 +177,10 @@ the time required to travel between the two `Airport`s that the edge connects.
 that work with edges and node-to-edge relationships, such as `outEdges(node)`,
 `incidentNodes(edge)`, and `edgesConnecting(nodeU, nodeV)`.
 
-The edges of a `Network` are first-class (unique) objects, just as nodes are
-in all graph types. The uniqueness constraint for edges allows
-[`Network`] to natively support parallel edges, as well as the methods relating
-to edges and node-to-edge relationships.
+The edges of a `Network` are first-class (unique) objects, just as nodes are in
+all graph types. The uniqueness constraint for edges allows [`Network`] to
+natively support parallel edges, as well as the methods relating to edges and
+node-to-edge relationships.
 
 [`Network`] provides an `asGraph()` method which returns a `Graph` view of the
 `Network`. This allows methods which operate on `Graph` instances to function
@@ -356,24 +356,75 @@ information.
 On the other hand, a parameter type of `ImmutableGraph` is generally a nuisance
 to callers. Instead, accept `Graph`.
 
-**Warning**: as noted [elsewhere](#graph-elements-nodes-and-edges), it is almost
+**Warning**: as noted [elsewhere](#elements-and-mutable-state), it is almost
 always a bad idea to modify an element (in a way that affects its `equals()`
 behavior) while it is contained in a collection. Undefined behavior and bugs
-will result. It's generally best to avoid using mutable objects as elements of
-an `Immutable*` instance at all, as many users may expect your "immutable"
-object to be deeply immutable.
+will result. It's best to avoid using mutable objects as elements of an
+`Immutable*` instance at all, as users may expect your "immutable" object to be
+deeply immutable.
 
 ## Graph elements (nodes and edges)
 
-**Nodes (and, in `Network`, edges) must be useable as `Map` keys**. That is:
+### Elements must be useable as `Map` keys
 
-*   they must be unique in a graph: nodes `nodeA` and `nodeB` are considered
-    different if and only if `nodeA.equals(nodeB) == false`.
-*   they must have appropriate (and consistent) implementations of `equals()`
-    and `hashCode()`.
-*   If elements are sorted (for example, via `GraphBuilder.orderNodes()`), the
-    ordering must be consistent with equals (as defined by the `Comparator` and
-    `Comparable` interfaces).
+The graph elements provided by the user should be thought of as keys into the
+internal data structures maintained by the graph implementations. Thus, the
+classes used to represent graph elements must have `equals()` and `hashCode()`
+implementations that have, or induce, the properties listed below.
+
+#### Uniqueness
+
+If `A` and `B` satisfy `A.equals(B) == true` then at most one of the two may be
+an element of the graph.
+
+#### Consistency between `hashCode()` and `equals()`
+
+`hashCode()` must be consistent with `equals()` as defined by
+[`Object.hashCode()`](https://docs.oracle.com/javase/8/docs/api/java/lang/Object.html#hashCode--).
+
+#### Ordering consistency with `equals()`
+
+If the nodes are sorted (for example, via `GraphBuilder.orderNodes()`), the
+ordering must be consistent with `equals()`, as defined by [`Comparator`] and
+[`Comparable`].
+
+#### Non-recursiveness
+
+`hashCode` and `equals()` _must not_ recursively reference other
+    elements, as in this example:
+
+```java
+// DON'T use a class like this as a graph element (or Map key/Set element)
+public final class Node<T> {
+  T value;
+  Set<Node<T>> successors;
+
+  public boolean equals(Object o) {
+    Node<T> other = (Node<T>) o;
+    return Objects.equals(value, other.value)
+        && Objects.equals(successors, other.successors);
+  }
+
+  public int hashCode() {
+    return Objects.hash(value, successors);
+  }
+}
+```
+
+Using such a class as a `common.graph` element type (e.g., `Graph<Node<T>>`)
+has these problems:
+
+*   **redundancy**: the implementations of `Graph` provided by the
+    `common.graph` library already store these relationships
+*   **inefficiency**: adding/accessing such elements calls `equals()` (and
+    possibly `hashCode()`), which require O(n) time
+*   **infeasibility**: if there are cycles in the graph, `equals()` and
+    `hashCode()` may never terminate
+
+Instead, just use the `T` value itself as the node type (assuming that the
+`T` values are themselves valid `Map` keys).
+
+### Elements and mutable state
 
 If graph elements have mutable state:
 
@@ -389,7 +440,10 @@ If you need to store mutable per-element state, one option is to use immutable
 elements and store the mutable state in a separate data structure (e.g. an
 element-to-state map).
 
-Graph elements must be non-null.
+### Elements must be non-null
+
+The methods that add elements to graphs are contractually required to reject
+null elements.
 
 ## Library contracts and behaviors
 
@@ -431,8 +485,8 @@ Of course, `hashCode()` is defined consistently with `equals()` for each graph
 type.
 
 If you want to compare two `Network`s or two `ValueGraph`s based only on
-connectivity, or to compare a `Network` or a `ValueGraph` to a `Graph`, you
-can use the `Graph` view that `Network` and `ValueGraph` provide:
+connectivity, or to compare a `Network` or a `ValueGraph` to a `Graph`, you can
+use the `Graph` view that `Network` and `ValueGraph` provide:
 
 ```java
 Graph<Integer> graph1, graph2;
@@ -487,8 +541,8 @@ The node, edge, and value objects that you add to your graphs are irrelevant to
 the built-in implementations; they're just used as keys to internal data
 structures. This means that nodes/edges may be shared among graph instances.
 
-By default, node and edge objects are insertion-ordered (that is, are visited
-by the `Iterator`s for `nodes()` and `edges()` in the order in which they were
+By default, node and edge objects are insertion-ordered (that is, are visited by
+the `Iterator`s for `nodes()` and `edges()` in the order in which they were
 added to the graph, as with `LinkedHashSet`).
 
 ## Notes for implementors
@@ -565,8 +619,8 @@ graph.nodes().contains(node);
 
 ### Is there an edge between nodes `u` and `v` (that are known to be in the graph)?
 
-In the case where the graph is undirected, the ordering of the arguments `u`
-and `v` in the examples below is irrelevant.
+In the case where the graph is undirected, the ordering of the arguments `u` and
+`v` in the examples below is irrelevant.
 
 ```java
 // This is the preferred syntax since 23.0 for all graph types.
@@ -750,17 +804,19 @@ the greatest impact.
     project, and has reviewed or written virtually every aspect of the design
     and the code.
 
+[`Comparable`]: https://docs.oracle.com/javase/8/docs/api/java/lang/Comparable.html
+[`Comparator`]: https://docs.oracle.com/javase/8/docs/api/java/util/Comparator.html
 [`Graph`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/Graph.html
-[`MutableGraph`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/MutableGraph.html
-[`ValueGraph`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/ValueGraph.html
-[`MutableValueGraph`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/MutableValueGraph.html
-[`Network`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/Network.html
-[`MutableNetwork`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/MutableNetwork.html
 [`Graphs`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/Graphs.html
 [`GraphBuilder`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/GraphBuilder.html
-[`ValueGraphBuilder`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/ValueGraphBuilder.html
-[`NetworkBuilder`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/NetworkBuilder.html
 [`ImmutableGraph`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/ImmutableGraph.html
 [`ImmutableNetwork`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/ImmutableNetwork.html
-[`SuccessorsFunction`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/SuccessorsFunction.html
+[`MutableGraph`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/MutableGraph.html
+[`MutableNetwork`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/MutableNetwork.html
+[`MutableValueGraph`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/MutableValueGraph.html
+[`Network`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/Network.html
+[`NetworkBuilder`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/NetworkBuilder.html
 [`PredecessorsFunction`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/PredecessorsFunction.html
+[`SuccessorsFunction`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/SuccessorsFunction.html
+[`ValueGraph`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/ValueGraph.html
+[`ValueGraphBuilder`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/ValueGraphBuilder.html
