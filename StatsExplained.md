@@ -167,9 +167,12 @@ double estimateXWhenYEquals5 = bestFit.inverse().transform(5);
 
 [`Arrays`]: https://docs.oracle.com/javase/8/docs/api/java/util/Arrays.html
 [`Collections`]: https://docs.oracle.com/javase/8/docs/api/java/util/Collections.html
+
 [`Doubles`]: http://google.github.io/guava/releases/snapshot-jre/api/docs/com/google/common/primitives/Doubles.html
+
 [`DoubleStream`]: https://docs.oracle.com/javase/8/docs/api/java/util/stream/DoubleStream.html
 [`DoubleSummaryStatistics`]: https://docs.oracle.com/javase/8/docs/api/java/util/DoubleSummaryStatistics.html
+
 [`ImmutableIntArray`]: http://google.github.io/guava/releases/snapshot-jre/api/docs/com/google/common/primitives/ImmutableIntArray.html
 [`LinearTransformation`]: http://google.github.io/guava/releases/snapshot-jre/api/docs/com/google/common/math/LinearTransformation.html
 [`Longs`]: http://google.github.io/guava/releases/snapshot-jre/api/docs/com/google/common/primitives/Longs.html
