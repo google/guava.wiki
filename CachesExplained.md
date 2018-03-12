@@ -83,9 +83,15 @@ try {
 }
 ```
 
-The canonical way to query a `LoadingCache` is with the method [`get(K)`];
-however care must be taken not to call `getUnchecked` on caches
-whose `CacheLoader`s declare checked exceptions.
+The canonical way to query a `LoadingCache` is with the method [`get(K)`]. This
+will either return an already cached value, or else use the cache's
+`CacheLoader` to atomically load a new value into the cache. Because
+`CacheLoader` might throw an `Exception`, `LoadingCache.get(K)` throws
+`ExecutionException`. (If the cache loader throws an _unchecked_ exception,
+`get(K)` will throw an `UncheckedExecutionException` wrapping it.) You can also
+choose to use `getUnchecked(K)`, which wraps all exceptions in
+`UncheckedExecutionException`, but this may lead to surprising behavior if the
+underlying `CacheLoader` would normally throw checked exceptions.
 
 ```java
 LoadingCache<Key, Graph> graphs = CacheBuilder.newBuilder()
