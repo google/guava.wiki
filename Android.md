@@ -50,7 +50,7 @@ footprint of many types, with most of that effort focused on `common.collect`.
 The below chart shows the before and after JAR sizes of several key APIs, with
 all measurements taken after appropriate ProGuard stripping.
 
-<iframe src="https://docs.google.com/spreadsheets/u/1/d/e/2PACX-1vQRY-AjvzCiFG5aaHarHRm8tRBfqykrqRW9pYQzVk0eLPMt7B_XahRck7yz2DUYgfUWdiG-ZzpHsN-c/pubchart?oid=1289283832&format=interactive" width = "100%" height="400px"></iframe>
+![JAR sizes](jarsizes.png)
 
 We found many tricks for reducing code size, but the most important were
 
