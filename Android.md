@@ -1,9 +1,5 @@
 # Guava and Android
 
-<!--*
-# Document freshness: For more information, see go/fresh-source.
-freshness: { owner: 'lowasser' reviewed: '2018-03-23' }
-*-->
 
 ## Background
 
