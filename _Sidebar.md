@@ -141,4 +141,5 @@
   * [[Glossary|GuavaTermsExplained]]
   * [Mailing List](http://groups.google.com/group/guava-discuss)
   * [Stack Overflow](http://stackoverflow.com/questions/tagged/guava)
+  * [[Android Overview|Android]]
   * [Footprint of JDK/Guava data structures](https://github.com/DimitrisAndreou/memory-measurer/blob/master/ElementCostInDataStructures.txt)
