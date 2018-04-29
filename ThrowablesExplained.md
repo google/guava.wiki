@@ -269,7 +269,7 @@ providing three useful methods whose signatures are self-explanatory:
 
 [`Throwables`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Throwables.html
 [`RuntimeException propagate(Throwable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Throwables.html#propagate-java.lang.Throwable-
-[`void propagateIfInstanceOf(Throwable, Class<X extends Exception>) throws X`]: http://goo.gl/brIfv
+[`void propagateIfInstanceOf(Throwable, Class<X extends Exception>) throws X`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Throwables.html#propagateIfInstanceOf-java.lang.Throwable-java.lang.Class-
 [`void propagateIfPossible(Throwable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Throwables.html#propagateIfPossible-java.lang.Throwable-
 [`void propagateIfPossible(Throwable, Class<X extends Throwable>) throws X`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Throwables.html#propagateIfPossible-java.lang.Throwable-java.lang.Class-
 [multicatch]: http://docs.oracle.com/javase/7/docs/technotes/guides/language/catch-multiple.html
