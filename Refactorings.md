@@ -26,7 +26,7 @@ refactorings work for you -- or if they don't! -- please let us know.
 
 [monolithic]: https://cacm.acm.org/magazines/2016/7/204032-why-google-stores-billions-of-lines-of-code-in-a-single-repository/fulltext
 [refaster]: https://research.google.com/pubs/archive/41876.pdf
-[refaster-docs]: http://errorprone.info/docs/refaster
+[refaster-docs]: https://errorprone.info/docs/refaster
 [refactorings]: https://github.com/google/guava/tree/master/refactorings
 [no longer delete]: https://groups.google.com/forum/?utm_medium=email&utm_source=footer#!msg/guava-discuss/rX-QXo-67ZU/gLEvfV4CAwAJ
 [Error Prone]: https://github.com/google/error-prone

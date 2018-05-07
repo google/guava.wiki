@@ -1,6 +1,6 @@
 # Friends of Guava
 
-*   [Error-Prone](http://errorprone.info/) - break your build!
+*   [Error-Prone](https://errorprone.info/) - break your build!
 *   [Glazed Lists](http://www.glazedlists.com/) - observable collections
 *   [GSON](https://github.com/google/gson) - read and write JSON
 *   [Google Web Toolkit](https://github.com/gwtproject/gwt) - we support it
