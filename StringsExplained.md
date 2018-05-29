@@ -244,7 +244,7 @@ Format               | Example
 Using it is relatively straightforward:
 
 ```java
-CaseFormat.UPPER_UNDERSCORE.to(CaseFormat.LOWER_CAMEL, "CONSTANT_NAME")); // returns "constantName"
+CaseFormat.UPPER_UNDERSCORE.to(CaseFormat.LOWER_CAMEL, "CONSTANT_NAME"); // returns "constantName"
 ```
 
 We find this especially useful, for example, when writing programs that generate
