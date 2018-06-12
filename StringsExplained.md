@@ -29,10 +29,9 @@ constant.
 
 ## Splitter
 
-The built in Java utilities for splitting strings can have some quirky
-behaviors. For example, `String.split` silently discards trailing separators,
-and `StringTokenizer` respects exactly five whitespace characters and nothing
-else.
+The built in Java utilities for splitting strings have some quirky behaviors.
+For example, `String.split` silently discards trailing separators, and
+`StringTokenizer` respects exactly five whitespace characters and nothing else.
 
 Quiz: What does `",a,,b,".split(",")` return?
 
@@ -77,23 +76,45 @@ Method                       | Description                                      
 [`trimResults(CharMatcher)`] | Trims characters matching the specified `CharMatcher` from results.                     | `Splitter.on(',').trimResults(CharMatcher.is('_')).split("_a ,_b_ ,c__")` returns `"a ", "b_ ", "c"`.
 [`limit(int)`]               | Stops splitting after the specified number of strings have been returned.               | `Splitter.on(',').limit(3).split("a,b,c,d")` returns `"a", "b", "c,d"`
 
-TODO: Map splitters
-
-If you wish to get a `List`, just use
-`Lists.newArrayList(splitter.split(string))` or the like.
+If you wish to get a `List`, use
+[`splitToList()`][`Splitter.splitToList(CharSequence)`] instead of `split()`.
 
 **Warning:** splitter instances are always immutable. The splitter configuration
 methods will always return a new `Splitter`, which you must use to get the
 desired semantics. This makes any `Splitter` thread safe, and usable as a
 `static final` constant.
 
-<!--
-<a href='Hidden comment:
-= Escaper =
-Escaping strings correctly -- converting them into a format safe for inclusion in e.g. an XML document or a Java source file -- can be a tricky business, and critical for security reasons.  Guava provides a flexible API for escaping text, and a number of built-in escapers, in the com.google.common.escape package.
+#### Map Splitters
 
-All escapers in Guava extend the [http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/escape/Escaper.html Escaper] abstract class, and support the method String escape(String).  Built-in Escaper instances can be found in several classes, depending on your needs: [http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/html/HtmlEscapers.html HtmlEscapers], [http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/xml/XmlEscapers.html XmlEscapers], [http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/escape/SourceCodeEscapers.html SourceCodeEscapers], [http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/net/UriEscapers.html UriEscapers], or you can build your own with [http://google.github.io/guava/releases/snapshot/api/docs/ an Escapers.Builder].  To inspect an Escaper, you can use Escapers.computeReplacement to find the replacement string for a given character.
-'></a>
+You can also use a splitter to deserialize a map by specifying a second
+delimiter using [`withKeyValueSeparator()`][`Splitter.withKeyValueSeparator()`].
+The resulting [`MapSplitter`] will split the input into entries using the
+splitter's delimiter, and then split those entries into keys and values using
+the given key-value separator, returning a `Map<String, String>`.
+
+<!-- Hidden Section (why?)
+## Escaper
+
+Escaping strings correctly -- converting them into a format safe for inclusion
+in e.g. an XML document or a Java source file -- can be a tricky business, and
+critical for security reasons. Guava provides a flexible API for escaping text,
+and a number of built-in escapers, in the com.google.common.escape package.
+
+All escapers in Guava extend the
+[http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/escape/Escaper.html
+Escaper] abstract class, and support the method String escape(String). Built-in
+Escaper instances can be found in several classes, depending on your needs:
+[http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/html/HtmlEscapers.html
+HtmlEscapers],
+[http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/xml/XmlEscapers.html
+XmlEscapers],
+[http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/escape/SourceCodeEscapers.html
+SourceCodeEscapers],
+[http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/net/UriEscapers.html
+UriEscapers], or you can build your own with
+[http://google.github.io/guava/releases/snapshot/api/docs/ an Escapers.Builder].
+To inspect an Escaper, you can use Escapers.computeReplacement to find the
+replacement string for a given character.
 -->
 
 ## CharMatcher
@@ -250,6 +271,11 @@ CaseFormat.UPPER_UNDERSCORE.to(CaseFormat.LOWER_CAMEL, "CONSTANT_NAME"); // retu
 We find this especially useful, for example, when writing programs that generate
 other programs.
 
+## Strings
+
+A limited number of general-purpose `String` utilities reside in the [`Strings`]
+class.
+
 [`Joiner`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Joiner.html
 [`Splitter`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.html
 [`Splitter.on(char)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.html#on-char-
@@ -258,6 +284,9 @@ other programs.
 [`Splitter.on(Pattern)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.html#on-java.util.regex.Pattern-
 [`Splitter.onPattern(String)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.html#onPattern-java.lang.String-
 [`Splitter.fixedLength(int)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.html#fixedLength-int-
+[`Splitter.splitToList(CharSequence)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.html#splitToList-java.lang.CharSequence-
+[`Splitter.withKeyValueSeparator()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.html#withKeyValueSeparator-java.lang.String-
+[`MapSplitter`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.MapSplitter.html
 [`omitEmptyStrings()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.html#omitEmptyStrings--
 [`trimResults()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.html#trimResults--
 [`trimResults(CharMatcher)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.html#trimResults-com.google.common.base.CharMatcher-
@@ -296,4 +325,5 @@ other programs.
 [`LOWER_UNDERSCORE`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CaseFormat.html#LOWER_UNDERSCORE
 [`UPPER_CAMEL`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CaseFormat.html#UPPER_CAMEL
 [`UPPER_UNDERSCORE`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CaseFormat.html#UPPER_UNDERSCORE
+[`Strings`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Strings.html
 [`Predicate\<Character>`]: FunctionalExplained#predicate
