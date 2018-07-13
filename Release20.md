@@ -12,7 +12,7 @@ API documentation:
 ## Known issues
 
   * If you see errors like "[cannot access com.google.errorprone.annotations.CanIgnoreReturnValue](https://github.com/google/guava/issues/2837)," you can work around them by [adding a local dependency on `error_prone_annotations`](https://github.com/google/guava/issues/2721#issuecomment-275220035). (This problem is fixed in Guava 22 (but not 21), which [makes that dependency present for users](https://github.com/google/guava/wiki/Release22#additional-changes).)
-  * See also the GWT known issue below.
+  * For GWT, see another known issue under [GWT notes](#gwt-notes).
 
 ## Using Guava in your project
 
