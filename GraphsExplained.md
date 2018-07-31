@@ -762,18 +762,28 @@ Not at this time. Graphs in the low millions of nodes should be workable, but
 you should think of this library as analogous to the Java Collections Framework
 types (`Map`, `List`, `Set`, and so on).
 
+### Why aren't successors/predecessors/in-edges/out-edges sorted/ordered?
+
+**tl;dr**: Returning sorted/ordered sets of incident edges or adjacent nodes
+would be quite expensive or infeasible in our implementations, since those sets
+are live views. That said, you could create a custom implementation of the
+`common.graph` interfaces that would have this behavior.
+
+For more discussion, see
+[this issue](https://github.com/google/guava/issues/2650).
+
 ### Why should I use it instead of something else?
 
 **tl;dr**: you should use whatever works for you, but please let us know what
 you need if this library doesn't support it!
 
-The main competitors to this library (for Java) are: [JUNG](http://jung.sf.net)
-and [JGraphT](http://jgrapht.org/).
+The main competitors to this library (for Java) are:
+[JUNG](https://github.com/jrtom/jung) and [JGraphT](http://jgrapht.org/).
 
 `JUNG` was co-created by Joshua O'Madadhain (the `common.graph` lead) in 2003,
 and he still maintains it. JUNG is fairly mature and full-featured and is widely
 used, but has a lot of cruft and inefficiencies. Now that `common.graph` has
-been released externally, he plans to create a new version of `JUNG` which uses
+been released externally, he is working on a new version of `JUNG` which uses
 `common.graph` for its data model.
 
 `JGraphT` is another third-party Java graph library that’s been around for a
