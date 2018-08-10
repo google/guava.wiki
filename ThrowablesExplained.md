@@ -145,14 +145,11 @@ were to also deprecate `propagateIfPossible`.
 
 In principle, unchecked exceptions indicate bugs, and checked exceptions
 indicate problems outside your control. In practice, even the JDK sometimes
-[gets]
-(http://docs.oracle.com/javase/6/docs/api/java/lang/Object.html#clone%28%29)
-[it]
-(http://docs.oracle.com/javase/6/docs/api/java/lang/Integer.html#parseInt%28java.lang.String%29)
-[wrong]
-(http://docs.oracle.com/javase/6/docs/api/java/net/URI.html#URI%28java.lang.String%29)
-(or at least, for some methods, [no answer is right for everyone]
-(http://docs.oracle.com/javase/6/docs/api/java/net/URI.html#create%28java.lang.String%29)).
+[gets](http://docs.oracle.com/javase/6/docs/api/java/lang/Object.html#clone%28%29)
+[it](http://docs.oracle.com/javase/6/docs/api/java/lang/Integer.html#parseInt%28java.lang.String%29)
+[wrong](http://docs.oracle.com/javase/6/docs/api/java/net/URI.html#URI%28java.lang.String%29)
+(or at least, for some methods,
+[no answer is right for everyone](http://docs.oracle.com/javase/6/docs/api/java/net/URI.html#create%28java.lang.String%29)).
 
 As a result, callers occasionally have to translate between exception types:
 
@@ -182,8 +179,8 @@ just wrapping in `RuntimeException`, is it? If it were, why would they write a
 method wrapper?"
 
 Part of the problem here, admittedly, is that "propagate" is a vague name. (Is
-it [a way of throwing undeclared exceptions]
-(http://www.eishay.com/2011/11/throw-undeclared-checked-exception-in.html)?)
+it
+[a way of throwing undeclared exceptions](http://www.eishay.com/2011/11/throw-undeclared-checked-exception-in.html)?)
 Perhaps "wrapIfChecked" would have worked better. Even if the method were called
 that, though, there would be no advantage to calling it on a known checked
 exception. There may even be additional downsides: Perhaps there's a more
