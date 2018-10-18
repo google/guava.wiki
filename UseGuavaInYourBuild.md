@@ -66,11 +66,15 @@ Android flavor.)
 
 ## What about Guava's own dependencies?
 
-Guava depends on some artifacts that contain annotations. This is primarily for
-use by static analysis tools and certain compilers, so these annotations need
-not be present in your runtime classpath unless you want your app to recognize
-those annotations. In many cases, they need not be present even in your
-*compile-time* classpath. Yet we make them available in your compile-time
+Guava has one real dependency that is needed at runtime:
+`com.google.guava:failureaccess:1.0`. This was needed as part of making
+`ListenableFuture` available as a separate artifact from the rest of Guava.
+
+Guava also depends on some artifacts that contain annotations. This is primarily
+for use by static analysis tools and certain compilers, so these annotations
+need not be present in your runtime classpath unless you want your app to
+recognize those annotations. In many cases, they need not be present even in
+your *compile-time* classpath. Yet we make them available in your compile-time
 classpath by default to avoid errors in unusual cases. (For examples, see
 [#2652](https://github.com/google/guava/pull/2652) /
 [#2837](https://github.com/google/guava/issues/2837) (annotation processors),
