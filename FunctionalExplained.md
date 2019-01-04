@@ -111,8 +111,8 @@ while conversion from a `Predicate` to a `CharMatcher` can be done using
 Additionally, for comparable types and comparison-based predicates, most needs
 can be fulfilled using the `Range` type, which implements an immutable interval.
 The `Range` type implements `Predicate`, testing containment in the range. For
-example, `Ranges.atMost(2)` is a perfectly valid `Predicate<Integer>`. More
-details on using ranges can be found in the [`Ranges` article].
+example, `Range.atMost(2)` is a perfectly valid `Predicate<Integer>`. More
+details on using ranges can be found in the [`Range` article].
 
 ### Manipulating Functions and Predicates
 
