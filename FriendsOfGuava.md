@@ -6,7 +6,8 @@
 *   [Google Web Toolkit](https://github.com/gwtproject/gwt) - we support it
 *   [ICU4J](http://site.icu-project.org/) - unless all your users live in the
     same place
-*   [Joda-Time](http://www.joda.org/joda-time/) - if you can't use `java.time`, then you should use JodaTime!
+*   [Joda-Time](http://www.joda.org/joda-time/) - do not use JDK date/time
+    libraries (unless they're the new ones in JDK8)!
 *   [JUNG](http://jrtom.github.io/jung/) - a fully-featured graph library (if
     common.graph doesn't do what you want yet)
 *   [MOE](https://github.com/google/MOE) - this is how we keep our internal and

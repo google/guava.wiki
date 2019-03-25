@@ -115,16 +115,16 @@ constraints properly taken into account.
 
 Supported query operations include:
 
-| Method                   | Description                                       |
-| :----------------------- | :------------------------------------------------ |
-| `getType()`              | Returns the wrapped `java.lang.reflect.Type`.     |
-| `getRawType()`           | Returns the most-known runtime class.             |
-| `getSubtype(Class<?>)`   | Returns some subtype of `this` that has the specified raw class. For example, if this is `Iterable<String>` and the argument is `List.class`, the result will be `List<String>`.  |
-| `getSupertype(Class<?>)` | Generifies the specified raw class to be a supertype of this type. For example, if this is `Set<String>` and the argument is `Iterable.class`, the result will be `Iterable<String>`. |
-| `isAssignableFrom(type)` | Returns `true` if this type is assignable from the given type, taking into account generic parameters. `List<? extends Number>` is assignable from `List<Integer>`, but `List<String>` is not. |
-| `getTypes()`             | Returns the set of all classes and interfaces that this type is or is a subtype of. The returned `Set` also provides methods `classes()` and `interfaces()` to let you view only the superclasses and superinterfaces. |
-| `isArray()`              | Checks if this type is known to be an array, such as `int[]` or even `<? extends A[]>`. |
-| `getComponentType()`     | Returns the array component type.                 |
+Method                   | Description
+:----------------------- | :----------
+`getType()`              | Returns the wrapped `java.lang.reflect.Type`.
+`getRawType()`           | Returns the most-known runtime class.
+`getSubtype(Class<?>)`   | Returns some subtype of `this` that has the specified raw class. For example, if this is `Iterable<String>` and the argument is `List.class`, the result will be `List<String>`.
+`getSupertype(Class<?>)` | Generifies the specified raw class to be a supertype of this type. For example, if this is `Set<String>` and the argument is `Iterable.class`, the result will be `Iterable<String>`.
+`isSupertypeOf(type)`    | Returns true if this type is a supertype of the given type. "Supertype" is defined according to [the rules for type arguments](http://docs.oracle.com/javase/specs/jls/se8/html/jls-4.html#jls-4.5.1) introduced with Java generics.
+`getTypes()`             | Returns the set of all classes and interfaces that this type is or is a subtype of. The returned `Set` also provides methods `classes()` and `interfaces()` to let you view only the superclasses and superinterfaces.
+`isArray()`              | Checks if this type is known to be an array, such as `int[]` or even `<? extends A[]>`.
+`getComponentType()`     | Returns the array component type.
 
 #### resolveType
 
