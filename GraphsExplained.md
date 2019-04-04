@@ -222,6 +222,7 @@ use the corresponding `Builder` class: [`GraphBuilder`], [`ValueGraphBuilder`],
 or [`NetworkBuilder`]. Examples:
 
 ```java
+// Creating mutable graphs
 MutableGraph<Integer> graph = GraphBuilder.undirected().build();
 
 MutableValueGraph<City, Distance> roads = ValueGraphBuilder.directed().build();
@@ -233,6 +234,15 @@ MutableNetwork<Webpage, Link> webSnapshot = NetworkBuilder.directed()
     .expectedEdgeCount(1000000)
     .build();
 
+// Creating an immutable graph
+ImmutableGraph<Country> countryAdjacencyGraph =
+    GraphBuilder.undirected()
+        .<Country>immutable()
+        .putEdge(FRANCE, GERMANY)
+        .putEdge(FRANCE, BELGIUM)
+        .putEdge(GERMANY, BELGIUM)
+        .addNode(ICELAND)
+        .build();
 ```
 
 *   You can get an instance of a graph `Builder` in one of two ways:
@@ -242,13 +252,20 @@ MutableNetwork<Webpage, Link> webSnapshot = NetworkBuilder.directed()
         an existing graph instance.
 *   After you've created your `Builder` instance, you can optionally specify
     other characteristics and capabilities.
-*   You can call `build()` on the same `Builder` instance multiple times to
-    build multiple graph instances.
-*   You don't need to specify the node and edge types on the `Builder`;
-    specifying them on the graph type itself is sufficient.
-*   The `build()` method returns a `Mutable` subtype of the associated graph
-    type, which provides mutation methods; more on this in ["`Mutable` and
-    `Immutable` graphs"](#mutable-and-immutable-graphs), below.
+*   Building mutable graphs
+    *   You can call `build()` on the same `Builder` instance multiple times to
+        build multiple graph instances with the same configuration.
+    *   You don't need to specify the element type(s) on the `Builder`;
+        specifying them on the graph type itself is sufficient.
+    *   The `build()` method returns a `Mutable` subtype of the associated graph
+        type, which provides mutation methods; more on this in
+        ["`Mutable` and `Immutable` graphs"](#mutable-and-immutable-graphs),
+        below.
+*   Building immutable graphs
+    *   You can call `immmutable()` on the same `Builder` instance multiple
+        times to create multiple `ImmutableGraph.Builder` instances with the
+        same configuration.
+    *   You need to specify the element type(s) on the `immutable` call.
 
 ### Builder constraints vs. optimization hints
 
@@ -321,11 +338,25 @@ Unlike the other Guava `Immutable` types, however, these implementations do not
 have any method signatures for mutation methods, so they don't need to throw
 `UnsupportedOperationException` for attempted mutates.
 
-You create an instance of an `ImmutableGraph`, etc. by calling its static
-`copyOf()` method:
+You create an instance of an `ImmutableGraph`, etc. in one of two ways:
+
+Using `GraphBuilder`:
 
 ```java
-ImmutableGraph<Integer> immutableGraph = ImmutableGraph.copyOf(graph);
+ImmutableGraph<Integer> immutableGraph1 =
+    GraphBuilder.undirected()
+        .<Country>immutable()
+        .putEdge(FRANCE, GERMANY)
+        .putEdge(FRANCE, BELGIUM)
+        .putEdge(GERMANY, BELGIUM)
+        .addNode(ICELAND)
+        .build();
+```
+
+Using `ImmutableGraph.copyOf()`:
+
+```
+ImmutableGraph<Integer> immutableGraph2 = ImmutableGraph.copyOf(otherGraph);
 ```
 
 #### Guarantees
@@ -648,13 +679,15 @@ valueGraph.edgeValueOrDefault(u, v, null) != null;
 ### Basic `Graph` example
 
 ```java
-MutableGraph<Integer> graph = GraphBuilder.directed().build();
-graph.addNode(1);
-graph.putEdge(2, 3);  // also adds nodes 2 and 3 if not already present
+ImmutableGraph<Integer> graph =
+    GraphBuilder.directed()
+        .<Integer>immutable()
+        .addNode(1)
+        .putEdge(2, 3) // also adds nodes 2 and 3 if not already present
+        .putEdge(2, 3) // no effect; Graph does not support parallel edges
+        .build();
 
 Set<Integer> successorsOfTwo = graph.successors(2); // returns {3}
-
-graph.putEdge(2, 3);  // no effect; Graph does not support parallel edges
 ```
 
 ### Basic [`ValueGraph`] example
