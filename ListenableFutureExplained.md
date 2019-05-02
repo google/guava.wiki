@@ -156,15 +156,6 @@ Executor)`] and [`transformAsync(ListenableFuture<A>, AsyncFunction<A, B>,
 Executor)`], or [`ExecutorService.submit(Callable)`] and
 [`submitAsync(AsyncCallable<A>, Executor)`], etc.
 
-## CheckedFuture
-
-Guava also provides a [`CheckedFuture<V, X extends Exception>`] interface. A
-`CheckedFuture` is a `ListenableFuture` that includes versions of the get
-methods that can throw a checked exception. This makes it easier to create a
-future that executes logic which can throw an exception. To convert a
-`ListenableFuture` to a `CheckedFuture`, use
-[`Futures.makeChecked(ListenableFuture<V>, Function<Exception, X>)`].
-
 [`ListenableFuture`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/ListenableFuture.html
 [`addListener(Runnable, Executor)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/ListenableFuture.html#addListener-java.lang.Runnable-java.util.concurrent.Executor-
 [`Futures.addCallback(ListenableFuture<V>, FutureCallback<V>, Executor)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#addCallback-com.google.common.util.concurrent.ListenableFuture-com.google.common.util.concurrent.FutureCallback-java.util.concurrent.Executor-
@@ -192,7 +183,5 @@ future that executes logic which can throw an exception. To convert a
 [`successfulAsList(Iterable<ListenableFuture<V>>)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#successfulAsList-java.lang.Iterable-
 [`successfulAsList(ListenableFuture<V>...)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#successfulAsList-com.google.common.util.concurrent.ListenableFuture...-
 [`AsyncFunction<A, B>`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/AsyncFunction.html
-[`CheckedFuture<V, X extends Exception>`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/CheckedFuture.html
-[`Futures.makeChecked(ListenableFuture<V>, Function<Exception, X>)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#makeChecked-com.google.common.util.concurrent.ListenableFuture-com.google.common.base.Function-
 [`submitAsync(AsyncCallable<A>, Executor)`]:
 https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#submitAsync-com.google.common.util.concurrent.AsyncCallable-java.util.concurrent.Executor-
