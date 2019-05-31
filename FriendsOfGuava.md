@@ -23,8 +23,8 @@
     factories and more
 *   [Caliper](https://github.com/google/caliper) - we use it to benchmark our
     code
-*   [Dagger](https://google.github.io/dagger) - a high-performance dependency
-    injector using code generation
+*   [Dagger](https://dagger.dev) - a high-performance dependency injector using
+    code generation
 *   [Guice](https://github.com/google/guice) - a mature dependency injector that
     uses reflection
 *   [Jimfs](https://github.com/google/jimfs) - an on-heap `java.nio.file` file
