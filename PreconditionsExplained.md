@@ -21,7 +21,7 @@ Examples of the third variant:
 
 ```java
 checkArgument(i >= 0, "Argument was %s but expected nonnegative", i);
-checkArgument(i < j, "Expected i < j, but %s > %s", i, j);
+checkArgument(i < j, "Expected i < j, but %s >= %s", i, j);
 ```
 
 Signature (not including extra args)                   | Description                                                                                                                                                                                                                                                                 | Exception thrown on failure
