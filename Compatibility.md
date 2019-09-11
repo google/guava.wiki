@@ -26,10 +26,10 @@ Much of Guava is compatible with Google Web Toolkit (GWT), though we do not
 currently optimize code specifically for GWT. Guava APIs compatible with GWT are
 marked with the annotation `@GwtCompatible`.
 
-## Basics
+## Backward compatibility
 
-[Our README file][README] covers the basics: The only features we'll ever remove
-are `@Deprecated` and, occasionally, [`@Beta` methods and classes][Beta].
+[Our README file][README] covers the basics: The only APIs we expect to remove
+are [`@Beta` methods and classes][Beta].
 
 ## "Source-compatible since Guava release xx"
 
