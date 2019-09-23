@@ -101,8 +101,7 @@ exception.
 Overall, this use of `propagate` is so-so. It's unnecessary under Java 7. Under
 other versions, it saves a small amount of duplication, but so could a simple
 Extract Method refactoring. Additionally, use of `propagate` [makes it easy to
-accidentally wrap checked exceptions]
-(https://github.com/google/guava/commit/287bc67cac97052b13cbbc0358aed8054b14bd4a).
+accidentally wrap checked exceptions](https://github.com/google/guava/commit/287bc67cac97052b13cbbc0358aed8054b14bd4a).
 
 #### Unnecessary: Converting from "throws Throwable" to "throws Exception"
 
