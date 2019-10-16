@@ -66,11 +66,16 @@ double max = stats.max();
 ## Standard deviation of existing values
 
 Choose between `populationStandardDeviation` and `sampleStandardDeviation`; see
-the Javadoc of these methods to understand the difference.
+the Javadoc of these methods to understand the difference. You can get other
+statistics, such as mean, min, and max, from the same `Stats` instance.
 
 ```java
 double stddev = Stats.of(values).populationStandardDeviation();
+
+double stddev = primitiveStream.collect(toStats()).populationStandardDeviation();
 ```
+
+(The `toStats()` method is statically imported from `Stats`.)
 
 <a name="accumulate"></a>
 ## Mean and sample standard deviation of incoming values
