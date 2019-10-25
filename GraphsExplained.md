@@ -821,7 +821,9 @@ been released externally, he is working on a new version of `JUNG` which uses
 
 `JGraphT` is another third-party Java graph library that’s been around for a
 while. We're not as familiar with it, so we can’t comment on it in detail, but
-it has at least some things in common with `JUNG`.
+it has at least some things in common with `JUNG`. This library also includes a 
+number of [adapter classes](https://jgrapht.org/javadoc/org/jgrapht/graph/guava/package-summary.html)
+to adapt `common.graph` graphs into `JGraphT` graphs.
 
 Rolling your own solution is sometimes the right answer if you have very
 specific requirements. But just as you wouldn’t normally implement your own hash
