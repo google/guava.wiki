@@ -9,6 +9,7 @@ LoadingCache<Key, Graph> graphs = CacheBuilder.newBuilder()
        .removalListener(MY_LISTENER)
        .build(
            new CacheLoader<Key, Graph>() {
+             @Override
              public Graph load(Key key) throws AnyException {
                return createExpensiveGraph(key);
              }
