@@ -52,20 +52,24 @@ wherever `ExecutorService` would return a normal `Future`. To convert an
 
 ```java
 ListeningExecutorService service = MoreExecutors.listeningDecorator(Executors.newFixedThreadPool(10));
-ListenableFuture<Explosion> explosion = service.submit(new Callable<Explosion>() {
-  public Explosion call() {
-    return pushBigRedButton();
-  }
-});
-Futures.addCallback(explosion, new FutureCallback<Explosion>() {
-  // we want this handler to run immediately after we push the big red button!
-  public void onSuccess(Explosion explosion) {
-    walkAwayFrom(explosion);
-  }
-  public void onFailure(Throwable thrown) {
-    battleArchNemesis(); // escaped the explosion!
-  }
-});
+ListenableFuture<Explosion> explosion = service.submit(
+    new Callable<Explosion>() {
+      public Explosion call() {
+        return pushBigRedButton();
+      }
+    });
+Futures.addCallback(
+    explosion,
+    new FutureCallback<Explosion>() {
+      // we want this handler to run immediately after we push the big red button!
+      public void onSuccess(Explosion explosion) {
+        walkAwayFrom(explosion);
+      }
+      public void onFailure(Throwable thrown) {
+        battleArchNemesis(); // escaped the explosion!
+      }
+    },
+    service);
 ```
 
 Alternatively, if you're converting from an API based on [`FutureTask`], Guava
