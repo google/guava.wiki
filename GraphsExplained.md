@@ -225,7 +225,9 @@ or [`NetworkBuilder`]. Examples:
 // Creating mutable graphs
 MutableGraph<Integer> graph = GraphBuilder.undirected().build();
 
-MutableValueGraph<City, Distance> roads = ValueGraphBuilder.directed().build();
+MutableValueGraph<City, Distance> roads = ValueGraphBuilder.directed()
+    .incidentEdgeOrder(ElementOrder.stable())
+    .build();
 
 MutableNetwork<Webpage, Link> webSnapshot = NetworkBuilder.directed()
     .allowsParallelEdges(true)
@@ -343,7 +345,7 @@ You create an instance of an `ImmutableGraph`, etc. in one of two ways:
 Using `GraphBuilder`:
 
 ```java
-ImmutableGraph<Integer> immutableGraph1 =
+ImmutableGraph<Country> immutableGraph1 =
     GraphBuilder.undirected()
         .<Country>immutable()
         .putEdge(FRANCE, GERMANY)
@@ -358,6 +360,12 @@ Using `ImmutableGraph.copyOf()`:
 ```
 ImmutableGraph<Integer> immutableGraph2 = ImmutableGraph.copyOf(otherGraph);
 ```
+
+Immutable graphs are always guaranteed to provide a stable incident edge order.
+If the graph is populated using `GraphBuilder`, then the incident edge order
+will be insertion order where possible (see [`ElementOrder.stable()`] for more
+info). When using `copyOf`, then the incident edge order will be the order in
+which they are visited during the copy process.
 
 #### Guarantees
 
@@ -795,15 +803,12 @@ Not at this time. Graphs in the low millions of nodes should be workable, but
 you should think of this library as analogous to the Java Collections Framework
 types (`Map`, `List`, `Set`, and so on).
 
-### Why aren't successors/predecessors/in-edges/out-edges sorted/ordered?
+### How can I define the order of `successors(node)`?
 
-**tl;dr**: Returning sorted/ordered sets of incident edges or adjacent nodes
-would be quite expensive or infeasible in our implementations, since those sets
-are live views. That said, you could create a custom implementation of the
-`common.graph` interfaces that would have this behavior.
-
-For more discussion, see
-[this issue](https://github.com/google/guava/issues/2650).
+Setting `incidentEdgeOrder()` to [`ElementOrder.stable()`] in the graph builder
+makes sure that `successors(node)` returns the successors of `node` in the order
+that the edges were inserted. This is also true for most other methods that
+relate to the incident edges of a node, such as (such as `incidentEdges(node)`).
 
 ### Why should I use it instead of something else?
 
@@ -865,3 +870,4 @@ the greatest impact.
 [`SuccessorsFunction`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/SuccessorsFunction.html
 [`ValueGraph`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/ValueGraph.html
 [`ValueGraphBuilder`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/graph/ValueGraphBuilder.html
+[`ElementOrder.stable()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/graph/ElementOrder.html#stable--
