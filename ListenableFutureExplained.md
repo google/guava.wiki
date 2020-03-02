@@ -31,10 +31,9 @@ Executor)`], which specifies that when the computation represented by this
 
 ## Adding Callbacks
 
-Most users will prefer to use [`Futures.addCallback(ListenableFuture<V>,
-FutureCallback<V>, Executor)`], or the [version][no-executor-add-callback] which
-defaults to using `MoreExecutors.directExecutor()`, for use when the callback is
-fast and lightweight. A [`FutureCallback<V>`] implements two methods:
+Most users will prefer to use
+[`Futures.addCallback(ListenableFuture<V>, FutureCallback<V>, Executor)`]. A
+[`FutureCallback<V>`] implements two methods:
 
 *   [`onSuccess(V)`], the action to perform if the future succeeds, based on its
     result
@@ -163,7 +162,6 @@ Executor)`], or [`ExecutorService.submit(Callable)`] and
 [`ListenableFuture`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/ListenableFuture.html
 [`addListener(Runnable, Executor)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/ListenableFuture.html#addListener-java.lang.Runnable-java.util.concurrent.Executor-
 [`Futures.addCallback(ListenableFuture<V>, FutureCallback<V>, Executor)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#addCallback-com.google.common.util.concurrent.ListenableFuture-com.google.common.util.concurrent.FutureCallback-java.util.concurrent.Executor-
-[no-executor-add-callback]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#addCallback-com.google.common.util.concurrent.ListenableFuture-com.google.common.util.concurrent.FutureCallback-
 [`FutureCallback<V>`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/FutureCallback.html
 [`onSuccess(V)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/FutureCallback.html#onSuccess-V-
 [`onFailure(Throwable)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/FutureCallback.html#onFailure-java.lang.Throwable-
