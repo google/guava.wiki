@@ -1,6 +1,5 @@
 # String utilities
 
-[TOC] <!-- moe:strip_line -->
 
 ## Joiner
 
