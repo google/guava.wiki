@@ -1,5 +1,7 @@
 # String utilities
 
+[TOC]
+
 ## Joiner
 
 Joining together a sequence of strings with a separator can be unnecessarily
