@@ -122,7 +122,7 @@ if (friends.mightContain(dude)) {
 
 ## Hashing
 
-The `Hashing` utility class provides a number of stock hash functions and
+The [`Hashing`] utility class provides a number of stock hash functions and
 utilities to operate on `HashCode` objects.
 
 ### Provided Hash Functions
@@ -135,6 +135,8 @@ utilities to operate on `HashCode` objects.
 *   [`sha512()`]
 *   [`goodFastHash(int bits)`]
 
+For a complete list, see the [`Hashing`] javadocs.
+
 ### HashCode Operations
 
 Method                                            | Description
@@ -146,6 +148,7 @@ Method                                            | Description
 [`com.google.common.hash`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/hash/package-summary.html
 [`HashFunction`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/hash/HashFunction.html
 [`Hasher`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/hash/Hasher.html
+[`Hashing`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/hash/Hashing.html
 [`Funnel`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/hash/Funnel.html
 [`hash()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/hash/Hasher.html#hash--
 [`HashCode`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/hash/HashCode.html
