@@ -24,10 +24,14 @@ double mean = doubleStream.average().getAsDouble();
 ```
 
 <a name="max"></a>
-## Maximum (only) of existing values
+## Maximum (only) of existing values (ditto for minimum)
 
 ```java
 double max = doubleStream.max().getAsDouble();
+
+double max = Double.max(doubleA, doubleB);  // Java 8+ only
+
+double max = Doubles.max(doubleA, doubleB, doubleC);
 
 double max = Doubles.max(doubleArray);
 
