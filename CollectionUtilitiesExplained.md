@@ -206,22 +206,9 @@ applies for finding a `min()`.
 | `Comparable` instances<br>(e.g., `Duration`, `String`, `Long`, etc.) | [`Comparators.max(a, b)`] | [`Collections.max(asList(a, b, c))`] |
 | using a custom `Comparator`<br>(e.g., `MyType` with `myComparator`) | [`Comparators.max(a, b, comp)`] | [`Collections.max(asList(a, b, c), comp)`] |
 
-
 Note: We recommend static importing all of the methods involved in these
 solutions to simplify your code (e.g., prefer `max(asList(a, b, c))` over
 `Collections.max(Arrays.asList(a, b, c))`).
-
-[^unboxed primitives]: e.g., `long`, `int`, `double`, or `float`
-[^comparable instances]: e.g., `Duration` or `String`; also includes boxed
-    primitives (e.g., `Long`, `Integer`, etc.)
-[^custom comparator]: e.g., `MyType` with `myComparator`
-[`Comparators.max(a, b)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Comparators.html#max-T-T-
-[`Comparators.max(a, b, comp)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Comparators.html#max-T-T-java.util.Comparator-
-[`Math.max(a, b)`]: https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#max-long-long-
-[`Longs.max(a, b, c)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/Longs.html#max-long...-
-[`Ints.max(a, b, c)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/Ints.html#max-int...-
-[`Collections.max(asList(a, b, c))`]: https://docs.oracle.com/javase/8/docs/api/java/util/Collections.html#max-java.util.Collection-
-[`Collections.max(asList(a, b, c), comp)`]: https://docs.oracle.com/javase/8/docs/api/java/util/Collections.html#max-java.util.Collection-java.util.Comparator-
 
 ## Sets
 
