@@ -691,3 +691,10 @@ however, using [`ImmutableTable`] instead in most cases.
 [`ImmutableTable`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ImmutableTable.html
 [`unmodifiableTable`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Tables.html#unmodifiableTable-com.google.common.collect.Table-
 [`unmodifiableRowSortedTable`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Tables.html#unmodifiableRowSortedTable-com.google.common.collect.RowSortedTable-
+[`Comparators.max(a, b)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Comparators.html#max-T-T-
+[`Comparators.max(a, b, comp)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Comparators.html#max-T-T-java.util.Comparator-
+[`Math.max(a, b)`]: https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#max-long-long-
+[`Longs.max(a, b, c)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/Longs.html#max-long...-
+[`Ints.max(a, b, c)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/Ints.html#max-int...-
+[`Collections.max(asList(a, b, c))`]: https://docs.oracle.com/javase/8/docs/api/java/util/Collections.html#max-java.util.Collection-
+[`Collections.max(asList(a, b, c), comp)`]: https://docs.oracle.com/javase/8/docs/api/java/util/Collections.html#max-java.util.Collection-java.util.Comparator-
