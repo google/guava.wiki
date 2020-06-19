@@ -199,16 +199,13 @@ locations. The table below summarizes the best practices for this task.
 Only the `max()` solution is shown in the table below, but the same advice
 applies for finding a `min()`.
 
-| &nbsp;                  | exactly 2 instances  | more than 2 instances       |
-| ----------------------- | -------------------- | --------------------------- |
-| unboxed numeric         | [`Math.max(a, b)`]   | [`Longs.max(a, b, c)`],     |
-: primitives              :                      : [`Ints.max(a, b, c)`], etc. :
-: [^unboxed primitives]   :                      :                             :
-| `Comparable` instances  | [`Comparators.max(a, | [`Collections.max(asList(a, |
-: [^comparable instances] : b)`]                 : b, c))`]                    :
-| using a custom          | [`Comparators.max(a, | [`Collections.max(asList(a, |
-: `Comparator`            : b, comp)`]           : b, c), comp)`]              :
-: [^custom comparator]    :                      :                             :
+
+| What you're comparing | Exactly 2 instances | More than 2 instances |
+| --------------------- | ------------------- | --------------------- |
+| unboxed numeric primitives<br>(e.g., `long`, `int`, `double`, or `float`) | [`Math.max(a, b)`] | [`Longs.max(a, b, c)`],<br>[`Ints.max(a, b, c)`],<br>etc. | 
+| `Comparable` instances<br>(e.g., `Duration`, `String`, `Long`, etc.) | [`Comparators.max(a, b)`] | [`Collections.max(asList(a, b, c))`] |
+| using a custom `Comparator`<br>(e.g., `MyType` with `myComparator`) | [`Comparators.max(a, b, comp)`] | [`Collections.max(asList(a, b, c), comp)`] |
+
 
 Note: We recommend static importing all of the methods involved in these
 solutions to simplify your code (e.g., prefer `max(asList(a, b, c))` over
