@@ -199,15 +199,32 @@ locations. The table below summarizes the best practices for this task.
 Only the `max()` solution is shown in the table below, but the same advice
 applies for finding a `min()`.
 
-| What you're comparing | Exactly 2 instances | More than 2 instances |
-| --------------------- | ------------------- | --------------------- |
-| unboxed numeric primitives<br>(e.g., `long`, `int`, `double`, or `float`) | [`Math.max(a, b)`] | [`Longs.max(a, b, c)`],<br>[`Ints.max(a, b, c)`],<br>etc. | 
-| `Comparable` instances<br>(e.g., `Duration`, `String`, `Long`, etc.) | [`Comparators.max(a, b)`] | [`Collections.max(asList(a, b, c))`] |
-| using a custom `Comparator`<br>(e.g., `MyType` with `myComparator`) | [`Comparators.max(a, b, comp)`] | [`Collections.max(asList(a, b, c), comp)`] |
+| &nbsp;                  | exactly 2 instances  | more than 2 instances       |
+| ----------------------- | -------------------- | --------------------------- |
+| unboxed numeric         | [`Math.max(a, b)`]   | [`Longs.max(a, b, c)`],     |
+: primitives              :                      : [`Ints.max(a, b, c)`], etc. :
+: [^unboxed primitives]   :                      :                             :
+| `Comparable` instances  | [`Comparators.max(a, | [`Collections.max(asList(a, |
+: [^comparable instances] : b)`]                 : b, c))`]                    :
+| using a custom          | [`Comparators.max(a, | [`Collections.max(asList(a, |
+: `Comparator`            : b, comp)`]           : b, c), comp)`]              :
+: [^custom comparator]    :                      :                             :
 
 Note: We recommend static importing all of the methods involved in these
 solutions to simplify your code (e.g., prefer `max(asList(a, b, c))` over
 `Collections.max(Arrays.asList(a, b, c))`).
+
+[^unboxed primitives]: e.g., `long`, `int`, `double`, or `float`
+[^comparable instances]: e.g., `Duration` or `String`; also includes boxed
+    primitives (e.g., `Long`, `Integer`, etc.)
+[^custom comparator]: e.g., `MyType` with `myComparator`
+[`Comparators.max(a, b)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Comparators.html#max-T-T-
+[`Comparators.max(a, b, comp)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Comparators.html#max-T-T-java.util.Comparator-
+[`Math.max(a, b)`]: https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#max-long-long-
+[`Longs.max(a, b, c)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/Longs.html#max-long...-
+[`Ints.max(a, b, c)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/Ints.html#max-int...-
+[`Collections.max(asList(a, b, c))`]: https://docs.oracle.com/javase/8/docs/api/java/util/Collections.html#max-java.util.Collection-
+[`Collections.max(asList(a, b, c), comp)`]: https://docs.oracle.com/javase/8/docs/api/java/util/Collections.html#max-java.util.Collection-java.util.Comparator-
 
 ## Sets
 
@@ -677,10 +694,3 @@ however, using [`ImmutableTable`] instead in most cases.
 [`ImmutableTable`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ImmutableTable.html
 [`unmodifiableTable`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Tables.html#unmodifiableTable-com.google.common.collect.Table-
 [`unmodifiableRowSortedTable`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Tables.html#unmodifiableRowSortedTable-com.google.common.collect.RowSortedTable-
-[`Comparators.max(a, b)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Comparators.html#max-T-T-
-[`Comparators.max(a, b, comp)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Comparators.html#max-T-T-java.util.Comparator-
-[`Math.max(a, b)`]: https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#max-long-long-
-[`Longs.max(a, b, c)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/Longs.html#max-long...-
-[`Ints.max(a, b, c)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/Ints.html#max-int...-
-[`Collections.max(asList(a, b, c))`]: https://docs.oracle.com/javase/8/docs/api/java/util/Collections.html#max-java.util.Collection-
-[`Collections.max(asList(a, b, c), comp)`]: https://docs.oracle.com/javase/8/docs/api/java/util/Collections.html#max-java.util.Collection-java.util.Comparator-
