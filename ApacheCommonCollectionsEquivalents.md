@@ -1,6 +1,6 @@
 # Apache Commons Collections Equivalents
 
-# [CollectionUtils]([source])
+# [CollectionUtils][] ([source])
 
 `CollectionUtils`                                           | Guava
 :---------------------------------------------------------- | :----
@@ -50,5 +50,5 @@
 `Collection union(Collection, Collection)`                  | `Sets.union(a, b)`
 `Collection unmodifiableCollection(Collection)`             | `Collections.unmodifiableCollection/Set/List`/etc. (JDK) Consider `ImmutableCollection` types if you want immutability.
 
-[CollectionUtils]: http://commons.apache.org/collections/apidocs/org/apache/commons/collections/CollectionUtils.html
-[source]: http://svn.apache.org/viewvc/commons/proper/collections/trunk/src/java/org/apache/commons/collections/CollectionUtils.java?view=markup
+[CollectionUtils]: https://commons.apache.org/proper/commons-collections/apidocs/org/apache/commons/collections4/CollectionUtils.html
+[source]: https://gitbox.apache.org/repos/asf?p=commons-collections.git;a=blob;f=src/main/java/org/apache/commons/collections4/CollectionUtils.java
