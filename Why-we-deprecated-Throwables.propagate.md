@@ -204,10 +204,18 @@ More commonly (but still in only ~1% of callers), we saw people define helper me
 
 This point is both squishy and controversial. But it became clear that `propagate` had become something that many people do without thinking about it. That works out OK for many users, but it's not something we like to encourage with a library as widely used as Guava.
 
+### Throwing `RuntimeException` makes detecting other bugs harder
+
+Internally, we recommend treating `Throwable`, `Exception`, `Error`, and `RuntimeException` as if they were abstract, and encourage developers to avoid constructing or throwing a new instance of any of these types directly. `Throwables.propagate()` obviously violates this advice.
+
+Throwing `RuntimeException` or these other "top-level" types leaves your callers unable to safely handle your exception without risking catching other unrelated exceptions (like `NullPointerException`) at the same time. Even if you think no one should ever want to catch your exceptions and you just want to fail, there's no need to throw one of these types. Consider `AssertionError` or [`VerifyException`] in such cases, or another unchecked exception. See the [[Conditional Failures|ConditionalFailuresExplained]] page for more options.
+
 ## What to do
 
 - You can inline the method, of course.
 - In many cases, you'll be able to use `throw e` or `throw new RuntimeException(e)` with no change in behavior. This sometimes lets you remove other code.
-- In some other cases, you can use `throw new RuntimeException(e)` with an inconsequential change in behavior.
+- In other cases, you can use `throw new VerifyException(e)` with an inconsequential change in behavior. This is generally preferable to `throw new RuntimeException(e)`.
 - In still other cases, you may want to look at the higher-level APIs mentioned above.
 - You can create your own copy of the method and migrate to that.
+
+[`VerifyException`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/VerifyException.html
