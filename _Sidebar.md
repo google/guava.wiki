@@ -3,6 +3,7 @@
     * [[Using/avoiding null|UsingAndAvoidingNullExplained]]
       * [[Optional|UsingAndAvoidingNullExplained#optional]]
     * [[Preconditions|PreconditionsExplained]]
+    * [[Conditional Failures|ConditionalFailuresExplained]]
     * [[Ordering|OrderingExplained]]
       * [[Creation|OrderingExplained#creation]]
       * [[Chaining|OrderingExplained#chaining]]
