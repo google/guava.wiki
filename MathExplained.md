@@ -132,55 +132,57 @@ a few useful methods to [`DoubleMath`].
 | [`roundToBigInteger(double, RoundingMode)`] | Rounds the specified number to a `BigInteger`, if it is finite, failing fast otherwise. |
 | [`log2(double, RoundingMode)`]       | Takes the base-2 logarithm, and rounds to an `int` using the specified `RoundingMode`. Faster than `Math.log(double)`. |
 
-[`BigIntegerMath`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/BigIntegerMath.html
-[`DoubleMath`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/DoubleMath.html
-[`IntMath`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/IntMath.html
-[`Ints`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/primitives/Ints.html
+[`BigIntegerMath`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/BigIntegerMath.html
+[`DoubleMath`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/DoubleMath.html
+[`IntMath`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/IntMath.html
+[`Ints`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/primitives/Ints.html
+
 [Stats]: StatsExplained
-[`LinearTransformation`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/LinearTransformation.html
-[`LongMath`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/LongMath.html
-[`IntMath.checkedAdd`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/IntMath.html#checkedAdd-int-int-
-[`LongMath.checkedAdd`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/LongMath.html#checkedAdd-long-long-
-[`IntMath.checkedSubtract`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/IntMath.html#checkedSubtract-int-int-
-[`LongMath.checkedSubtract`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/LongMath.html#checkedSubtract-long-long-
-[`IntMath.checkedMultiply`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/IntMath.html#checkedMultiply-int-int-
-[`LongMath.checkedMultiply`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/LongMath.html#checkedMultiply-long-long-
-[`IntMath.checkedPow`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/IntMath.html#checkedPow-int-int-
-[`LongMath.checkedPow`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/LongMath.html#checkedPow-long-long-
+
+[`LinearTransformation`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/LinearTransformation.html
+[`LongMath`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/LongMath.html
+[`IntMath.checkedAdd`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/IntMath.html#checkedAdd-int-int-
+[`LongMath.checkedAdd`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/LongMath.html#checkedAdd-long-long-
+[`IntMath.checkedSubtract`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/IntMath.html#checkedSubtract-int-int-
+[`LongMath.checkedSubtract`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/LongMath.html#checkedSubtract-long-long-
+[`IntMath.checkedMultiply`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/IntMath.html#checkedMultiply-int-int-
+[`LongMath.checkedMultiply`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/LongMath.html#checkedMultiply-long-long-
+[`IntMath.checkedPow`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/IntMath.html#checkedPow-int-int-
+[`LongMath.checkedPow`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/LongMath.html#checkedPow-long-long-
 [`java.math.RoundingMode`]: http://docs.oracle.com/javase/8/docs/api/java/math/RoundingMode.html
-[`divide(int, int, RoundingMode)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/IntMath.html#divide-int-int-java.math.RoundingMode-
-[`divide(long, long, RoundingMode)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/LongMath.html#divide-long-long-java.math.RoundingMode-
-[`divide(BigInteger, BigInteger, RoundingMode)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/BigIntegerMath.html#divide-java.math.BigInteger-java.math.BigInteger-java.math.RoundingMode-
-[`log2(int, RoundingMode)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/IntMath.html#log2-int-java.math.RoundingMode-
-[`log2(long, RoundingMode)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/LongMath.html#log2-long-java.math.RoundingMode-
-[`log2(BigInteger, RoundingMode)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/BigIntegerMath.html#log2-java.math.BigInteger-java.math.RoundingMode-
-[`log10(int, RoundingMode)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/IntMath.html#log10-int-java.math.RoundingMode-
-[`log10(long, RoundingMode)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/LongMath.html#log10-long-java.math.RoundingMode-
-[`log10(BigInteger, RoundingMode)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/BigIntegerMath.html#log10-java.math.BigInteger-java.math.RoundingMode-
-[`sqrt(int, RoundingMode)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/IntMath.html#sqrt-int-java.math.RoundingMode-
-[`sqrt(long, RoundingMode)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/LongMath.html#sqrt-long-java.math.RoundingMode-
-[`sqrt(BigInteger, RoundingMode)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/BigIntegerMath.html#sqrt-java.math.BigInteger-java.math.RoundingMode-
-[`gcd(int, int)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/IntMath.html#gcd-int-int-
-[`gcd(long, long)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/LongMath.html#gcd-long-long-
+[`divide(int, int, RoundingMode)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/IntMath.html#divide-int-int-java.math.RoundingMode-
+[`divide(long, long, RoundingMode)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/LongMath.html#divide-long-long-java.math.RoundingMode-
+[`divide(BigInteger, BigInteger, RoundingMode)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/BigIntegerMath.html#divide-java.math.BigInteger-java.math.BigInteger-java.math.RoundingMode-
+[`log2(int, RoundingMode)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/IntMath.html#log2-int-java.math.RoundingMode-
+[`log2(long, RoundingMode)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/LongMath.html#log2-long-java.math.RoundingMode-
+[`log2(BigInteger, RoundingMode)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/BigIntegerMath.html#log2-java.math.BigInteger-java.math.RoundingMode-
+[`log10(int, RoundingMode)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/IntMath.html#log10-int-java.math.RoundingMode-
+[`log10(long, RoundingMode)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/LongMath.html#log10-long-java.math.RoundingMode-
+[`log10(BigInteger, RoundingMode)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/BigIntegerMath.html#log10-java.math.BigInteger-java.math.RoundingMode-
+[`sqrt(int, RoundingMode)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/IntMath.html#sqrt-int-java.math.RoundingMode-
+[`sqrt(long, RoundingMode)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/LongMath.html#sqrt-long-java.math.RoundingMode-
+[`sqrt(BigInteger, RoundingMode)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/BigIntegerMath.html#sqrt-java.math.BigInteger-java.math.RoundingMode-
+[`gcd(int, int)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/IntMath.html#gcd-int-int-
+[`gcd(long, long)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/LongMath.html#gcd-long-long-
 [`BigInteger.gcd(BigInteger)`]: http://docs.oracle.com/javase/8/docs/api/java/math/BigInteger.html#gcd-java.math.BigInteger-
-[`mod(int, int)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/IntMath.html#mod-int-int-
-[`mod(long, long)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/LongMath.html#mod-long-long-
+[`mod(int, int)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/IntMath.html#mod-int-int-
+[`mod(long, long)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/LongMath.html#mod-long-long-
 [`BigInteger.mod(BigInteger)`]: http://docs.oracle.com/javase/8/docs/api/java/math/BigInteger.html#mod-java.math.BigInteger-
-[`pow(int, int)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/IntMath.html#pow-int-int-
-[`pow(long, int)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/LongMath.html#pow-long-int-
+[`pow(int, int)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/IntMath.html#pow-int-int-
+[`pow(long, int)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/LongMath.html#pow-long-int-
 [`BigInteger.pow(int)`]: http://docs.oracle.com/javase/8/docs/api/java/math/BigInteger.html#pow-int-
-[`isPowerOfTwo(int)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/IntMath.html#isPowerOfTwo-int-
-[`isPowerOfTwo(long)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/LongMath.html#isPowerOfTwo-long-
-[`isPowerOfTwo(BigInteger)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/BigIntegerMath.html#isPowerOfTwo-java.math.BigInteger-
-[`IntMath.factorial(int)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/IntMath.html#factorial-int-
-[`LongMath.factorial(int)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/LongMath.html#factorial-int-
-[`BigIntegerMath.factorial(int)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/BigIntegerMath.html#factorial-int-
-[`IntMath.binomial(int, int)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/IntMath.html#binomial-int-int-
-[`LongMath.binomial(int, int)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/LongMath.html#binomial-int-int-
-[`BigIntegerMath.binomial(int, int)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/BigIntegerMath.html#binomial-int-int-
-[`DoubleMath`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/DoubleMath.html
-[`isMathematicalInteger(double)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/DoubleMath.html#isMathematicalInteger-double-
-[`roundToInt(double, RoundingMode)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/DoubleMath.html#roundToInt-double-java.math.RoundingMode-
-[`roundToLong(double, RoundingMode)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/DoubleMath.html#roundToLong-double-java.math.RoundingMode-
-[`roundToBigInteger(double, RoundingMode)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/DoubleMath.html#roundToBigInteger-double-java.math.RoundingMode-
-[`log2(double, RoundingMode)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/math/DoubleMath.html#log2-double-java.math.RoundingMode-
+[`isPowerOfTwo(int)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/IntMath.html#isPowerOfTwo-int-
+[`isPowerOfTwo(long)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/LongMath.html#isPowerOfTwo-long-
+[`isPowerOfTwo(BigInteger)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/BigIntegerMath.html#isPowerOfTwo-java.math.BigInteger-
+[`IntMath.factorial(int)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/IntMath.html#factorial-int-
+[`LongMath.factorial(int)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/LongMath.html#factorial-int-
+[`BigIntegerMath.factorial(int)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/BigIntegerMath.html#factorial-int-
+[`IntMath.binomial(int, int)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/IntMath.html#binomial-int-int-
+[`LongMath.binomial(int, int)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/LongMath.html#binomial-int-int-
+[`BigIntegerMath.binomial(int, int)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/BigIntegerMath.html#binomial-int-int-
+[`DoubleMath`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/DoubleMath.html
+[`isMathematicalInteger(double)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/DoubleMath.html#isMathematicalInteger-double-
+[`roundToInt(double, RoundingMode)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/DoubleMath.html#roundToInt-double-java.math.RoundingMode-
+[`roundToLong(double, RoundingMode)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/DoubleMath.html#roundToLong-double-java.math.RoundingMode-
+[`roundToBigInteger(double, RoundingMode)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/DoubleMath.html#roundToBigInteger-double-java.math.RoundingMode-
+[`log2(double, RoundingMode)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/math/DoubleMath.html#log2-double-java.math.RoundingMode-

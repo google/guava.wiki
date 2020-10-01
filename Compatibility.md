@@ -119,7 +119,8 @@ Set<List<Integer>> myLists = ImmutableSet.of(myList);
 
 [building]: UsingGuavaInYourBuild
 [use ProGuard]: UsingProGuardWithGuava
+
 [android-usage]: http://www.appbrain.com/stats/libraries/details/guava/google-guava
 [README]: https://github.com/google/guava/blob/master/README.md
-[Beta]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/annotations/class-use/Beta.html
-[`MoreObjects.toStringHelper`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/MoreObjects.html#toStringHelper-java.lang.Class-
+[Beta]: https://guava.dev/releases/snapshot/api/docs/com/google/common/annotations/class-use/Beta.html
+[`MoreObjects.toStringHelper`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/MoreObjects.html#toStringHelper-java.lang.Class-

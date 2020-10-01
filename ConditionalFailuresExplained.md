@@ -78,5 +78,5 @@ conditional failures conveys that context.
 [`AssertionError`]: https://docs.oracle.com/javase/8/docs/api/java/lang/AssertionError.html
 [Verification]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Verify.html
 [`VerifyException`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/VerifyException.html
-[`assertThat`]: http://google.github.io/truth/
+[`assertThat`]: https://truth.dev
 [`assertEquals`]: http://junit.sourceforge.net/javadoc/org/junit/Assert.html

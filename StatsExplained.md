@@ -177,17 +177,17 @@ double estimateXWhenYEquals5 = bestFit.inverse().transform(5);
 [`Arrays`]: https://docs.oracle.com/javase/8/docs/api/java/util/Arrays.html
 [`Collections`]: https://docs.oracle.com/javase/8/docs/api/java/util/Collections.html
 
-[`Doubles`]: http://google.github.io/guava/releases/snapshot-jre/api/docs/com/google/common/primitives/Doubles.html
+[`Doubles`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/Doubles.html
 
 [`DoubleStream`]: https://docs.oracle.com/javase/8/docs/api/java/util/stream/DoubleStream.html
 [`DoubleSummaryStatistics`]: https://docs.oracle.com/javase/8/docs/api/java/util/DoubleSummaryStatistics.html
 
-[`ImmutableIntArray`]: http://google.github.io/guava/releases/snapshot-jre/api/docs/com/google/common/primitives/ImmutableIntArray.html
-[`LinearTransformation`]: http://google.github.io/guava/releases/snapshot-jre/api/docs/com/google/common/math/LinearTransformation.html
-[`Longs`]: http://google.github.io/guava/releases/snapshot-jre/api/docs/com/google/common/primitives/Longs.html
-[`Ordering`]: http://google.github.io/guava/releases/snapshot-jre/api/docs/com/google/common/collect/Ordering.html
-[`PairedStatsAccumulator`]: http://google.github.io/guava/releases/snapshot-jre/api/docs/com/google/common/math/PairedStatsAccumulator.html
-[`Quantiles`]: http://google.github.io/guava/releases/snapshot-jre/api/docs/com/google/common/math/Quantiles.html
-[`Stats`]: http://google.github.io/guava/releases/snapshot-jre/api/docs/com/google/common/math/Stats.html
-[`StatsAccumulator`]: http://google.github.io/guava/releases/snapshot-jre/api/docs/com/google/common/math/StatsAccumulator.html
-[`Streams`]: http://google.github.io/guava/releases/snapshot-jre/api/docs/com/google/common/collect/Streams.html
+[`ImmutableIntArray`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/ImmutableIntArray.html
+[`LinearTransformation`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/math/LinearTransformation.html
+[`Longs`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/Longs.html
+[`Ordering`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Ordering.html
+[`PairedStatsAccumulator`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/math/PairedStatsAccumulator.html
+[`Quantiles`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/math/Quantiles.html
+[`Stats`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/math/Stats.html
+[`StatsAccumulator`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/math/StatsAccumulator.html
+[`Streams`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Streams.html

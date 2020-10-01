@@ -107,27 +107,27 @@ Method                                   | Description                          
 [`min(E, E, E, E...)`]                   | Returns the minimum of its arguments according to this ordering. If there are multiple least values, the first is returned.                       | [`max(E, E, E, E...)`]
 [`min(Iterable)`]                        | Returns the minimum element of the specified `Iterable`. Throws a `NoSuchElementException` if the `Iterable` is empty.                            | [`max(Iterable)`], [`min(Iterator)`], [`max(Iterator)`]
 
-[`Ordering`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html
-[`natural()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#natural--
-[`usingToString()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#usingToString--
-[`Ordering.from(Comparator)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#from-java.util.Comparator-
-[`reverse()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#reverse--
-[`nullsFirst()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#nullsFirst--
-[`nullsLast()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#nullsLast--
-[`compound(Comparator)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#compound-java.util.Comparator-
-[`lexicographical()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#lexicographical--
-[`onResultOf(Function)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#onResultOf-com.google.common.base.Function-
-[`greatestOf(Iterable iterable, int k)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#greatestOf-java.lang.Iterable-int-
-[`leastOf`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#leastOf-java.lang.Iterable-int-
-[`isOrdered(Iterable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#isOrdered-java.lang.Iterable-
-[`isStrictlyOrdered`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#isStrictlyOrdered-java.lang.Iterable-
-[`sortedCopy(Iterable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#sortedCopy-java.lang.Iterable-
-[`immutableSortedCopy`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#immutableSortedCopy-java.lang.Iterable-
-[`min(E, E)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#min-E-E-
-[`max(E, E)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#max-E-E-
-[`min(E, E, E, E...)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#min-E-E-E-E...-
-[`max(E, E, E, E...)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#max-E-E-E-E...-
-[`min(Iterable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#min-java.lang.Iterable-
-[`max(Iterable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#max-java.lang.Iterable-
-[`min(Iterator)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#min-java.util.Iterator-
-[`max(Iterator)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#max-java.util.Iterator-
+[`Ordering`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html
+[`natural()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#natural--
+[`usingToString()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#usingToString--
+[`Ordering.from(Comparator)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#from-java.util.Comparator-
+[`reverse()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#reverse--
+[`nullsFirst()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#nullsFirst--
+[`nullsLast()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#nullsLast--
+[`compound(Comparator)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#compound-java.util.Comparator-
+[`lexicographical()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#lexicographical--
+[`onResultOf(Function)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#onResultOf-com.google.common.base.Function-
+[`greatestOf(Iterable iterable, int k)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#greatestOf-java.lang.Iterable-int-
+[`leastOf`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#leastOf-java.lang.Iterable-int-
+[`isOrdered(Iterable)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#isOrdered-java.lang.Iterable-
+[`isStrictlyOrdered`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#isStrictlyOrdered-java.lang.Iterable-
+[`sortedCopy(Iterable)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#sortedCopy-java.lang.Iterable-
+[`immutableSortedCopy`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#immutableSortedCopy-java.lang.Iterable-
+[`min(E, E)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#min-E-E-
+[`max(E, E)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#max-E-E-
+[`min(E, E, E, E...)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#min-E-E-E-E...-
+[`max(E, E, E, E...)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#max-E-E-E-E...-
+[`min(Iterable)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#min-java.lang.Iterable-
+[`max(Iterable)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#max-java.lang.Iterable-
+[`min(Iterator)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#min-java.util.Iterator-
+[`max(Iterator)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#max-java.util.Iterator-

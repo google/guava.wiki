@@ -162,30 +162,30 @@ methods return *views*.
 
 [collection utilities]: CollectionUtilitiesExplained
 
-[`CharMatcher`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html
-[`CharMatcher.forPredicate`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#forPredicate-com.google.common.base.Predicate-
+[`CharMatcher`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html
+[`CharMatcher.forPredicate`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#forPredicate-com.google.common.base.Predicate-
 
 [`CharMatcher` article]: StringsExplained#CharMatcher
 [`Ranges` article]: RangesExplained
 
-[`Functions`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Functions.html
-[`forMap(Map<A, B>)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Functions.html#forMap-java.util.Map-
-[`compose(Function<B, C>, Function<A, B>)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Functions.html#compose-com.google.common.base.Function-com.google.common.base.Function-
-[`constant(T)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Functions.html#constant-E-
-[`identity()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Functions.html#identity--
-[`toStringFunction()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Functions.html#toStringFunction--
-[`Predicates`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Predicates.html
-[`instanceOf(Class)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Predicates.html#instanceOf-java.lang.Class-
-[`assignableFrom(Class)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Predicates.html#assignableFrom-java.lang.Class-
-[`contains(Pattern)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Predicates.html#contains-java.util.regex.Pattern-
-[`in(Collection)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Predicates.html#in-java.util.Collection-
-[`isNull()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Predicates.html#isNull--
-[`alwaysFalse()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Predicates.html#alwaysFalse--
-[`alwaysTrue()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Predicates.html#alwaysTrue--
-[`equalTo(Object)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Predicates.html#equalTo-T-
-[`compose(Predicate, Function)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Predicates.html#compose-com.google.common.base.Predicate-com.google.common.base.Function-
-[`and(Predicate...)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Predicates.html#and-com.google.common.base.Predicate...-
-[`or(Predicate...)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Predicates.html#or-com.google.common.base.Predicate...-
-[`not(Predicate)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Predicates.html#not-com.google.common.base.Predicate-
-[`Iterables.filter(Iterable, Predicate)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#filter-java.lang.Iterable-com.google.common.base.Predicate-
-[`FluentIterable.filter(Predicate)`]: http://google.github.io/guava/releases/12.0/api/docs/com/google/common/collect/FluentIterable.html#filter-com.google.common.base.Predicate-
+[`Functions`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Functions.html
+[`forMap(Map<A, B>)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Functions.html#forMap-java.util.Map-
+[`compose(Function<B, C>, Function<A, B>)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Functions.html#compose-com.google.common.base.Function-com.google.common.base.Function-
+[`constant(T)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Functions.html#constant-E-
+[`identity()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Functions.html#identity--
+[`toStringFunction()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Functions.html#toStringFunction--
+[`Predicates`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html
+[`instanceOf(Class)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html#instanceOf-java.lang.Class-
+[`assignableFrom(Class)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html#assignableFrom-java.lang.Class-
+[`contains(Pattern)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html#contains-java.util.regex.Pattern-
+[`in(Collection)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html#in-java.util.Collection-
+[`isNull()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html#isNull--
+[`alwaysFalse()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html#alwaysFalse--
+[`alwaysTrue()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html#alwaysTrue--
+[`equalTo(Object)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html#equalTo-T-
+[`compose(Predicate, Function)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html#compose-com.google.common.base.Predicate-com.google.common.base.Function-
+[`and(Predicate...)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html#and-com.google.common.base.Predicate...-
+[`or(Predicate...)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html#or-com.google.common.base.Predicate...-
+[`not(Predicate)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html#not-com.google.common.base.Predicate-
+[`Iterables.filter(Iterable, Predicate)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#filter-java.lang.Iterable-com.google.common.base.Predicate-
+[`FluentIterable.filter(Predicate)`]: https://guava.dev/releases/12.0/api/docs/com/google/common/collect/FluentIterable.html#filter-com.google.common.base.Predicate-

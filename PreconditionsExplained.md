@@ -50,10 +50,10 @@ you figure out which precondition failed while debugging. Additionally, you
 should provide helpful error messages, which is easier when each check is on its
 own line.
 
-[`checkArgument(boolean)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Preconditions.html#checkArgument-boolean-
-[`checkNotNull(T)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Preconditions.html#checkNotNull-T-
-[`checkState(boolean)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Preconditions.html#checkState-boolean-
-[`checkElementIndex(int index, int size)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Preconditions.html#checkElementIndex-int-int-
-[`checkPositionIndex(int index, int size)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Preconditions.html#checkPositionIndex-int-int-
-[`checkPositionIndexes(int start, int end, int size)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Preconditions.html#checkPositionIndexes-int-int-int-
+[`checkArgument(boolean)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Preconditions.html#checkArgument-boolean-
+[`checkNotNull(T)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Preconditions.html#checkNotNull-T-
+[`checkState(boolean)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Preconditions.html#checkState-boolean-
+[`checkElementIndex(int index, int size)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Preconditions.html#checkElementIndex-int-int-
+[`checkPositionIndex(int index, int size)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Preconditions.html#checkPositionIndex-int-int-
+[`checkPositionIndexes(int start, int end, int size)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Preconditions.html#checkPositionIndexes-int-int-int-
 [`Objects.requireNonNull`]: http://docs.oracle.com/javase/7/docs/api/java/util/Objects.html#requireNonNull(java.lang.Object,java.lang.String)

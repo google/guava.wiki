@@ -315,14 +315,14 @@ maintainability and testability. In cases when you have no choice while
 inter-operating with a legacy framework, this method helps to keep the code less
 ugly.
 
-[`TypeToken`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/reflect/TypeToken.html
+[`TypeToken`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/reflect/TypeToken.html
 [Guice]: https://github.com/google/guice
 [`TypeLiteral`]: https://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/TypeLiteral.html
 [`ParameterizedType`]: http://docs.oracle.com/javase/8/docs/api/java/lang/reflect/ParameterizedType.html
-[`Invokable`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/reflect/Invokable.html
-[`Reflection.newProxy(Class, InvocationHandler)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/reflect/Reflection.html#newProxy-java.lang.Class-java.lang.reflect.InvocationHandler-
-[`AbstractInvocationHandler`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/reflect/AbstractInvocationHandler.html
-[handleInvocation]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/reflect/AbstractInvocationHandler.html#handleInvocation-java.lang.Object-java.lang.reflect.Method-java.lang.Object[]-
-[`ClassPath`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/reflect/ClassPath.html
-[`ClassInfo`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/reflect/ClassPath.ClassInfo.html
-[`Reflection.initialize(Class...)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/reflect/Reflection.html#initialize-java.lang.Class...-
+[`Invokable`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/reflect/Invokable.html
+[`Reflection.newProxy(Class, InvocationHandler)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/reflect/Reflection.html#newProxy-java.lang.Class-java.lang.reflect.InvocationHandler-
+[`AbstractInvocationHandler`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/reflect/AbstractInvocationHandler.html
+[handleInvocation]: https://guava.dev/releases/snapshot/api/docs/com/google/common/reflect/AbstractInvocationHandler.html#handleInvocation-java.lang.Object-java.lang.reflect.Method-java.lang.Object[]-
+[`ClassPath`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/reflect/ClassPath.html
+[`ClassInfo`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/reflect/ClassPath.ClassInfo.html
+[`Reflection.initialize(Class...)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/reflect/Reflection.html#initialize-java.lang.Class...-

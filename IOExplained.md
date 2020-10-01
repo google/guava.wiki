@@ -164,64 +164,64 @@ contains a number of convenience methods that you might be interested in.
 | [`simplifyPath(String)`]            | Cleans up the path. Not always consistent with your filesystem; test carefully! |
 | [`fileTraverser()`]                 | Returns a `Traverser` that can traverse file trees                |
 
-[`ByteStreams`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteStreams.html
-[`CharStreams`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharStreams.html
-[ByteStreams.toByteArray]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteStreams.html#toByteArray-java.io.InputStream-
-[`String toString(Readable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharStreams.html#toString-java.lang.Readable-
-[`List<String> readLines(Readable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharStreams.html#readLines-java.lang.Readable-
-[`long copy(InputStream, OutputStream)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteStreams.html#copy-java.io.InputStream-java.io.OutputStream-
-[`long copy(Readable, Appendable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharStreams.html#copy-java.lang.Readable-java.lang.Appendable-
-[ByteStreams.readFully]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteStreams.html#readFully-java.io.InputStream-byte:A-
-[`void skipFully(InputStream, long)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteStreams.html#skipFully-java.io.InputStream-long-
-[`void skipFully(Reader, long)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharStreams.html#skipFully-java.io.Reader-long-
-[`OutputStream nullOutputStream()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteStreams.html#nullOutputStream--
-[`Writer nullWriter()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharStreams.html#nullWriter--
-[`ByteSource`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html
-[`CharSource`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html
-[`ByteSink`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSink.html
-[`CharSink`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSink.html
-[`Files.asByteSource(File)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/Files.html#asByteSource-java.io.File-
-[`Files.asCharSource(File, Charset)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/Files.html#asCharSource-java.io.File-java.nio.charset.Charset-
-[`MoreFiles.asByteSource(Path, OpenOption...)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/MoreFiles.html#asByteSource-java.nio.file.Path-java.nio.file.OpenOption...-
-[`MoreFiles.asCharSource(Path, Charset, OpenOption...)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/MoreFiles.html#asCharSource-java.nio.file.Path-java.nio.charset.Charset-java.nio.file.OpenOption...-
-[`Files.asByteSink(File, FileWriteMode...)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/Files.html#asByteSink-java.io.File-com.google.common.io.FileWriteMode...-
-[`MoreFiles.asByteSink(Path, OpenOption...)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/MoreFiles.html#asByteSink-java.nio.file.Path-java.nio.file.OpenOption...-
-[`Files.asCharSink(File, Charset, FileWriteMode...)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/Files.html#asCharSink-java.io.File-java.nio.charset.Charset-com.google.common.io.FileWriteMode...-
-[`MoreFiles.asCharSink(Path, Charset, OpenOption...)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/MoreFiles.html#asCharSink-java.nio.file.Path-java.nio.charset.Charset-java.nio.file.OpenOption...-
-[`Resources.asByteSource(URL)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/Resources.html#asByteSource-java.net.URL-
-[`Resources.asCharSource(URL, Charset)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/Resources.html#asCharSource-java.net.URL-java.nio.charset.Charset-
-[ByteSource.wrap]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#wrap-byte:A-
-[`CharSource.wrap(CharSequence)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#wrap-java.lang.CharSequence-
-[`ByteSource.concat(ByteSource...)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#concat-com.google.common.io.ByteSource...-
-[`CharSource.concat(CharSource...)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#concat-com.google.common.io.CharSource...-
-[`ByteSource.slice(long, long)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#slice-long-long-
-[`CharSource.asByteSource(Charset)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#asByteSource-java.nio.charset.Charset-
-[`ByteSource.asCharSource(Charset)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#asCharSource-java.nio.charset.Charset-
-[`ByteSink.asCharSink(Charset)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSink.html#asCharSink-java.nio.charset.Charset-
-[ByteSource.read]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#read--
-[`String read()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#read--
-[`ImmutableList<String> readLines()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#readLines--
-[`String readFirstLine()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#readFirstLine--
-[`long copyTo(ByteSink)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#copyTo-com.google.common.io.ByteSink-
-[`long copyTo(CharSink)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#copyTo-com.google.common.io.CharSink-
-[`long copyTo(OutputStream)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#copyTo-java.io.OutputStream-
-[`long copyTo(Appendable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#copyTo-java.lang.Appendable-
-[`Optional<Long> sizeIfKnown()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#sizeIfKnown--
-[`Optional<Long> lengthIfKnown()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#lengthIfKnown--
-[`long size()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#size--
-[`long length()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#length--
-[ByteSource.isEmpty]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#isEmpty--
-[CharSource.isEmpty]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSource.html#isEmpty--
-[`boolean contentEquals(ByteSource)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#contentEquals-com.google.common.io.ByteSource-
-[`HashCode hash(HashFunction)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#hash-com.google.common.hash.HashFunction-
-[ByteSink.write]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSink.html#write-byte:A-
-[`void write(CharSequence)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSink.html#write-java.lang.CharSequence-
-[`long writeFrom(InputStream)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/ByteSink.html#writeFrom-java.io.InputStream-
-[`long writeFrom(Readable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSink.html#writeFrom-java.lang.Readable-
-[`void writeLines(Iterable<? extends CharSequence>)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSink.html#writeLines-java.lang.Iterable-
-[`void writeLines(Iterable<? extends CharSequence>, String)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/CharSink.html#writeLines-java.lang.Iterable-java.lang.String-
-[`createParentDirs(File)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/Files.html#createParentDirs-java.io.File-
-[`getFileExtension(String)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/Files.html#getFileExtension-java.lang.String-
-[`getNameWithoutExtension(String)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/Files.html#getNameWithoutExtension-java.lang.String-
-[`simplifyPath(String)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/Files.html#simplifyPath-java.lang.String-
-[`fileTraverser()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/io/Files.html#fileTraverser--
+[`ByteStreams`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/ByteStreams.html
+[`CharStreams`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/CharStreams.html
+[ByteStreams.toByteArray]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/ByteStreams.html#toByteArray-java.io.InputStream-
+[`String toString(Readable)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/CharStreams.html#toString-java.lang.Readable-
+[`List<String> readLines(Readable)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/CharStreams.html#readLines-java.lang.Readable-
+[`long copy(InputStream, OutputStream)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/ByteStreams.html#copy-java.io.InputStream-java.io.OutputStream-
+[`long copy(Readable, Appendable)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/CharStreams.html#copy-java.lang.Readable-java.lang.Appendable-
+[ByteStreams.readFully]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/ByteStreams.html#readFully-java.io.InputStream-byte:A-
+[`void skipFully(InputStream, long)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/ByteStreams.html#skipFully-java.io.InputStream-long-
+[`void skipFully(Reader, long)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/CharStreams.html#skipFully-java.io.Reader-long-
+[`OutputStream nullOutputStream()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/ByteStreams.html#nullOutputStream--
+[`Writer nullWriter()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/CharStreams.html#nullWriter--
+[`ByteSource`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/ByteSource.html
+[`CharSource`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/CharSource.html
+[`ByteSink`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/ByteSink.html
+[`CharSink`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/CharSink.html
+[`Files.asByteSource(File)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/Files.html#asByteSource-java.io.File-
+[`Files.asCharSource(File, Charset)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/Files.html#asCharSource-java.io.File-java.nio.charset.Charset-
+[`MoreFiles.asByteSource(Path, OpenOption...)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/MoreFiles.html#asByteSource-java.nio.file.Path-java.nio.file.OpenOption...-
+[`MoreFiles.asCharSource(Path, Charset, OpenOption...)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/MoreFiles.html#asCharSource-java.nio.file.Path-java.nio.charset.Charset-java.nio.file.OpenOption...-
+[`Files.asByteSink(File, FileWriteMode...)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/Files.html#asByteSink-java.io.File-com.google.common.io.FileWriteMode...-
+[`MoreFiles.asByteSink(Path, OpenOption...)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/MoreFiles.html#asByteSink-java.nio.file.Path-java.nio.file.OpenOption...-
+[`Files.asCharSink(File, Charset, FileWriteMode...)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/Files.html#asCharSink-java.io.File-java.nio.charset.Charset-com.google.common.io.FileWriteMode...-
+[`MoreFiles.asCharSink(Path, Charset, OpenOption...)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/MoreFiles.html#asCharSink-java.nio.file.Path-java.nio.charset.Charset-java.nio.file.OpenOption...-
+[`Resources.asByteSource(URL)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/Resources.html#asByteSource-java.net.URL-
+[`Resources.asCharSource(URL, Charset)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/Resources.html#asCharSource-java.net.URL-java.nio.charset.Charset-
+[ByteSource.wrap]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#wrap-byte:A-
+[`CharSource.wrap(CharSequence)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/CharSource.html#wrap-java.lang.CharSequence-
+[`ByteSource.concat(ByteSource...)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#concat-com.google.common.io.ByteSource...-
+[`CharSource.concat(CharSource...)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/CharSource.html#concat-com.google.common.io.CharSource...-
+[`ByteSource.slice(long, long)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#slice-long-long-
+[`CharSource.asByteSource(Charset)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/CharSource.html#asByteSource-java.nio.charset.Charset-
+[`ByteSource.asCharSource(Charset)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#asCharSource-java.nio.charset.Charset-
+[`ByteSink.asCharSink(Charset)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/ByteSink.html#asCharSink-java.nio.charset.Charset-
+[ByteSource.read]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#read--
+[`String read()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/CharSource.html#read--
+[`ImmutableList<String> readLines()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/CharSource.html#readLines--
+[`String readFirstLine()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/CharSource.html#readFirstLine--
+[`long copyTo(ByteSink)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#copyTo-com.google.common.io.ByteSink-
+[`long copyTo(CharSink)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/CharSource.html#copyTo-com.google.common.io.CharSink-
+[`long copyTo(OutputStream)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#copyTo-java.io.OutputStream-
+[`long copyTo(Appendable)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/CharSource.html#copyTo-java.lang.Appendable-
+[`Optional<Long> sizeIfKnown()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#sizeIfKnown--
+[`Optional<Long> lengthIfKnown()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/CharSource.html#lengthIfKnown--
+[`long size()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#size--
+[`long length()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/CharSource.html#length--
+[ByteSource.isEmpty]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#isEmpty--
+[CharSource.isEmpty]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/CharSource.html#isEmpty--
+[`boolean contentEquals(ByteSource)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#contentEquals-com.google.common.io.ByteSource-
+[`HashCode hash(HashFunction)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/ByteSource.html#hash-com.google.common.hash.HashFunction-
+[ByteSink.write]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/ByteSink.html#write-byte:A-
+[`void write(CharSequence)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/CharSink.html#write-java.lang.CharSequence-
+[`long writeFrom(InputStream)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/ByteSink.html#writeFrom-java.io.InputStream-
+[`long writeFrom(Readable)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/CharSink.html#writeFrom-java.lang.Readable-
+[`void writeLines(Iterable<? extends CharSequence>)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/CharSink.html#writeLines-java.lang.Iterable-
+[`void writeLines(Iterable<? extends CharSequence>, String)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/CharSink.html#writeLines-java.lang.Iterable-java.lang.String-
+[`createParentDirs(File)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/Files.html#createParentDirs-java.io.File-
+[`getFileExtension(String)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/Files.html#getFileExtension-java.lang.String-
+[`getNameWithoutExtension(String)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/Files.html#getNameWithoutExtension-java.lang.String-
+[`simplifyPath(String)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/Files.html#simplifyPath-java.lang.String-
+[`fileTraverser()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/Files.html#fileTraverser--

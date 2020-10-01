@@ -102,18 +102,18 @@ critical for security reasons. Guava provides a flexible API for escaping text,
 and a number of built-in escapers, in the com.google.common.escape package.
 
 All escapers in Guava extend the
-[http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/escape/Escaper.html
+[https://guava.dev/releases/snapshot/api/docs/com/google/common/escape/Escaper.html
 Escaper] abstract class, and support the method String escape(String). Built-in
 Escaper instances can be found in several classes, depending on your needs:
-[http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/html/HtmlEscapers.html
+[https://guava.dev/releases/snapshot/api/docs/com/google/common/html/HtmlEscapers.html
 HtmlEscapers],
-[http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/xml/XmlEscapers.html
+[https://guava.dev/releases/snapshot/api/docs/com/google/common/xml/XmlEscapers.html
 XmlEscapers],
-[http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/escape/SourceCodeEscapers.html
+[https://guava.dev/releases/snapshot/api/docs/com/google/common/escape/SourceCodeEscapers.html
 SourceCodeEscapers],
-[http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/net/UriEscapers.html
+[https://guava.dev/releases/snapshot/api/docs/com/google/common/net/UriEscapers.html
 UriEscapers], or you can build your own with
-[http://google.github.io/guava/releases/snapshot/api/docs/ an Escapers.Builder].
+[https://guava.dev/releases/snapshot/api/docs/ an Escapers.Builder].
 To inspect an Escaper, you can use Escapers.computeReplacement to find the
 replacement string for a given character.
 -->
@@ -277,54 +277,55 @@ other programs.
 A limited number of general-purpose `String` utilities reside in the [`Strings`]
 class.
 
-[`Joiner`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Joiner.html
-[`Splitter`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.html
-[`Splitter.on(char)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.html#on-char-
-[`Splitter.on(CharMatcher)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.html#on-com.google.common.base.CharMatcher-
-[`Splitter.on(String)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.html#on-java.lang.String-
-[`Splitter.on(Pattern)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.html#on-java.util.regex.Pattern-
-[`Splitter.onPattern(String)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.html#onPattern-java.lang.String-
-[`Splitter.fixedLength(int)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.html#fixedLength-int-
-[`Splitter.splitToList(CharSequence)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.html#splitToList-java.lang.CharSequence-
-[`Splitter.withKeyValueSeparator()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.html#withKeyValueSeparator-java.lang.String-
+[`Joiner`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Joiner.html
+[`Splitter`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Splitter.html
+[`Splitter.on(char)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Splitter.html#on-char-
+[`Splitter.on(CharMatcher)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Splitter.html#on-com.google.common.base.CharMatcher-
+[`Splitter.on(String)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Splitter.html#on-java.lang.String-
+[`Splitter.on(Pattern)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Splitter.html#on-java.util.regex.Pattern-
+[`Splitter.onPattern(String)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Splitter.html#onPattern-java.lang.String-
+[`Splitter.fixedLength(int)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Splitter.html#fixedLength-int-
+[`Splitter.splitToList(CharSequence)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Splitter.html#splitToList-java.lang.CharSequence-
+[`Splitter.withKeyValueSeparator()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Splitter.html#withKeyValueSeparator-java.lang.String-
 [`MapSplitter`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.MapSplitter.html
-[`omitEmptyStrings()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.html#omitEmptyStrings--
-[`trimResults()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.html#trimResults--
-[`trimResults(CharMatcher)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.html#trimResults-com.google.common.base.CharMatcher-
-[`limit(int)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Splitter.html#limit-int-
-[`any()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#any--
-[`none()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#none--
-[`whitespace()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#whitespace--
-[`breakingWhitespace()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#breakingWhitespace--
-[`invisible()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#invisible--
-[`digit()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#digit--
-[`javaLetter()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#javaLetter--
-[`javaDigit()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#javaDigit--
-[`javaLetterOrDigit()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#javaLetterOrDigit--
-[`javaIsoControl()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#javaIsoControl--
-[`javaLowerCase()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#javaLowerCase--
-[`javaUpperCase()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#javaUpperCase--
-[`ascii()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#ascii--
-[`singleWidth()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#singleWidth--
-[`anyOf(CharSequence)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#anyOf-java.lang.CharSequence-
-[`is(char)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#is-char-
-[`inRange(char, char)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#inRange-char-char-
-[`negate()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#negate--
-[`and(CharMatcher)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#and-com.google.common.base.CharMatcher-
-[`or(CharMatcher)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#or-com.google.common.base.CharMatcher-
-[wide variety]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#method_summary
-[`collapseFrom(CharSequence, char)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#collapseFrom-java.lang.CharSequence-char-
-[`matchesAllOf(CharSequence)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#matchesAllOf-java.lang.CharSequence-
-[`removeFrom(CharSequence)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#removeFrom-java.lang.CharSequence-
-[`retainFrom(CharSequence)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#retainFrom-java.lang.CharSequence-
-[`trimFrom(CharSequence)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#trimFrom-java.lang.CharSequence-
-[`replaceFrom(CharSequence, CharSequence)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#replaceFrom-java.lang.CharSequence-java.lang.CharSequence-
-[`Charsets`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Charsets.html
+[`omitEmptyStrings()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Splitter.html#omitEmptyStrings--
+[`trimResults()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Splitter.html#trimResults--
+[`trimResults(CharMatcher)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Splitter.html#trimResults-com.google.common.base.CharMatcher-
+[`limit(int)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Splitter.html#limit-int-
+[`any()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#any--
+[`none()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#none--
+[`whitespace()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#whitespace--
+[`breakingWhitespace()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#breakingWhitespace--
+[`invisible()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#invisible--
+[`digit()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#digit--
+[`javaLetter()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#javaLetter--
+[`javaDigit()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#javaDigit--
+[`javaLetterOrDigit()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#javaLetterOrDigit--
+[`javaIsoControl()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#javaIsoControl--
+[`javaLowerCase()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#javaLowerCase--
+[`javaUpperCase()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#javaUpperCase--
+[`ascii()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#ascii--
+[`singleWidth()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#singleWidth--
+[`anyOf(CharSequence)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#anyOf-java.lang.CharSequence-
+[`is(char)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#is-char-
+[`inRange(char, char)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#inRange-char-char-
+[`negate()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#negate--
+[`and(CharMatcher)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#and-com.google.common.base.CharMatcher-
+[`or(CharMatcher)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#or-com.google.common.base.CharMatcher-
+[wide variety]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#method_summary
+[`collapseFrom(CharSequence, char)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#collapseFrom-java.lang.CharSequence-char-
+[`matchesAllOf(CharSequence)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#matchesAllOf-java.lang.CharSequence-
+[`removeFrom(CharSequence)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#removeFrom-java.lang.CharSequence-
+[`retainFrom(CharSequence)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#retainFrom-java.lang.CharSequence-
+[`trimFrom(CharSequence)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#trimFrom-java.lang.CharSequence-
+[`replaceFrom(CharSequence, CharSequence)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#replaceFrom-java.lang.CharSequence-java.lang.CharSequence-
+[`Charsets`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Charsets.html
 [`StandardCharsets`]: http://docs.oracle.com/javase/7/docs/api/java/nio/charset/StandardCharsets.html
-[`LOWER_CAMEL`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CaseFormat.html#LOWER_CAMEL
-[`LOWER_HYPHEN`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CaseFormat.html#LOWER_HYPHEN
-[`LOWER_UNDERSCORE`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CaseFormat.html#LOWER_UNDERSCORE
-[`UPPER_CAMEL`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CaseFormat.html#UPPER_CAMEL
-[`UPPER_UNDERSCORE`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/CaseFormat.html#UPPER_UNDERSCORE
-[`Strings`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Strings.html
+[`LOWER_CAMEL`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CaseFormat.html#LOWER_CAMEL
+[`LOWER_HYPHEN`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CaseFormat.html#LOWER_HYPHEN
+[`LOWER_UNDERSCORE`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CaseFormat.html#LOWER_UNDERSCORE
+[`UPPER_CAMEL`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CaseFormat.html#UPPER_CAMEL
+[`UPPER_UNDERSCORE`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CaseFormat.html#UPPER_UNDERSCORE
+[`Strings`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Strings.html
+
 [`Predicate\<Character>`]: FunctionalExplained#predicate

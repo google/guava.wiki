@@ -169,25 +169,25 @@ should end immediately. Note that `computeNext` assumes that a `null` value
 implies the end of iteration -- `AbstractSequentialIterator` cannot be used to
 implement an iterator which may return `null`.
 
-[`ForwardingCollection`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ForwardingCollection.html
-[`ForwardingList`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ForwardingList.html
-[`ForwardingSet`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ForwardingSet.html
-[`ForwardingSortedSet`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ForwardingSortedSet.html
-[`ForwardingMap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ForwardingMap.html
-[`ForwardingSortedMap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ForwardingSortedMap.html
-[`ForwardingConcurrentMap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ForwardingConcurrentMap.html
-[`ForwardingMapEntry`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ForwardingMapEntry.html
-[`ForwardingQueue`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ForwardingQueue.html
-[`ForwardingIterator`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ForwardingIterator.html
-[`ForwardingListIterator`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ForwardingListIterator.html
-[`ForwardingMultiset`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ForwardingMultiset.html
-[`ForwardingMultimap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ForwardingMultimap.html
-[`ForwardingListMultimap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ForwardingListMultimap.html
-[`ForwardingSetMultimap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ForwardingSetMultimap.html
-[`Iterators.peekingIterator(Iterator)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Iterators.html#peekingIterator-java.util.Iterator-
-[`PeekingIterator`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/PeekingIterator.html
-[`peek()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/PeekingIterator.html#peek--
-[`AbstractIterator`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/AbstractIterator.html
-[`computeNext()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/AbstractIterator.html#computeNext--
-[`AbstractSequentialIterator`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/AbstractSequentialIterator.html
-[`computeNext(T)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/AbstractSequentialIterator.html#computeNext-T-
+[`ForwardingCollection`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ForwardingCollection.html
+[`ForwardingList`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ForwardingList.html
+[`ForwardingSet`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ForwardingSet.html
+[`ForwardingSortedSet`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ForwardingSortedSet.html
+[`ForwardingMap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ForwardingMap.html
+[`ForwardingSortedMap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ForwardingSortedMap.html
+[`ForwardingConcurrentMap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ForwardingConcurrentMap.html
+[`ForwardingMapEntry`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ForwardingMapEntry.html
+[`ForwardingQueue`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ForwardingQueue.html
+[`ForwardingIterator`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ForwardingIterator.html
+[`ForwardingListIterator`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ForwardingListIterator.html
+[`ForwardingMultiset`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ForwardingMultiset.html
+[`ForwardingMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ForwardingMultimap.html
+[`ForwardingListMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ForwardingListMultimap.html
+[`ForwardingSetMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ForwardingSetMultimap.html
+[`Iterators.peekingIterator(Iterator)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterators.html#peekingIterator-java.util.Iterator-
+[`PeekingIterator`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/PeekingIterator.html
+[`peek()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/PeekingIterator.html#peek--
+[`AbstractIterator`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/AbstractIterator.html
+[`computeNext()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/AbstractIterator.html#computeNext--
+[`AbstractSequentialIterator`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/AbstractSequentialIterator.html
+[`computeNext(T)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/AbstractSequentialIterator.html#computeNext-T-

@@ -155,22 +155,33 @@ Interface                  | JDK or Guava? | Immutable Version
 [`Table`]                  | Guava         | [`ImmutableTable`]
 
 [using-and-avoiding-null]: UsingAndAvoidingNullExplained
-[`ImmutableCollection`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ImmutableCollection.html
-[`ImmutableList`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ImmutableList.html
-[`ImmutableSet`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ImmutableSet.html
-[`ImmutableSortedSet`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ImmutableSortedSet.html
-[`ImmutableMap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ImmutableMap.html
-[`ImmutableSortedMap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ImmutableSortedMap.html
+
+[`ImmutableCollection`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableCollection.html
+[`ImmutableList`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableList.html
+[`ImmutableSet`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableSet.html
+[`ImmutableSortedSet`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableSortedSet.html
+[`ImmutableMap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableMap.html
+[`ImmutableSortedMap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableSortedMap.html
+
 [`Multiset`]: NewCollectionTypesExplained#Multiset
-[`ImmutableMultiset`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ImmutableMultiset.html
-[`ImmutableSortedMultiset`]: http://google.github.io/guava/releases/12.0/api/docs/com/google/common/collect/ImmutableSortedMultiset.html
+
+[`ImmutableMultiset`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableMultiset.html
+[`ImmutableSortedMultiset`]: https://guava.dev/releases/12.0/api/docs/com/google/common/collect/ImmutableSortedMultiset.html
+
 [`Multimap`]: NewCollectionTypesExplained#Multimap
-[`ImmutableMultimap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ImmutableMultimap.html
-[`ImmutableListMultimap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ImmutableListMultimap.html
-[`ImmutableSetMultimap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ImmutableSetMultimap.html
+
+[`ImmutableMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableMultimap.html
+[`ImmutableListMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableListMultimap.html
+[`ImmutableSetMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableSetMultimap.html
+
 [`BiMap`]: NewCollectionTypesExplained#BiMap
-[`ImmutableBiMap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ImmutableBiMap.html
+
+[`ImmutableBiMap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableBiMap.html
+
 [`ClassToInstanceMap`]: NewCollectionTypesExplained#ClassToInstanceMap
-[`ImmutableClassToInstanceMap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ImmutableClassToInstanceMap.html
+
+[`ImmutableClassToInstanceMap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableClassToInstanceMap.html
+
 [`Table`]: NewCollectionTypesExplained#Table
-[`ImmutableTable`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ImmutableTable.html
+
+[`ImmutableTable`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableTable.html

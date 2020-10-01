@@ -450,40 +450,42 @@ However, a fix could be risky. Instead of fixing the problem, we may put
 additional effort into a proposed `AsyncLoadingCache`, which would return
 `Future` objects with correct interruption behavior.
 
-[`CacheLoader`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/CacheLoader.html
-[`get(K)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/LoadingCache.html#get-K-
-[`CacheLoader.loadAll`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/CacheLoader.html#loadAll-java.lang.Iterable-
-[`get(K, Callable<V>)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/Cache.html#get-java.lang.Object-java.util.concurrent.Callable-
-[`cache.put(key, value)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/Cache.html#put-K-V-
-[`CacheBuilder.maximumSize(long)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/CacheBuilder.html#maximumSize-long-
-[`CacheBuilder.weigher(Weigher)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/CacheBuilder.html#weigher-com.google.common.cache.Weigher-
-[`CacheBuilder.maximumWeight(long)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/CacheBuilder.html#maximumWeight-long-
+[`CacheLoader`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheLoader.html
+[`get(K)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/LoadingCache.html#get-K-
+[`CacheLoader.loadAll`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheLoader.html#loadAll-java.lang.Iterable-
+[`get(K, Callable<V>)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/Cache.html#get-java.lang.Object-java.util.concurrent.Callable-
+[`cache.put(key, value)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/Cache.html#put-K-V-
+[`CacheBuilder.maximumSize(long)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheBuilder.html#maximumSize-long-
+[`CacheBuilder.weigher(Weigher)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheBuilder.html#weigher-com.google.common.cache.Weigher-
+[`CacheBuilder.maximumWeight(long)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheBuilder.html#maximumWeight-long-
 [`expireAfterAccess(long, TimeUnit)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/CacheBuilder.html#expireAfterAccess-long-java.util.concurrent.TimeUnit-
+
 [size-based eviction]: #Size-based-Eviction
+
 [`expireAfterWrite(long, TimeUnit)`]: https://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/CacheBuilder.html#expireAfterWrite-long-java.util.concurrent.TimeUnit-
-[Ticker]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Ticker.html
-[`CacheBuilder.ticker(Ticker)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/CacheBuilder.html#ticker-com.google.common.base.Ticker-
+[Ticker]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Ticker.html
+[`CacheBuilder.ticker(Ticker)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheBuilder.html#ticker-com.google.common.base.Ticker-
 [weak references]: http://docs.oracle.com/javase/6/docs/api/java/lang/ref/WeakReference.html
 [soft references]: http://docs.oracle.com/javase/6/docs/api/java/lang/ref/SoftReference.html
-[`CacheBuilder.weakKeys()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/CacheBuilder.html#weakKeys--
-[`CacheBuilder.weakValues()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/CacheBuilder.html#weakValues--
-[`CacheBuilder.softValues()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/CacheBuilder.html#softValues--
-[`Cache.invalidate(key)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/Cache.html#invalidate-java.lang.Object-
-[`Cache.invalidateAll(keys)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/Cache.html#invalidateAll-java.lang.Iterable-
-[`Cache.invalidateAll()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/Cache.html#invalidateAll--
-[`CacheBuilder.removalListener(RemovalListener)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/CacheBuilder.html#removalListener-com.google.common.cache.RemovalListener-
-[`RemovalListener`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/RemovalListener.html
-[`RemovalNotification`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/RemovalNotification.html
-[`RemovalCause`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/RemovalCause.html
-[`RemovalListeners.asynchronous(RemovalListener, Executor)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/RemovalListeners.html#asynchronous-com.google.common.cache.RemovalListener-java.util.concurrent.Executor-
-[`Cache.cleanUp()`]: http://google.github.io/guava/releases/11.0.1/api/docs/com/google/common/cache/Cache.html#cleanUp--
+[`CacheBuilder.weakKeys()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheBuilder.html#weakKeys--
+[`CacheBuilder.weakValues()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheBuilder.html#weakValues--
+[`CacheBuilder.softValues()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheBuilder.html#softValues--
+[`Cache.invalidate(key)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/Cache.html#invalidate-java.lang.Object-
+[`Cache.invalidateAll(keys)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/Cache.html#invalidateAll-java.lang.Iterable-
+[`Cache.invalidateAll()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/Cache.html#invalidateAll--
+[`CacheBuilder.removalListener(RemovalListener)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheBuilder.html#removalListener-com.google.common.cache.RemovalListener-
+[`RemovalListener`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/RemovalListener.html
+[`RemovalNotification`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/RemovalNotification.html
+[`RemovalCause`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/RemovalCause.html
+[`RemovalListeners.asynchronous(RemovalListener, Executor)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/RemovalListeners.html#asynchronous-com.google.common.cache.RemovalListener-java.util.concurrent.Executor-
+[`Cache.cleanUp()`]: https://guava.dev/releases/11.0.1/api/docs/com/google/common/cache/Cache.html#cleanUp--
 [`ScheduledExecutorService`]: http://docs.oracle.com/javase/8/docs/api/java/util/concurrent/ScheduledExecutorService.html
-[`LoadingCache.refresh(K)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/LoadingCache.html#refresh-K-
-[`CacheLoader.reload(K, V)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/CacheLoader.html#reload-K-V-
-[`CacheBuilder.refreshAfterWrite(long, TimeUnit)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/CacheBuilder.html#refreshAfterWrite-long-java.util.concurrent.TimeUnit-
-[`CacheBuilder.recordStats()`]: http://google.github.io/guava/releases/12.0/api/docs/com/google/common/cache/CacheBuilder.html#recordStats--
-[`Cache.stats()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/Cache.html#stats--
-[`CacheStats`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/CacheStats.html
-[`hitRate()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/CacheStats.html#hitRate--
-[`averageLoadPenalty()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/CacheStats.html#averageLoadPenalty--
-[`evictionCount()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/cache/CacheStats.html#evictionCount--
+[`LoadingCache.refresh(K)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/LoadingCache.html#refresh-K-
+[`CacheLoader.reload(K, V)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheLoader.html#reload-K-V-
+[`CacheBuilder.refreshAfterWrite(long, TimeUnit)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheBuilder.html#refreshAfterWrite-long-java.util.concurrent.TimeUnit-
+[`CacheBuilder.recordStats()`]: https://guava.dev/releases/12.0/api/docs/com/google/common/cache/CacheBuilder.html#recordStats--
+[`Cache.stats()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/Cache.html#stats--
+[`CacheStats`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheStats.html
+[`hitRate()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheStats.html#hitRate--
+[`averageLoadPenalty()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheStats.html#averageLoadPenalty--
+[`evictionCount()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheStats.html#evictionCount--

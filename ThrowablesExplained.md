@@ -47,13 +47,13 @@ providing three useful methods whose signatures are self-explanatory:
 *   [`List<Throwable> getCausalChain(Throwable)`]
 *   [`String getStackTraceAsString(Throwable)`]
 
-[`Futures.get`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#getUnchecked-java.util.concurrent.Future-
-[`List<Throwable> getCausalChain(Throwable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Throwables.html#getCausalChain-java.lang.Throwable-
+[`Futures.get`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/Futures.html#getUnchecked-java.util.concurrent.Future-
+[`List<Throwable> getCausalChain(Throwable)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Throwables.html#getCausalChain-java.lang.Throwable-
 [multicatch]: http://docs.oracle.com/javase/7/docs/technotes/guides/language/catch-multiple.html
-[`String getStackTraceAsString(Throwable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Throwables.html#getStackTraceAsString-java.lang.Throwable-
-[`Throwable getRootCause(Throwable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Throwables.html#getRootCause-java.lang.Throwable-
-[`Throwables`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Throwables.html
-[`Throwables.propagate(Throwable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Throwables.html#propagate-java.lang.Throwable-
-[`void propagateIfPossible(Throwable, Class<X extends Throwable>) throws X`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Throwables.html#propagateIfPossible-java.lang.Throwable-java.lang.Class-
-[`void throwIfInstanceOf(Throwable, Class<X extends Exception>) throws X`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Throwables.html#throwIfInstanceOf-java.lang.Throwable-java.lang.Class-
-[`void throwIfUnchecked(Throwable)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/base/Throwables.html#throwIfUnchecked-java.lang.Throwable-
+[`String getStackTraceAsString(Throwable)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Throwables.html#getStackTraceAsString-java.lang.Throwable-
+[`Throwable getRootCause(Throwable)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Throwables.html#getRootCause-java.lang.Throwable-
+[`Throwables`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Throwables.html
+[`Throwables.propagate(Throwable)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Throwables.html#propagate-java.lang.Throwable-
+[`void propagateIfPossible(Throwable, Class<X extends Throwable>) throws X`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Throwables.html#propagateIfPossible-java.lang.Throwable-java.lang.Class-
+[`void throwIfInstanceOf(Throwable, Class<X extends Exception>) throws X`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Throwables.html#throwIfInstanceOf-java.lang.Throwable-java.lang.Class-
+[`void throwIfUnchecked(Throwable)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Throwables.html#throwIfUnchecked-java.lang.Throwable-

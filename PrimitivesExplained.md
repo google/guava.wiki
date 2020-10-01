@@ -150,35 +150,35 @@ use and conversion easier.
 
 [`Arrays`]: http://docs.oracle.com/javase/8/docs/api/java/util/Arrays.html
 [`Integer`]: http://docs.oracle.com/javase/8/docs/api/java/lang/Integer.html
-[`Bytes`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/primitives/Bytes.html
-[`SignedBytes`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/primitives/SignedBytes.html
-[`UnsignedBytes`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/primitives/UnsignedBytes.html
-[`Shorts`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/primitives/Shorts.html
-[`Ints`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/primitives/Ints.html
-[`UnsignedInteger`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/primitives/UnsignedInteger.html
-[`UnsignedInts`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/primitives/UnsignedInts.html
-[`Longs`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/primitives/Longs.html
-[`UnsignedLong`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/primitives/UnsignedLong.html
-[`UnsignedLongs`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/primitives/UnsignedLongs.html
-[`Floats`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/primitives/Floats.html
-[`Doubles`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/primitives/Doubles.html
-[`Chars`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/primitives/Chars.html
-[`Booleans`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/primitives/Booleans.html
+[`Bytes`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/primitives/Bytes.html
+[`SignedBytes`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/primitives/SignedBytes.html
+[`UnsignedBytes`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/primitives/UnsignedBytes.html
+[`Shorts`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/primitives/Shorts.html
+[`Ints`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/primitives/Ints.html
+[`UnsignedInteger`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/primitives/UnsignedInteger.html
+[`UnsignedInts`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/primitives/UnsignedInts.html
+[`Longs`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/primitives/Longs.html
+[`UnsignedLong`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/primitives/UnsignedLong.html
+[`UnsignedLongs`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/primitives/UnsignedLongs.html
+[`Floats`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/primitives/Floats.html
+[`Doubles`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/primitives/Doubles.html
+[`Chars`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/primitives/Chars.html
+[`Booleans`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/primitives/Booleans.html
 [`Arrays.asList`]: http://docs.oracle.com/javase/8/docs/api/java/util/Arrays.html#asList-T...-
 [`Collection.toArray()`]: http://docs.oracle.com/javase/8/docs/api/java/util/Collection.html#toArray--
-[`Iterables.concat`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#concat-java.lang.Iterable...-
+[`Iterables.concat`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#concat-java.lang.Iterable...-
 [`Collection.contains`]: http://docs.oracle.com/javase/8/docs/api/java/util/Collection.html#contains-java.lang.Object-
 [`List.indexOf`]: http://docs.oracle.com/javase/8/docs/api/java/util/List.html#indexOf-java.lang.Object-
 [`List.lastIndexOf`]: http://docs.oracle.com/javase/8/docs/api/java/util/List.html#lastIndexOf-java.lang.Object-
 [`Collections.min`]: http://docs.oracle.com/javase/8/docs/api/java/util/Collections.html#min-java.util.Collection-
 [`Collections.max`]: http://docs.oracle.com/javase/8/docs/api/java/util/Collections.html#max-java.util.Collection-
 [`Joiner.on(separator).join`]: https://github.com/google/guava/wiki/StringsExplained#joiner
-[`Ordering.natural().lexicographical()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#lexicographical--
-[`int UnsignedInts.parseUnsignedInt(String)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/primitives/UnsignedInts.html#parseUnsignedInt-java.lang.String-
-[`long UnsignedLongs.parseUnsignedLong(String)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/primitives/UnsignedLongs.html#parseUnsignedLong-java.lang.String-
-[`int UnsignedInts.parseUnsignedInt(String string, int radix)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/primitives/UnsignedInts.html#parseUnsignedInt-java.lang.String-int-
-[`long UnsignedLongs.parseUnsignedLong(String string, int radix)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/primitives/UnsignedLongs.html#parseUnsignedLong-java.lang.String-int-
-[`String UnsignedInts.toString(int)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/primitives/UnsignedInts.html#toString-int-
-[`String UnsignedLongs.toString(long)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/primitives/UnsignedLongs.html#toString-long-
-[`String UnsignedInts.toString(int value, int radix)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/primitives/UnsignedInts.html#toString-int-int-
-[`String UnsignedLongs.toString(long value, int radix)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/primitives/UnsignedLongs.html#toString-long-int-
+[`Ordering.natural().lexicographical()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html#lexicographical--
+[`int UnsignedInts.parseUnsignedInt(String)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/primitives/UnsignedInts.html#parseUnsignedInt-java.lang.String-
+[`long UnsignedLongs.parseUnsignedLong(String)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/primitives/UnsignedLongs.html#parseUnsignedLong-java.lang.String-
+[`int UnsignedInts.parseUnsignedInt(String string, int radix)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/primitives/UnsignedInts.html#parseUnsignedInt-java.lang.String-int-
+[`long UnsignedLongs.parseUnsignedLong(String string, int radix)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/primitives/UnsignedLongs.html#parseUnsignedLong-java.lang.String-int-
+[`String UnsignedInts.toString(int)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/primitives/UnsignedInts.html#toString-int-
+[`String UnsignedLongs.toString(long)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/primitives/UnsignedLongs.html#toString-long-
+[`String UnsignedInts.toString(int value, int radix)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/primitives/UnsignedInts.html#toString-int-int-
+[`String UnsignedLongs.toString(long value, int radix)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/primitives/UnsignedLongs.html#toString-long-int-

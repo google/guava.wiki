@@ -28,7 +28,7 @@ references a lock, it can't be waited on or waiting to be released, so it can be
 safely garbage-collected; this can reduce memory consumption if only a few locks
 will be in use at any given time.
 
-[`Striped`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Striped.html
-[`Lock`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Striped.html#lock-int-
-[`ReadWriteLock`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Striped.html#readWriteLock-int-
-[`Semaphore`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/util/concurrent/Striped.html#semaphore-int-int-
+[`Striped`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/Striped.html
+[`Lock`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/Striped.html#lock-int-
+[`ReadWriteLock`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/Striped.html#readWriteLock-int-
+[`Semaphore`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/Striped.html#semaphore-int-int-

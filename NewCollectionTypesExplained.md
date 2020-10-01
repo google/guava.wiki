@@ -482,68 +482,70 @@ rangeMap.remove(Range.closed(5, 11)); // {[1, 3] => "foo", (3, 5) => "bar", (11,
     specified `Range` as a `RangeMap`. This generalizes the traditional
     `headMap`, `subMap`, and `tailMap` operations.
 
-[`Multiset`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multiset.html
-[`count(E)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multiset.html#count-java.lang.Object-
-[`elementSet()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multiset.html#elementSet--
-[`entrySet()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multiset.html#entrySet--
-[`add(E, int)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multiset.html#add-java.lang.Object-int-
-[`remove(E, int)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multiset.html#remove-java.lang.Object-int--
-[`setCount(E, int)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multiset.html#setCount-E-int-
-[`HashMultiset`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/HashMultiset.html
-[`TreeMultiset`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/TreeMultiset.html
-[`LinkedHashMultiset`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/LinkedHashMultiset.html
-[`ConcurrentHashMultiset`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ConcurrentHashMultiset.html
-[`ImmutableMultiset`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ImmutableMultiset.html
-[`SortedMultiset`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/SortedMultiset.html
-[`Multimap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html
-[`Multimap.get(key)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#get-K-
-[`put(K, V)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#put-K-V-
-[`putAll(K, Iterable<V>)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#putAll-K-java.lang.Iterable-
-[`remove(K, V)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#remove-java.lang.Object-java.lang.Object-
-[`removeAll(K)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#removeAll-java.lang.Object-
-[`replaceValues(K, Iterable<V>)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#replaceValues-K-java.lang.Iterable-
-[`asMap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#asMap--
-[`entries`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#entries--
-[`keySet`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#keySet--
-[`keys`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#keys--
-[`values()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#values--
-[`MultimapBuilder`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/MultimapBuilder.html
-[`Multimaps.asMap()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#asMap-com.google.common.collect.ListMultimap-
-[`ArrayListMultimap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ArrayListMultimap.html
-[`HashMultimap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/HashMultimap.html
-[`LinkedListMultimap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/LinkedListMultimap.html
-[`LinkedHashMultimap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/LinkedHashMultimap.html
-[`TreeMultimap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/TreeMultimap.html
-[`ImmutableListMultimap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ImmutableListMultimap.html
-[`ImmutableSetMultimap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ImmutableSetMultimap.html
-[`Multimaps.newMultimap(Map, Supplier<Collection>)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#newMultimap-java.util.Map-com.google.common.base.Supplier-
-[newListMultimap]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#newListMultimap-java.util.Map-com.google.common.base.Supplier-
-[newSetMultimap]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#newSetMultimap-java.util.Map-com.google.common.base.Supplier-
-[`BiMap<K, V>`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/BiMap.html
-[`inverse()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/BiMap.html#inverse--
-[BiMap.values]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/BiMap.html#values--
-[`BiMap.forcePut(key, value)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/BiMap.html#forcePut-java.lang.Object-java.lang.Object-
-[`HashBiMap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/HashBiMap.html
-[`ImmutableBiMap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ImmutableBiMap.html
-[`EnumBiMap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/EnumBiMap.html
-[`EnumHashBiMap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/EnumHashBiMap.html
+[`Multiset`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multiset.html
+[`count(E)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multiset.html#count-java.lang.Object-
+[`elementSet()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multiset.html#elementSet--
+[`entrySet()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multiset.html#entrySet--
+[`add(E, int)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multiset.html#add-java.lang.Object-int-
+[`remove(E, int)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multiset.html#remove-java.lang.Object-int--
+[`setCount(E, int)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multiset.html#setCount-E-int-
+[`HashMultiset`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/HashMultiset.html
+[`TreeMultiset`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/TreeMultiset.html
+[`LinkedHashMultiset`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/LinkedHashMultiset.html
+[`ConcurrentHashMultiset`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ConcurrentHashMultiset.html
+[`ImmutableMultiset`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableMultiset.html
+[`SortedMultiset`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/SortedMultiset.html
+[`Multimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimap.html
+[`Multimap.get(key)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#get-K-
+[`put(K, V)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#put-K-V-
+[`putAll(K, Iterable<V>)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#putAll-K-java.lang.Iterable-
+[`remove(K, V)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#remove-java.lang.Object-java.lang.Object-
+[`removeAll(K)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#removeAll-java.lang.Object-
+[`replaceValues(K, Iterable<V>)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#replaceValues-K-java.lang.Iterable-
+[`asMap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#asMap--
+[`entries`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#entries--
+[`keySet`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#keySet--
+[`keys`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#keys--
+[`values()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimap.html#values--
+[`MultimapBuilder`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/MultimapBuilder.html
+[`Multimaps.asMap()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#asMap-com.google.common.collect.ListMultimap-
+[`ArrayListMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ArrayListMultimap.html
+[`HashMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/HashMultimap.html
+[`LinkedListMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/LinkedListMultimap.html
+[`LinkedHashMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/LinkedHashMultimap.html
+[`TreeMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/TreeMultimap.html
+[`ImmutableListMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableListMultimap.html
+[`ImmutableSetMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableSetMultimap.html
+[`Multimaps.newMultimap(Map, Supplier<Collection>)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#newMultimap-java.util.Map-com.google.common.base.Supplier-
+[newListMultimap]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#newListMultimap-java.util.Map-com.google.common.base.Supplier-
+[newSetMultimap]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#newSetMultimap-java.util.Map-com.google.common.base.Supplier-
+[`BiMap<K, V>`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/BiMap.html
+[`inverse()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/BiMap.html#inverse--
+[BiMap.values]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/BiMap.html#values--
+[`BiMap.forcePut(key, value)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/BiMap.html#forcePut-java.lang.Object-java.lang.Object-
+[`HashBiMap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/HashBiMap.html
+[`ImmutableBiMap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableBiMap.html
+[`EnumBiMap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/EnumBiMap.html
+[`EnumHashBiMap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/EnumHashBiMap.html
+
 [`Maps`]: CollectionUtilitiesExplained#Maps
-[`Table`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.html
-[`rowMap()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.html#rowMap--
-[`rowKeySet()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.html#rowKeySet--
-[`row(r)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.html#row-R-
-[`columnMap()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.html#columnMap--
-[`columnKeySet()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.html#columnKeySet--
-[`column(c)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.html#column-C-
-[`cellSet()`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.html#cellSet--
-[`Table.Cell<R, C, V>`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Table.Cell.html
-[`HashBasedTable`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/HashBasedTable.html
-[`TreeBasedTable`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/TreeBasedTable.html
-[`ImmutableTable`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ImmutableTable.html
-[`ArrayTable`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ArrayTable.html
-[`ClassToInstanceMap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ClassToInstanceMap.html
-[`T getInstance(Class<T>)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ClassToInstanceMap.html#getInstance-java.lang.Class-
-[`T putInstance(Class<T>, T)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ClassToInstanceMap.html#putInstance-java.lang.Class-java.lang.Object-
-[`MutableClassToInstanceMap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/MutableClassToInstanceMap.html
-[`ImmutableClassToInstanceMap`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/ImmutableClassToInstanceMap.html
-[`Range.canonical(DiscreteDomain)`]: http://google.github.io/guava/releases/snapshot/api/docs/com/google/common/collect/Range.html#canonical-com.google.common.collect.DiscreteDomain-
+
+[`Table`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Table.html
+[`rowMap()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Table.html#rowMap--
+[`rowKeySet()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Table.html#rowKeySet--
+[`row(r)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Table.html#row-R-
+[`columnMap()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Table.html#columnMap--
+[`columnKeySet()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Table.html#columnKeySet--
+[`column(c)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Table.html#column-C-
+[`cellSet()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Table.html#cellSet--
+[`Table.Cell<R, C, V>`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Table.Cell.html
+[`HashBasedTable`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/HashBasedTable.html
+[`TreeBasedTable`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/TreeBasedTable.html
+[`ImmutableTable`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableTable.html
+[`ArrayTable`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ArrayTable.html
+[`ClassToInstanceMap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ClassToInstanceMap.html
+[`T getInstance(Class<T>)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ClassToInstanceMap.html#getInstance-java.lang.Class-
+[`T putInstance(Class<T>, T)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ClassToInstanceMap.html#putInstance-java.lang.Class-java.lang.Object-
+[`MutableClassToInstanceMap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/MutableClassToInstanceMap.html
+[`ImmutableClassToInstanceMap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableClassToInstanceMap.html
+[`Range.canonical(DiscreteDomain)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#canonical-com.google.common.collect.DiscreteDomain-
