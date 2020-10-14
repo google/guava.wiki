@@ -67,8 +67,9 @@ Android flavor.)
 ## What about Guava's own dependencies?
 
 Guava has one real dependency that is needed at runtime:
-`com.google.guava:failureaccess:1.0`. This was needed as part of making
-`ListenableFuture` available as a separate artifact from the rest of Guava.
+[`com.google.guava:failureaccess:1.0.1`](https://repo1.maven.org/maven2/com/google/guava/failureaccess/1.0.1/).
+This was needed as part of making `ListenableFuture` available as a separate
+artifact from the rest of Guava.
 
 Guava also depends on some artifacts that contain annotations. This is primarily
 for use by static analysis tools and certain compilers, so these annotations
