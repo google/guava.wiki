@@ -1,6 +1,5 @@
 # Guava and Android
 
-
 ## Background
 
 Once upon a time, use of Guava was generally frowned upon in Android apps

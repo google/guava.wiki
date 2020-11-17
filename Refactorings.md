@@ -1,6 +1,5 @@
 # Refactorings
 
-
 Guava, as a library, deprecates APIs with noticeable frequency, though we [no
 longer delete] APIs not annotated `@Beta`. Inside Google, we deprecate and
 delete APIs much more aggressively, which we can make work because we have

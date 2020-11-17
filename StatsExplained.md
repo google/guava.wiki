@@ -1,6 +1,5 @@
 # Computing statistical values
 
-
 This page lists a number of common statistical computations and how to perform
 them, often making use of the statistical support libraries in
 `com.google.common.math`.
@@ -12,7 +11,6 @@ Number>`, or can be replaced with primitive varargs. (In some cases, even more
 variations may be accepted; check Javadoc for full details.)
 
 Links to named classes are given at the [bottom](#links) of the page.
-
 
 <a name="mean"></a>
 ## Mean (only) of existing values
