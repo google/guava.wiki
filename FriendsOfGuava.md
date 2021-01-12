@@ -10,8 +10,8 @@
     libraries (unless they're the new ones in JDK8)!
 *   [JUNG](http://jrtom.github.io/jung/) - a fully-featured graph library (if
     common.graph doesn't do what you want yet)
-*   [MOE](https://github.com/google/MOE) - this is how we keep our internal and
-    external codebases in sync
+*   [Copybara](https://github.com/google/copybara) - this is how we keep our
+    internal and external codebases in sync
 *   [Mockito](https://github.com/mockito/mockito) - Googlers' favorite mocking
     framework
 *   [ProGuard](http://proguard.sourceforge.net/) -
