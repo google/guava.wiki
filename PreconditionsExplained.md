@@ -1,7 +1,7 @@
 # Preconditions
 
-Guava provides a number of precondition checking utilities. We strongly
-recommend importing these statically.
+Guava provides a number of precondition checking utilities in the
+[`Preconditions`] class. We strongly recommend importing these statically.
 
 Each method has three variants:
 
@@ -50,6 +50,7 @@ you figure out which precondition failed while debugging. Additionally, you
 should provide helpful error messages, which is easier when each check is on its
 own line.
 
+[`Preconditions`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Preconditions.html
 [`checkArgument(boolean)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Preconditions.html#checkArgument-boolean-
 [`checkNotNull(T)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Preconditions.html#checkNotNull-T-
 [`checkState(boolean)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Preconditions.html#checkState-boolean-
