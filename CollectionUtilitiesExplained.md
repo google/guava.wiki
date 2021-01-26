@@ -368,7 +368,7 @@ multiset1.containsAll(multiset2); // returns true: all unique elements are conta
   // even though multiset1.count("a") == 2 < multiset2.count("a") == 5
 Multisets.containsOccurrences(multiset1, multiset2); // returns false
 
-multiset2.removeOccurrences(multiset1); // multiset2 now contains 3 occurrences of "a"
+Multisets.removeOccurrences(multiset2, multiset1); // multiset2 now contains 3 occurrences of "a"
 
 multiset2.removeAll(multiset1); // removes all occurrences of "a" from multiset2, even though multiset1.count("a") == 2
 multiset2.isEmpty(); // returns true
