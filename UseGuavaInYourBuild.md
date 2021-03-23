@@ -66,29 +66,40 @@ Android flavor.)
 
 ## What about Guava's own dependencies?
 
-Guava has one real dependency that is needed at runtime:
+Guava has one dependency that is needed for linkage at runtime:
 [`com.google.guava:failureaccess:1.0.1`](https://repo1.maven.org/maven2/com/google/guava/failureaccess/1.0.1/).
-This was needed as part of making `ListenableFuture` available as a separate
+We create this as part of making `ListenableFuture` available as a separate
 artifact from the rest of Guava.
 
-Guava also depends on some artifacts that contain annotations. This is primarily
-for use by static analysis tools and certain compilers, so these annotations
-need not be present in your runtime classpath unless you want your app to
-recognize those annotations. In many cases, they need not be present even in
-your *compile-time* classpath. Yet we make them available in your compile-time
-classpath by default to avoid errors in unusual cases. (For examples, see
+Guava also depends on some artifacts that contain only annotations. This is
+primarily for use by static analysis tools and certain compilers, so these
+annotations usually need not be present in your runtime classpath unless you
+want your app to recognize those annotations. (However, there may be exceptions
+for applications that use reflection, even if they are not looking specifically
+for these annotations. For example, see the discussion of `NoClassDefFoundError`
+in [JDK-8247797](https://bugs.openjdk.java.net/browse/JDK-8247797).) In many
+cases, they need not be present even in your *compile-time* classpath. Yet we
+make them available in your compile-time classpath by default to avoid errors in
+unusual cases. (For examples, see
 [#2652](https://github.com/google/guava/pull/2652) /
-[#2837](https://github.com/google/guava/issues/2837) (annotation processors),
+[#2837](https://github.com/google/guava/issues/2837) (annotation processors --
+which can also
+[fail silently](https://github.com/google/guava/pull/3649#issuecomment-540050747)),
 [#2721](https://github.com/google/guava/issues/2721) /
 [#2824](https://github.com/google/guava/issues/2824) (`-Xlint:all -Werror`), and
 [#1095](https://github.com/google/guava/issues/1095) /
 [#1127](https://github.com/google/guava/issues/1127) (Scala).) If you wish to
 avoid the dependencies, you can usually safely exclude them.
 
-(Ideally, we would make the annotations available at compile-time but not
-runtime. However, this is [not currently
-possible](https://issues.apache.org/jira/browse/MNG-2205?focusedCommentId=16267311&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-16267311)
-in Maven's model.)
+(Users sometimes request that we make the annotations available at compile-time
+but not runtime. This is
+[not currently possible](https://issues.apache.org/jira/browse/MNG-2205?focusedCommentId=16267311&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-16267311)
+in Maven's model, but
+[it recently became possible](https://github.com/google/guava/pull/3683) in
+Gradle's model. We are considering doing this for at least the
+j2objc-annotations artifact (whose annotations don't have runtime retention,
+anyway), but we will probably not do so for the others, given the uncertain
+dangers of omitting the annotations even only at runtime.)
 
 ## How do I avoid conflicts between multiple versions of Guava?
 
