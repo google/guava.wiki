@@ -82,8 +82,9 @@ cases, they need not be present even in your *compile-time* classpath. Yet we
 make them available in your compile-time classpath by default to avoid errors in
 unusual cases. (For examples, see
 [#2652](https://github.com/google/guava/pull/2652) /
-[#2837](https://github.com/google/guava/issues/2837) (annotation processors --
-which can also
+[#2837](https://github.com/google/guava/issues/2837) /
+[auto#1032](https://github.com/google/auto/issues/1032) (annotation
+processors -- which can also
 [fail silently](https://github.com/google/guava/pull/3649#issuecomment-540050747)),
 [#2721](https://github.com/google/guava/issues/2721) /
 [#2824](https://github.com/google/guava/issues/2824) (`-Xlint:all -Werror`), and
