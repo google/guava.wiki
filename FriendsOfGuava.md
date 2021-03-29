@@ -29,5 +29,7 @@
     uses reflection
 *   [Jimfs](https://github.com/google/jimfs) - an on-heap `java.nio.file` file
     system (primarily for testing)
+*   [TestParameterInjector](https://github.com/google/TestParameterInjector) - a
+    simple yet powerful parameterized test runner for JUnit
 *   [Truth](https://github.com/google/truth) - a fluent testing framework
     designed to make your test assertions and failure messages more readable
