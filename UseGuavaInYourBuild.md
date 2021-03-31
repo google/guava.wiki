@@ -68,19 +68,21 @@ Android flavor.)
 
 Guava has one dependency that is needed for linkage at runtime:
 [`com.google.guava:failureaccess:1.0.1`](https://repo1.maven.org/maven2/com/google/guava/failureaccess/1.0.1/).
-We create this as part of making `ListenableFuture` available as a separate
-artifact from the rest of Guava.
+We created it as part of [making `ListenableFuture` available as a separate
+artifact from the rest of
+Guava](https://groups.google.com/g/guava-announce/c/Km82fZG68Sw).
 
-Guava also depends on some artifacts that contain only annotations. This is
-primarily for use by static analysis tools and certain compilers, so these
-annotations usually need not be present in your runtime classpath unless you
-want your app to recognize those annotations. (However, there may be exceptions
-for applications that use reflection, even if they are not looking specifically
-for these annotations. For example, see the discussion of `NoClassDefFoundError`
-in [JDK-8247797](https://bugs.openjdk.java.net/browse/JDK-8247797).) In many
-cases, they need not be present even in your *compile-time* classpath. Yet we
-make them available in your compile-time classpath by default to avoid errors in
-unusual cases. (For examples, see
+Guava also depends on some artifacts that contain only annotations. We use those
+annotations primarily to help certain compilers and static analyzers, so the
+annotations usually need not be present on your runtime classpath unless you
+want your app to access them through Java's reflection APIs. (However, note an
+app that omits the dependency may fail during reflective operations, even if it
+is not looking specifically for *those* annotations. For example, see the
+discussion of `NoClassDefFoundError` in
+[JDK-8247797](https://bugs.openjdk.java.net/browse/JDK-8247797).) In many cases,
+the annotations need not be present even on your *compile-time* classpath. Yet
+we make them available by default on both your compile-time classpath and your
+runtime classpath in order to avoid errors in unusual cases. (For examples, see
 [#2652](https://github.com/google/guava/pull/2652) /
 [#2837](https://github.com/google/guava/issues/2837) /
 [auto#1032](https://github.com/google/auto/issues/1032) (annotation
