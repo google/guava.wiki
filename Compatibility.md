@@ -117,7 +117,7 @@ List<Integer> myList = newList();
 Set<List<Integer>> myLists = ImmutableSet.of(myList);
 ```
 
-[building]: UsingGuavaInYourBuild
+[building]: UseGuavaInYourBuild
 [use ProGuard]: UsingProGuardWithGuava
 
 [android-usage]: http://www.appbrain.com/stats/libraries/details/guava/google-guava
