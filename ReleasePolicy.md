@@ -1,9 +1,3 @@
-## Release Frequency
-
-We intend to release a new version of Guava approximately every **two weeks**.
-
-We may skip a release if there are no new changes since the last release that we consider worth doing a release for, such as if there are no changes at all or only extremely minor internal changes, typo fixes, and that sort of thing.
-
 ## Versioning
 
 The version number for a new release will always be set just before creating that release and will be determined in accordance with [semantic versioning](http://semver.org). To put it simply:
