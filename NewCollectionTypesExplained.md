@@ -258,8 +258,8 @@ be used in a `Multimap` implementation. Notable differences include:
 
 ### Implementations
 
-`Multimap` provides a wide variety of implementations. You can use it in most
-places you would have used a `Map<K, Collection<V>>`.
+`Multimap` provides a wide variety of implementations. Note it is generally
+prefered to create `Multimap` instances using [`MultimapBuilder`].
 
 Implementation             | Keys behave like... | Values behave like..
 :------------------------- | :------------------ | :-------------------
