@@ -156,8 +156,9 @@ the `Cache.asMap()` view. Note that no method on the `asMap` view will ever
 cause entries to be automatically loaded into the cache. Further, the atomic
 operations on that view operate outside the scope of automatic cache loading, so
 `Cache.get(K, Callable<V>)` should always be preferred over
-`Cache.asMap().putIfAbsent` in caches which load values using either
-`CacheLoader` or `Callable`.
+`Cache.asMap().putIfAbsent()` in caches which load values using either
+`CacheLoader` or `Callable`. Note that `Cache.get(K, Callable)` may also insert
+values into the underlying cache.
 
 ## Eviction
 
@@ -223,8 +224,8 @@ cache builder, rather than having to wait for the system clock.
 ### Reference-based Eviction
 
 Guava allows you to set up your cache to allow the garbage collection of
-entries, by using [weak references] for keys or values, and by using [soft
-references] for values.
+entries, by using [weak references] for keys or values, and by using
+[soft references] for values.
 
 *   [`CacheBuilder.weakKeys()`] stores keys using weak references. This allows
     entries to be garbage-collected if there are no other (strong or soft)
@@ -240,8 +241,9 @@ references] for values.
     referenced objects are garbage-collected in a globally least-recently-used
     manner, _in response to memory demand_. Because of the performance
     implications of using soft references, we generally recommend using the more
-    predictable [maximum cache size][size-based eviction] instead. Use of `softValues()` will cause
-    values to be compared using identity (`==`) equality instead of `equals()`.
+    predictable [maximum cache size][size-based eviction] instead. Use of
+    `softValues()` will cause values to be compared using identity (`==`)
+    equality instead of `equals()`.
 
 ### Explicit Removals
 
