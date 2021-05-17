@@ -1,15 +1,15 @@
 # Refactorings
 
-Guava, as a library, deprecates APIs with noticeable frequency, though we [no
-longer delete] APIs not annotated `@Beta`. Inside Google, we deprecate and
+Guava, as a library, deprecates APIs with noticeable frequency, though we
+[no longer delete] APIs not annotated `@Beta`. Inside Google, we deprecate and
 delete APIs much more aggressively, which we can make work because we have
-infrastructure in place to refactor the entire Google codebase away from APIs
-which we wish to eliminate. (Some background about this infrastructure can be
-found [here][monolithic].)
+infrastructure in place to refactor the entire Google codebase away from APIs we
+wish to eliminate. (Some background about this infrastructure can be found
+[here][monolithic].)
 
-To reduce the pain of upgrading versions of Guava, and help users migrate away
-from APIs we consider deprecated, we are experimenting with releasing some of
-our internal refactorings. Currently, these refactorings use
+To reduce the pain of upgrading versions of Guava, and to help users migrate
+away from APIs we consider deprecated, we are experimenting with releasing some
+of our internal refactorings. Currently, these refactorings use
 [Refaster][refaster], a refactoring tool we developed to refactor based on
 simple, before-and-after code examples in Java.
 
