@@ -228,7 +228,7 @@ fast, safe, and provides many other advantages besides.
 
 ### `Lists.filter`
 
-See issue 505 (on Google Code).
+See [issue 505](https://github.com/google/guava/issues/505).
 
 The biggest concern here is that too many operations become expensive,
 linear-time propositions. If you want to filter a list and get a _list_ back,
