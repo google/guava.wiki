@@ -353,7 +353,7 @@ into account element multiplicities in multisets.
 Method                                                        | Explanation                                                                                               | Difference from `Collection` method
 :------------------------------------------------------------ | :-------------------------------------------------------------------------------------------------------- | :----------------------------------
 [`containsOccurrences(Multiset sup, Multiset sub)`]           | Returns `true` if `sub.count(o) <= super.count(o)` for all `o`.                                           | `Collection.containsAll` ignores counts, and only tests whether elements are contained at all.
-[`removeOccurrences(Multiset removeFrom, Multiset toRemove)`] | Removes one occurrence in `removeFrom` for each occurrence of an element in `toRemove`.                   | `Collection.removeAll` removes all occurences of any element that occurs even once in `toRemove`.
+[`removeOccurrences(Multiset removeFrom, Multiset toRemove)`] | Removes one occurrence in `removeFrom` for each occurrence of an element in `toRemove`.                   | `Collection.removeAll` removes all occurrences of any element that occurs even once in `toRemove`.
 [`retainOccurrences(Multiset removeFrom, Multiset toRetain)`] | Guarantees that `removeFrom.count(o) <= toRetain.count(o)` for all `o`.                                   | `Collection.retainAll` keeps all occurrences of elements that occur even once in `toRetain`.
 [`intersection(Multiset, Multiset)`]                          | Returns a view of the intersection of two multisets; a nondestructive alternative to `retainOccurrences`. | Has no analogue.
 
