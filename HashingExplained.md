@@ -96,10 +96,11 @@ bytes of the hash into the array.
 
 Bloom filters are a lovely application of hashing that cannot be done simply
 using `Object.hashCode()`. Briefly, Bloom filters are a probabilistic data
-structure, allowing you to test if an object is _definitely_ not in the filter,
-or was _probably_ added to the Bloom filter. The [Wikipedia
-page](http://en.wikipedia.org/wiki/Bloom_filter) is fairly comprehensive, and we
-recommend [this tutorial](http://llimllib.github.com/bloomfilter-tutorial/).
+structure, allowing you to test if an object is *definitely* not in the filter,
+or was *probably* added to the Bloom filter. The
+[Wikipedia page](http://en.wikipedia.org/wiki/Bloom_filter) is fairly
+comprehensive, and we recommend
+[this tutorial](http://llimllib.github.io/bloomfilter-tutorial/).
 
 Our hashing library has a built-in Bloom filter implementation, which requires
 only that you implement a `Funnel` to decompose your type into primitive types.
