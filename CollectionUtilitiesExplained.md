@@ -440,7 +440,7 @@ multimap.putAll("b", Ints.asList(2, 4, 6));
 multimap.putAll("a", Ints.asList(4, 2, 1));
 multimap.putAll("c", Ints.asList(2, 5, 3));
 
-TreeMultimap<Integer, String> inverse = Multimaps.invertFrom(multimap, TreeMultimap.<String, Integer> create());
+TreeMultimap<Integer, String> inverse = Multimaps.invertFrom(multimap, TreeMultimap.<Integer, String>create());
 // note that we choose the implementation, so if we use a TreeMultimap, we get results in order
 /*
  * inverse maps:
