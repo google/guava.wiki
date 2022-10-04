@@ -132,7 +132,7 @@ discuss whether the feature is a good fit for Guava, then the API gets hammered
 out, and _then_ code happens. Sending in code _won't_ help a feature request get
 accepted.
 
-If someone else has already started implementing a feature, they'll you know
+If someone else has already started implementing a feature, they'll let you know
 when you request a reviewer. Even so, volunteers are always appreciated to help
 review and discuss new features.
 
