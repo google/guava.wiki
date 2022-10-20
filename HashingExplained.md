@@ -115,9 +115,10 @@ for (Person friend : friendsList) {
   friends.put(friend);
 }
 // much later
-if (friends.mightContain(dude)) {
-  // the probability that dude reached this place if he isn't a friend is 1%
-  // we might, for example, start asynchronously loading things for dude while we do a more expensive exact check
+if (friends.mightContain(someone)) {
+  // the probability that someone reached this place if they aren't a friend is
+  // 1% we might, for example, start asynchronously loading things for someone
+  // while we do a more expensive exact check
 }
 ```
 
