@@ -3,13 +3,13 @@
 Thank you so much for wanting to contribute to Guava! There are a couple ways to
 help out.
 
-## Important
+## Evangelize!
 
-**Please do not send pull requests without explicit agreement from the team that the change is desired.**
+Just tell people about Guava. We believe that a bigger, more involved community
+makes for a better library, and that better libraries make the world a better
+place. We can always use more feedback.
 
-## Ways to help that really help
-
-### Good bug reports
+## Bug Reports
 
 If you come across a bug in Guava, _please_ file a bug report. Guava gets used
 in production at Google, so it's rare for bugs to survive very long without us
@@ -23,7 +23,7 @@ file a report](https://github.com/google/guava/issues/new) with an
 If you think something _might_ be a bug, but you're not sure, ask on
 StackOverflow or on guava-discuss.
 
-### Join discussions
+## Join Discussions
 
 There's no Guava community without active, public discussions. Chime in with
 your opinion of feature requests; say what you think about a potential change.
@@ -36,13 +36,12 @@ new feature would make your current project massively easier.
 Join [guava-discuss] for general discussion about Guava, and [guava-issues]
 to follow Guava issues, feature requests, and discussions.
 
-### Good feature requests
+## Feature Requests
 
-Filing a quality feature request that explains not just *what* is requested by
-*why* is a useful way to contribute.
+Filing feature requests is one of the most popular ways to contribute to Guava.
 
-Be aware, though: most feature requests by far are not accepted -- not even when
-a full-time Guava team member is proposing them. The
+Be aware, though: most feature requests are not accepted, not even if they're
+suggested by a full-time Guava team member. The
 [feedback](http://stackoverflow.com/a/4543114/869736) from our users has said
 that they really appreciate Guava's high power-to-weight ratio. It's important
 to us to keep Guava as easy to pick up and understand as we can. That means
@@ -97,12 +96,12 @@ proportion of all Java programmers everywhere. If you can give enough detail
 that any of us can imagine coming across in our own work, that's extremely
 helpful in studying how broadly useful the feature will be.
 
-### Code Contributions
+## Code Contributions
 
 Contributing code is one of the more difficult ways to contribute to Guava, and
 is almost never what the project really needs most.
 
-#### New Features
+### New Features
 
 Is there some feature request that you'd like to code up yourself? Is there a
 feature you asked for yourself that you'd like to code?
@@ -137,7 +136,7 @@ If someone else has already started implementing a feature, they'll let you know
 when you request a reviewer. Even so, volunteers are always appreciated to help
 review and discuss new features.
 
-#### Optimizations, Tests, and Documentation
+### Optimizations, Tests, and Documentation
 
 The overwhelming majority of changes to Guava don't add new features at all.
 Optimizations, tests, documentation, refactorings -- these are all part of
@@ -151,7 +150,7 @@ you'd like to make and why, and ask for a reviewer. If the community agrees that
 it's a good change to make, code up the change and send it to your reviewer as
 above. There's no need to write a feature request or anything.
 
-#### Getting Started
+### Getting Started
 
 Are you ready to start coding? See [this page][contributor-set-up] for
 instructions on how to get Guava checked out and building, and how to send in
