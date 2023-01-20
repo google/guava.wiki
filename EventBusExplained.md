@@ -7,6 +7,71 @@ Java in-process event distribution using explicit registration. It is _not_ a
 general-purpose publish-subscribe system, nor is it intended for interprocess
 communication.
 
+
+
+## Avoid `EventBus`
+
+**We recommend against using `EventBus`.** It was designed many years ago, and
+newer libraries offer better ways to decouple components and react to events.
+
+To decouple components, we recommend a dependency-injection framework. For
+Android code, most apps use [Dagger](https://dagger.dev). For server code,
+common options include [Guice](https://github.com/google/guice/wiki/Motivation)
+and [Spring]. Frameworks typically offer a way to register multiple listeners
+independently and then request them together as a set
+([Dagger](https://dagger.dev/dev-guide/multibindings),
+[Guice](https://github.com/google/guice/wiki/Multibindings),
+[Spring][spring-autowired]).
+
+To react to events, we recommend a reactive-streams framework like
+[RxJava](https://github.com/ReactiveX/RxJava/wiki) (supplemented with its
+[RxAndroid](https://github.com/ReactiveX/RxAndroid) extension if you are
+building for Android) or [Project Reactor](https://projectreactor.io/). (For the
+basics of translating code from using an event bus to using a reactive-streams
+framework, see these two guides:
+[1](https://blog.jkl.gg/implementing-an-event-bus-with-rxjava-rxbus/),
+[2](https://lorentzos.com/rxjava-as-event-bus-the-right-way-10a36bdd49ba).) Some
+usages of EventBus may be better written using
+[Kotlin coroutines](https://kotlinlang.org/docs/coroutines-guide.html),
+including [Flow](https://kotlinlang.org/docs/flow.html) and
+[Channels](https://kotlinlang.org/docs/channels.html). Yet other usages are
+better served by individual libraries that provide specialized support for
+particular use cases.
+
+[Spring]: https://docs.spring.io/spring-framework/docs/current/reference/html/core.html#beans-introduction
+[spring-autowired]: https://docs.spring.io/spring-framework/docs/current/reference/html/core.html#beans-autowired-annotation
+
+Disadvantages of EventBus include:
+
+*   It makes the cross-references between producer and subscriber harder to
+    find. This can complicate debugging, lead to unintentional reentrant calls,
+    and force apps to eagerly initialize all possible subscribers at startup
+    time.
+*   It uses reflection in ways that break when code is processed by
+    optimizers/minimizers like
+    [R8 and Proguard](https://developer.android.com/studio/build/shrink-code).
+*   It doesn't offer a way to wait for multiple events before taking action. For
+    example, it doesn't offer a way to wait for multiple producers to all report
+    that they're "ready," nor does it offer a way to batch multiple events from
+    a single producer together.
+*   It doesn't support backpressure and other features needed for resilience.
+*   It doesn't provide much control of threading.
+*   It doesn't offer much monitoring.
+*   It doesn't propagate exceptions, so apps don't have a way to react to them.
+*   It doesn't interoperate well with RxJava, coroutines, and other more
+    commonly used alternatives.
+*   It imposes requirements on the lifecycle of its subscribers. For example, if
+    an event occurs between when one subscriber is removed and the next
+    subscriber is added, the event is dropped.
+*   Its performance is suboptimal, especially under Android.
+*   It
+    [doesn't support parameterized types](https://github.com/google/guava/issues/1431).
+*   With the introduction of lambdas in Java 8, `EventBus` went from less
+    verbose than listeners to
+    [more verbose](https://github.com/google/guava/issues/3311).
+
+ -->
+
 ## Example
 
 ```java
