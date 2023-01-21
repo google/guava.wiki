@@ -3,7 +3,7 @@
 ## Caveats
 
 Java 8 includes the [`java.util.function`] and [`java.util.stream`] packages,
-which supercede Guava's functional programming classes for projects at that
+which supersede Guava's functional programming classes for projects at that
 language level.
 
 While Guava's functional utilities are usable on Java versions prior to Java 8,
