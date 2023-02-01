@@ -102,7 +102,11 @@ Contributing code is the most difficult way to contribute to Guava, and is **alm
 
 We know that thousands of developers are ready, able, and willing to help the open-source world and would like to contribute their skills. Sometimes we feel like we "owe" it to these developers to make opportunities for them to add code to Guava. But the need isn't there. We feel there are many other projects that would benefit from these efforts than ours.
 
+Nevertheless...
+
 ### New Features
+
+**Very few new features are accepted these days.**
 
 Is there some feature request that you'd like to code up yourself? Is there a
 feature you asked for yourself that you'd like to code?
@@ -112,7 +116,7 @@ any change to Guava that exposes new methods, classes, fields, or interfaces, or
 changes method signatures.)
 
 1.  File a feature request, if you haven't already.
-1.  Discuss the feature request until it is marked Accepted.
+1.  Discuss the feature request until it is marked Accepted. **This rarely happens.**
 1.  Hammer out the API, if necessary. Method and class names can still be in
     flux, but method signatures (arguments and return type) should be agreed on.
 1.  Comment on the issue, saying that you'd like to implement it. Ask for a
