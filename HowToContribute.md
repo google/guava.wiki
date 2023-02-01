@@ -98,8 +98,9 @@ helpful in studying how broadly useful the feature will be.
 
 ## Code Contributions
 
-Contributing code is one of the more difficult ways to contribute to Guava, and
-is almost never what the project really needs most.
+Contributing code is the most difficult way to contribute to Guava, and is **almost never what the project really needs**.
+
+We know that thousands of developers are ready, able, and willing to help the open-source world and would like to contribute their skills. Sometimes we feel like we "owe" it to these developers to make opportunities for them to add code to Guava. But the need isn't there. We feel there are many other projects that would benefit from these efforts than ours.
 
 ### New Features
 
