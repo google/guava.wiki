@@ -91,8 +91,10 @@ processors -- which can also
 [#2721](https://github.com/google/guava/issues/2721) /
 [#2824](https://github.com/google/guava/issues/2824) (`-Xlint:all -Werror`), and
 [#1095](https://github.com/google/guava/issues/1095) /
-[#1127](https://github.com/google/guava/issues/1127) (Scala).) If you wish to
-avoid the dependencies, you can usually safely exclude them.
+[#1127](https://github.com/google/guava/issues/1127) (Scala). Note that
+sometimes
+[builds fail but their error messages are hidden by Maven](https://github.com/google/gson/pull/2320#issuecomment-1455233938).)
+If you wish to avoid the dependencies, you can usually safely exclude them.
 
 (Users sometimes request that we make the annotations available at compile-time
 but not runtime. This is
