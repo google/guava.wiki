@@ -155,12 +155,12 @@ To dispatch an event to listeners...
 The `EventBus` system and code use the following terms to discuss event
 distribution:
 
-Event            | Any object that may be <em>posted</em> to a bus.
-:--------------- | :-----------------------------------------------
-Subscribing      | The act of registering a <em>listener</em> with an `EventBus`, so that its <em>handler methods</em> will receive events.
-Listener         | An object that wishes to receive events, by exposing <em>handler methods</em>.
-Handler method   | A public method that the `EventBus` should use to deliver <em>posted</em> events. Handler methods are marked by the [`@Subscribe`](https://guava.dev/releases/snapshot/api/docs/com/google/common/eventbus/Subscribe.html) annotation.
-Posting an event | Making the event available to any <em>listeners</em> through the `EventBus`.
+Event             | Any object that may be <em>posted</em> to a bus.
+:---------------- | :-----------------------------------------------
+Subscribing       | The act of registering a <em>listener</em> with an `EventBus`, so that its <em>subscriber methods</em> will receive events.
+Listener          | An object that wishes to receive events, by exposing <em>subscriber methods</em>.
+Subscriber method | A public method that the `EventBus` should use to deliver <em>posted</em> events. Subscriber methods are marked by the [`@Subscribe`](https://guava.dev/releases/snapshot/api/docs/com/google/common/eventbus/Subscribe.html) annotation.
+Posting an event  | Making the event available to any <em>listeners</em> through the `EventBus`.
 
 ## FAQ
 
@@ -190,12 +190,12 @@ Yes, using `EventBus.unregister`, but we find this is needed only rarely:
 *   For testing, `EventBus` instances can be easily created and thrown away,
     removing the need for explicit unregistration.
 
-#### Why use an annotation to mark handler methods, rather than requiring the listener to implement an interface?
+#### Why use an annotation to mark subscriber methods, rather than requiring the listener to implement an interface?
 
 We feel that the Event Bus's `@Subscribe` annotation conveys your intentions
 just as explicitly as implementing an interface (or perhaps more so), while
-leaving you free to place event handler methods wherever you wish and give them
-intention-revealing names.
+leaving you free to place event subscriber methods wherever you wish and give
+them intention-revealing names.
 
 Traditional Java Events use a listener interface which typically sports only a
 handful of methods -- typically one. This has a number of disadvantages:
@@ -236,19 +236,19 @@ class EventBusChangeRecorder {
 }
 ```
 
-The intent is actually clearer in the second case: there's less noise code,
-and the event handler has a clear and meaningful name.
+The intent is actually clearer in the second case: there's less noise code, and
+the event subscriber has a clear and meaningful name.
 
-#### What about a generic `Handler<T>` interface?
+#### What about a generic `Subscriber<T>` interface?
 
-Some have proposed a generic `Handler<T>` interface for `EventBus` listeners.
+Some have proposed a generic `Subscriber<T>` interface for `EventBus` listeners.
 This runs into issues with Java's use of type erasure, not to mention problems
 in usability.
 
 Let's say the interface looked something like the following:
 
 ```java
-interface Handler<T> {
+interface Subscriber<T> {
   void handleEvent(T event);
 }
 ```
@@ -267,21 +267,21 @@ methods' use of the `Object` type.
 restrictions on the types of either your event listeners (as in
 `register(Object)`) or the events themselves (in `post(Object)`).
 
-Event handler methods, on the other hand, must explicitly declare their argument
-type -- the type of event desired (or one of its supertypes). Thus, searching
-for references to an event class will instantly find all handler methods for
-that event, and renaming the type will affect all handler methods within view of
-your IDE (and any code that creates the event).
+Event subscriber methods, on the other hand, must explicitly declare their
+argument type -- the type of event desired (or one of its supertypes). Thus,
+searching for references to an event class will instantly find all subscriber
+methods for that event, and renaming the type will affect all subscriber methods
+within view of your IDE (and any code that creates the event).
 
-It's true that you can rename your `@Subscribed` event handler methods at will;
-Event Bus will not stop this or do anything to propagate the rename because, to
-Event Bus, the names of your handler methods are irrelevant. Test code that
-calls the methods directly, of course, will be affected by your renaming -- but
-that's what your refactoring tools are for. We see this as a feature, not a bug:
-being able to rename your handler methods at will lets you make their meaning
-clearer.
+It's true that you can rename your `@Subscribed` event subscriber methods at
+will; Event Bus will not stop this or do anything to propagate the rename
+because, to Event Bus, the names of your subscriber methods are irrelevant. Test
+code that calls the methods directly, of course, will be affected by your
+renaming -- but that's what your refactoring tools are for. We see this as a
+feature, not a bug: being able to rename your subscriber methods at will lets
+you make their meaning clearer.
 
-#### What happens if I `register` a listener without any handler methods?
+#### What happens if I `register` a listener without any subscriber methods?
 
 Nothing at all.
 
@@ -291,17 +291,17 @@ container/factory/environment pass _every_ created object to an `EventBus`'s
 `register(Object)` method.
 
 This way, any object created by the container/factory/environment can hook into
-the system's event model simply by exposing handler methods.
+the system's event model simply by exposing subscriber methods.
 
 #### What Event Bus problems can be detected at compile time?
 
 Any problem that can be unambiguously detected by Java's type system. For
-example, defining a handler method for a nonexistent event type.
+example, defining a subscriber method for a nonexistent event type.
 
 #### What Event Bus problems can be detected immediately at registration?
 
 Immediately upon invoking `register(Object)` , the listener being registered is
-checked for the _well-formedness_ of its handler methods. Specifically, any
+checked for the *well-formedness* of its subscriber methods. Specifically, any
 methods marked with `@Subscribe` must take only a single argument.
 
 Any violations of this rule will cause an `IllegalArgumentException` to be
@@ -320,14 +320,14 @@ that the listening component is not loaded).
 cases where an application will deliberately ignore a posted event, particularly
 if the event is coming from code you don't control.)
 
-To handle such events, register a handler method for the `DeadEvent` class.
-Whenever `EventBus` receives an event with no registered handlers, it will turn
-it into a `DeadEvent` and pass it your way -- allowing you to log it or
+To handle such events, register a subscriber method for the `DeadEvent` class.
+Whenever `EventBus` receives an event with no registered subscribers, it will
+turn it into a `DeadEvent` and pass it your way -- allowing you to log it or
 otherwise recover.
 
-#### How do I test event listeners and their handler methods?
+#### How do I test event listeners and their subscriber methods?
 
-Because handler methods on your listener classes are normal methods, you can
+Because subscriber methods on your listener classes are normal methods, you can
 simply call them from your test code to simulate the `EventBus`.
 
 ### Why can't I do \<magic thing\> with `EventBus`?
@@ -342,4 +342,4 @@ core `EventBus` API that don't conflict with any of your extensions -- is an
 extremely difficult problem.
 
 If you really, really need magic thing X, that `EventBus` can't currently
-provide, you should file an issue, and then design your own alternative.
+provide, you should design your own alternative.
