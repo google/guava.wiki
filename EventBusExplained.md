@@ -70,7 +70,7 @@ Disadvantages of EventBus include:
     verbose than listeners to
     [more verbose](https://github.com/google/guava/issues/3311).
 
- -->
+
 
 ## Example
 

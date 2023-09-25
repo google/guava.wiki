@@ -15,15 +15,17 @@ Guava provides several utilities to simplify propagating exceptions. For
 example:
 
 ```java
-try {
-  someMethodThatCouldThrowAnything();
-} catch (IKnowWhatToDoWithThisException e) {
-  handle(e);
-} catch (Throwable t) {
-  Throwables.throwIfInstanceOf(t, IOException.class);
-  Throwables.throwIfInstanceOf(t, SQLException.class);
-  Throwables.throwIfUnchecked(t);
-  throw new RuntimeException(t);
+for (Foo foo : foos) {
+  try {
+    foo.bar();
+  } catch (BarException | RuntimeException | Error t) {
+    failure = t;
+  }
+}
+if (failure != null) {
+  throwIfInstanceOf(failure, BarException.class);
+  throwIfUnchecked(failure);
+  throw new AssertionError(failure);
 }
 ```
 
@@ -31,7 +33,6 @@ Here are quick summaries of the propagation methods provided by Guava:
 
 | Signature                                                                    | Explanation                                                                         |
 | :--------------------------------------------------------------------------- | :---------------------------------------------------------------------------------- |
-| [`void propagateIfPossible(Throwable, Class<X extends Throwable>) throws X`] | Throws `throwable` as-is only if it is a `RuntimeException`, an `Error`, or an `X`. |
 | [`void throwIfInstanceOf(Throwable, Class<X extends Exception>) throws X`]   | Propagates the throwable as-is, if and only if it is an instance of `X`.            |
 | [`void throwIfUnchecked(Throwable)`]                                         | Throws `throwable` as-is only if it is a `RuntimeException` or an `Error`.          |
 
