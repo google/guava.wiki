@@ -17,7 +17,7 @@ working with both Git and Maven:
 You should now have a local clone of Guava on your machine, albeit it's not a
 Java or Maven project. We now want it to get built.
 
-1.  Run `mvn install antrun:run enforcer:enforce`, if those plugins are not
+1.  Run `./mvnw install antrun:run enforcer:enforce`, if those plugins are not
     already installed.
 1.  In Eclipse, use "File/Import", and choose "Maven/Existing Maven Projects".
 1.  Designate the root directory of your repository -- typically
@@ -48,7 +48,7 @@ Yay!
 
 _TODO: fill this in_
 
-You'll need to use `mvn install` to build.
+You'll need to use `./mvnw install` to build.
 
 Pass `-Dmaven.test.skip=true` to skip tests.
 
