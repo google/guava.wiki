@@ -1,6 +1,6 @@
 # Bridge Method Injector Opportunities
 
-## Where might we use the [Bridge Method Injector](http://bridge-method-injector.infradna.com/) in Guava?
+## Where might we use the [Bridge Method Injector](https://github.com/jenkinsci/bridge-method-injector) in Guava?
 
 We're not yet sure whether we want to use it at all, but part of making that
 decision will be having a list of possible uses in front of us.

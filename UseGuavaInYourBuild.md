@@ -5,7 +5,7 @@
 For any code snippet below, please substitute the version given with the version
 of Guava you wish to use.
 
-### [Maven](http://maven.apache.org)
+### [Maven](https://maven.apache.org)
 
 Add the following snippet to the `<dependencies />` section:
 
@@ -17,7 +17,7 @@ Add the following snippet to the `<dependencies />` section:
 </dependency>
 ```
 
-### [Gradle](http://www.gradle.org/)
+### [Gradle](https://www.gradle.org/)
 
 Ensure the maven standard repositories are available like so:
 
@@ -35,7 +35,7 @@ dependencies {
 }
 ```
 
-### [Ivy](http://ant.apache.org/ivy/)
+### [Ivy](https://ant.apache.org/ivy/)
 
 Add the following line to the dependencies section:
 
@@ -45,7 +45,7 @@ Add the following line to the dependencies section:
 
 and make sure that the "public" resolver is used.
 
-### [Buildr](http://buildr.apache.org)
+### [Buildr](https://buildr.apache.org)
 
 Include this:
 
@@ -173,4 +173,4 @@ Gradle users can do the same with the [Shadow Plugin].
 
 [dependency management]: https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#Transitive_Dependencies
 [important-warnings]: https://github.com/google/guava/blob/master/README.md#important-warnings
-[Shadow Plugin]: http://imperceptiblethoughts.com/shadow/#relocating_packages
+[Shadow Plugin]: https://imperceptiblethoughts.com/shadow/#relocating_packages

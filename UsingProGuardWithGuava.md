@@ -3,7 +3,7 @@
 Guava is a fairly sizable JAR file, and your app may be using only a small
 portion of it. If you'd like an easy way to include just the parts of Guava you
 really need in your own application, we recommend you look into
-[ProGuard](http://proguard.sourceforge.net/).
+[ProGuard](https://proguard.sourceforge.net/).
 
 Here's a Proguard configuration for Guava:
 

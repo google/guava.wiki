@@ -17,8 +17,8 @@ anything known about the field values. Tuples obfuscate method signatures:
 `ListMultimap<Route, Pair<Double, Double>>` is much less readable than
 `ListMultimap<Route, LatLong>`.
 
-[StackOverflow](http://stackoverflow.com/questions/156275/what-is-the-equivalent-of-the-c-pairl-r-in-java/156685#156685)
-has some explanation here, too.
+[StackOverflow](https://stackoverflow.com/a/156685) has some explanation here,
+too.
 
 Instead, we released
 [AutoValue](https://github.com/google/auto/tree/master/value). This makes it
@@ -38,13 +38,12 @@ so forth.
 
 Another part of the debate is about widespread functional programming in Java.
 In a pre-Java 8 world, the language's verbosity (especially for anonymous
-classes and for generics) gets in our way. We've written [about the downsides of
-functional programming in
-Java](https://github.com/google/guava/wiki/FunctionalExplained#caveats) before.
-Still, there are cases in which it makes sense. We've tried to capture most of
-those with Function and Predicate, but if you need more complex types, have a
-look at [other Java libraries for functional
-programming](http://stackoverflow.com/q/1267297/28465).
+classes and for generics) gets in our way. We've written
+[about the downsides of functional programming in Java](https://github.com/google/guava/wiki/FunctionalExplained#caveats)
+before. Still, there are cases in which it makes sense. We've tried to capture
+most of those with Function and Predicate, but if you need more complex types,
+have a look at
+[other Java libraries for functional programming](https://stackoverflow.com/q/1267297).
 
 Why did we draw the line at single-input functions and predicates? It was a
 judgment call based on the frequency that single-input and multi-input versions
@@ -77,9 +76,8 @@ If you're steadfast in your belief that IAE is right, you still have
 
 ### `Iterables.isNullOrEmpty`
 
-[Prefer to return empty collections instead of
-null.](http://stackoverflow.com/a/6921270/708434) Then a plain `isEmpty` check
-will suffice. (Thanks, xaerxess.)
+[Prefer to return empty collections instead of null.](https://stackoverflow.com/a/6921270)
+Then a plain `isEmpty` check will suffice. (Thanks, xaerxess.)
 
 ### counting/indexed iterator
 
@@ -243,9 +241,9 @@ been better off with an immutable collection; they never actually changed the
 collection.
 
 For the remaining cases, using a copy factory wrapped around `Arrays.asList` is
-a perfectly good one-line workaround. Alternatively, you _are_ building a
-_mutable_ collection, so you can afford to use e.g.
-<a href='http://docs.oracle.com/javase/7/docs/api/java/util/Collections.html#addAll(java.util.Collection, T...)'><code>Collections.addAll(Collection&lt;E&gt;,
+a perfectly good one-line workaround. Alternatively, you *are* building a
+*mutable* collection, so you can afford to use e.g.
+<a href='https://docs.oracle.com/javase/7/docs/api/java/util/Collections.html#addAll(java.util.Collection, T...)'><code>Collections.addAll(Collection&lt;E&gt;,
 E...)</code></a>.
 
 ### create a map from an `Iterable<Pair>`, `Object[]` (alternating keys and values), or from `List<K>` + `List<V>`
@@ -284,7 +282,7 @@ func));`
 
 ## Persistent mutable collections/mutation methods on immutable collections
 
-Wikipedia [defines](http://en.wikipedia.org/wiki/Persistent_data_structure) a
+Wikipedia [defines](https://en.wikipedia.org/wiki/Persistent_data_structure) a
 persistent data structure as one which "always preserves the previous version of
 itself when it is modified." Efficient persistent data structures are a
 well-known area of research, and many sophisticated structures are known.

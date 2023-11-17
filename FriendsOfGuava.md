@@ -1,20 +1,20 @@
 # Friends of Guava
 
 *   [Error-Prone](https://errorprone.info/) - break your build!
-*   [Glazed Lists](http://www.glazedlists.com/) - observable collections
+*   [Glazed Lists](https://www.glazedlists.com/) - observable collections
 *   [GSON](https://github.com/google/gson) - read and write JSON
 *   [Google Web Toolkit](https://github.com/gwtproject/gwt) - we support it
-*   [ICU4J](http://site.icu-project.org/) - unless all your users live in the
-    same place
-*   [Joda-Time](http://www.joda.org/joda-time/) - do not use JDK date/time
+*   [ICU4J](https://icu.unicode.org/) - unless all your users live in the same
+    place
+*   [Joda-Time](https://www.joda.org/joda-time/) - do not use JDK date/time
     libraries (unless they're the new ones in JDK8)!
-*   [JUNG](http://jrtom.github.io/jung/) - a fully-featured graph library (if
+*   [JUNG](https://jrtom.github.io/jung/) - a fully-featured graph library (if
     common.graph doesn't do what you want yet)
 *   [Copybara](https://github.com/google/copybara) - this is how we keep our
     internal and external codebases in sync
 *   [Mockito](https://github.com/mockito/mockito) - Googlers' favorite mocking
     framework
-*   [ProGuard](http://proguard.sourceforge.net/) -
+*   [ProGuard](https://proguard.sourceforge.net/) -
     shrinker/bundler/obfuscator/optimizer
 
 # Other projects we work on
