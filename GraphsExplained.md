@@ -168,8 +168,8 @@ a map from pairs of endpoints to values.)
 the `ValueGraph`. This allows methods which operate on `Graph` instances to
 function for `ValueGraph` instances as well.
 
-Example use case: `ValueGraph<Airport, Integer>`, whose edges values represent
-the time required to travel between the two `Airport`s that the edge connects.
+Example use case: `ValueGraph<Airport, Distance>`, whose edge values represent
+the distance between the two `Airport`s that the edge connects.
 
 ### Network
 
