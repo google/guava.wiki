@@ -495,7 +495,7 @@ You can add an edge whose incident nodes have not previously been added to the
 graph. If they're not already present, they're silently added to the graph:
 
 ```java
-Graph<Integer> graph = GraphBuilder.directed().build();  // graph is empty
+MutableGraph<Integer> graph = GraphBuilder.directed().build();  // graph is empty
 graph.putEdge(1, 2);  // this adds 1 and 2 as nodes of this graph, and puts
                       // an edge between them
 if (graph.nodes().contains(1)) {  // evaluates to "true"
