@@ -529,6 +529,24 @@ The example above is (roughly) how [`Files.fileTraverser()`] and
 returning `Traverser<java.io.File>` and `Traverser<java.nio.file.Path>`
 respectively.
 
+## Utility functions
+
+Utility functions live in [`Graphs.java`]. Some examples:
+
+-   [`Graphs.transpose()`] reverses the direction of every edge:
+
+    ```java
+    ValueGraph<Country, Money> importGraph = Graphs.transpose(exportGraph);
+    ```
+
+-   [`Graphs.transitiveClosure()`] returns a graph with an edge connecting node
+    `A` to node `B` if node `B` is reachable from node `A`:
+
+    ```java
+    Graph<Country> reachableCountriesGraph = Graphs.transitiveClosure(countryAdjacencyGraph);
+    reachableCountriesGraph.hasEdgeConnecting(SPAIN, CHINA); // = true
+    ```
+
 ## Library contracts and behaviors
 
 This section discusses behaviors of the built-in implementations of the
@@ -922,3 +940,6 @@ the greatest impact.
 [`ValueGraphBuilder`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/graph/ValueGraphBuilder.html
 [`Files.fileTraverser()`]: https://guava.dev/releases/27.0-jre/api/docs/com/google/common/io/Files.html#fileTraverser--
 [`MoreFiles.fileTraverser()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/io/MoreFiles.html#fileTraverser()
+[`Graphs.java`]: https://guava.dev/releases/23.0/api/docs/com/google/common/graph/Graphs.html
+[`Graphs.transpose()`]: https://guava.dev/releases/23.0/api/docs/com/google/common/graph/Graphs.html#transpose-com.google.common.graph.Graph-
+[`Graphs.transitiveClosure()`]: https://guava.dev/releases/23.0/api/docs/com/google/common/graph/Graphs.html#transitiveClosure-com.google.common.graph.Graph-
