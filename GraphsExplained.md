@@ -153,6 +153,12 @@ of their endpoints.
 Example use case: `Graph<Airport>`, whose edges connect the airports between
 which one can take a direct flight.
 
+<img
+    src="graph_images/flight_Graph.svg"
+    title="Image based on https://en.wikipedia.org/wiki/File:LAS_McCarran_International_Airport_Domestic_Destinations.svg"
+    style="width:45rem"
+/>
+
 ### ValueGraph
 
 [`ValueGraph`] has all the node-related methods that [`Graph`] does, but adds a
@@ -171,6 +177,12 @@ function for `ValueGraph` instances as well.
 Example use case: `ValueGraph<Airport, Distance>`, whose edge values represent
 the distance between the two `Airport`s that the edge connects.
 
+<img
+    src="graph_images/flight_ValueGraph.svg"
+    title="Image based on https://en.wikipedia.org/wiki/File:LAS_McCarran_International_Airport_Domestic_Destinations.svg"
+    style="width:45rem"
+/>
+
 ### Network
 
 [`Network`] has all the node-related methods that `Graph` does, but adds methods
@@ -188,6 +200,12 @@ for `Network` instances as well.
 
 Example use case: `Network<Airport, Flight>`, in which the edges represent the
 specific flights that one can take to get from one airport to another.
+
+<img
+    src="graph_images/flight_Network.svg"
+    title="Image based on https://en.wikipedia.org/wiki/File:LAS_McCarran_International_Airport_Domestic_Destinations.svg"
+    style="width:45rem"
+/>
 
 ### Choosing the right graph type
 
