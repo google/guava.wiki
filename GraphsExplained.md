@@ -502,6 +502,33 @@ element-to-state map).
 The methods that add elements to graphs are contractually required to reject
 null elements.
 
+## Graph traversal
+
+The [`Traverser`] class provides methods for breadth-first and depth-first
+traversals of simple graph-like structures, including but not limited to the
+`common.graph`'s graph types.
+
+Let's say you want to look for a file in a file system. It may be impractical to
+put all file paths into an in-memory graph type. However, [`Traverser`] works
+with a functional interface ([`SuccessorsFunction`], also implemented by the
+graph types):
+
+```java
+Iterable<Path> iterable =
+    Traverser.<Path>forTree(
+            // This lambda function implements SuccessorsFunction, which returns the
+            // successor nodes of a given node.
+            path -> path.isDirectory() ? path.listFiles() : ImmutableList.of())
+        .breadthFirst(Path.ROOT);
+
+stream(iterable).filter(path -> containsText(path, query)).findFirst();
+```
+
+The example above is (roughly) how [`Files.fileTraverser()`] and
+[`MoreFiles.fileTraverser()`] are implemented for the local filesystem,
+returning `Traverser<java.io.File>` and `Traverser<java.nio.file.Path>`
+respectively.
+
 ## Library contracts and behaviors
 
 This section discusses behaviors of the built-in implementations of the
@@ -893,3 +920,5 @@ the greatest impact.
 [`Traverser`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/graph/Traverser.html
 [`ValueGraph`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/graph/ValueGraph.html
 [`ValueGraphBuilder`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/graph/ValueGraphBuilder.html
+[`Files.fileTraverser()`]: https://guava.dev/releases/27.0-jre/api/docs/com/google/common/io/Files.html#fileTraverser--
+[`MoreFiles.fileTraverser()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/io/MoreFiles.html#fileTraverser()
