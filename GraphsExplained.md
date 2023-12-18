@@ -282,9 +282,9 @@ ImmutableGraph<Country> countryAdjacencyGraph =
         ["`Mutable` and `Immutable` graphs"](#mutable-and-immutable-graphs),
         below.
 *   Building immutable graphs
-    *   You can call `immutable()` on the same `Builder` instance multiple times
-        to create multiple `ImmutableGraph.Builder` instances with the same
-        configuration.
+    *   You can call `immmutable()` on the same `Builder` instance multiple
+        times to create multiple `ImmutableGraph.Builder` instances with the
+        same configuration.
     *   You need to specify the element type(s) on the `immutable` call.
 
 ### Builder constraints vs. optimization hints
@@ -609,43 +609,18 @@ if (network1.equals(network2)) { ... }
 
 ### Accessor methods
 
-Accessors which return collections
+Accessors which return collections:
 
-*   will throw `IllegalArgumentException` if passed an element that is not in
-    the graph
-*   return unmodifiable views of the graph that will update as the graph updates
-    *   iterating over view elements while modifying the graph is not supported
-        and may result in throwing `ConcurrentModificationException`
+*   may return views of the graph; modifications to the graph which affect a
+    view (for example, calling `addNode(n)` or `removeNode(n)` while iterating
+    through `nodes()`) are not supported and may result in throwing
+    `ConcurrentModificationException`.
 *   will return empty collections if their inputs are valid but no elements
-    satisfy the request (for example: `graph.adjacentNodes(node)` will return an
-    empty collection if `node` is in `graph` but has no adjacent nodes in
-    `graph`).
+    satisfy the request (for example: `adjacentNodes(node)` will return an empty
+    collection if `node` has no adjacent nodes).
 
-Views returned by accessors whose arguments are then removed from the graph will
-throw `IllegalStateException` if they are accessed in any way, with the
-following exceptions:
-
-*   `view.equals(view)` (self-equals) will return true
-*   `view.hashCode()` is unchanged (does not throw)
-*   if the argument is then re-added to the graph, the behavior of the view
-    after that point is undefined
-
-Example:
-
-```java
-MutableGraph<Integer> graph;
-...
-Set<Integer> view = graph.adjacentNodes(node);  // accessor based on 'node'
-Set<Integer> copy = ImmutableGraph.copyOf(view);
-graph.removeNode(node); // invalidates 'view'
-view.size(); // throws IllegalStateException
-view.equals(view);  // evaluates to 'true'
-view.equals(copy);  // throws IllegalStateException
-copy.equals(view);  // throws IllegalStateException
-view.hashCode();  // does not throw
-
-graph.addNode(node);  // the behavior of 'view' is now undefined
-```
+Accessors will throw `IllegalArgumentException` if passed an element that is not
+in the graph.
 
 While some Java Collection Framework methods such as `contains()` take `Object`
 parameters rather than the appropriate generic type specifier, as of Guava 22,
@@ -693,9 +668,33 @@ present in the `Multimap`.
 
 ### Accessor behavior
 
-As of version 32.1.4, all implementations of the graph types are contractually
-required to return unmodifiable views that become invalid if their arguments are
-removed from the graph. See the "Accessor methods" section above for details.
+For accessors that return a collection, there are several options for the
+semantics, including:
+
+1.  Collection is an immutable copy (e.g. `ImmutableSet`): attempts to modify
+    the collection in any way will throw an exception, and modifications to the
+    graph will **not** be reflected in the collection.
+2.  Collection is an unmodifiable view (e.g. `Collections.unmodifiableSet()`):
+    attempts to modify the collection in any way will throw an exception, and
+    modifications to the graph will be reflected in the collection.
+3.  Collection is a mutable copy: it may be modified, but modifications to the
+    collection will **not** be reflected in the graph, and vice versa.
+4.  Collection is a modifiable view: it may be modified, and modifications to
+    the collection will be reflected in the graph, and vice versa.
+
+(In theory one could return a collection which passes through writes in one
+direction but not the other (collection-to-graph or vice-versa), but this is
+basically never going to be useful or clear, so please don't. :) )
+
+(1) and (2) are generally preferred; as of this writing, the built-in
+implementations generally use (2).
+
+(3) is a workable option, but may be confusing to users if they expect that
+modifications will affect the graph, or that modifications to the graph would be
+reflected in the set.
+
+(4) is a hazardous design choice and should be used only with extreme caution,
+because keeping the internal data structures consistent can be tricky.
 
 ### `Abstract*` classes
 
@@ -855,7 +854,7 @@ with Guava’s core mission and (b) there is good reason to expect that it will 
 reasonably widely used.
 
 `common.graph` will probably never have capabilities like visualization and I/O;
-those would be projects unto themselves and don't fit well with Guava's mission.
+those would be projects unto themselves and don’t fit well with Guava’s mission.
 
 Capabilities like traversal, filtering, or transformation are better fits, and
 thus more likely to be included, although ultimately we expect that other graph
@@ -890,13 +889,12 @@ been released externally, he is working on a new version of `JUNG` which uses
 
 `JGraphT` is another third-party Java graph library that’s been around for a
 while. We're not as familiar with it, so we can’t comment on it in detail, but
-it has at least some things in common with `JUNG`. This library also includes a
-number of
-[adapter classes](https://jgrapht.org/javadoc/org/jgrapht/graph/guava/package-summary.html)
+it has at least some things in common with `JUNG`. This library also includes a 
+number of [adapter classes](https://jgrapht.org/javadoc/org/jgrapht/graph/guava/package-summary.html)
 to adapt `common.graph` graphs into `JGraphT` graphs.
 
 Rolling your own solution is sometimes the right answer if you have very
-specific requirements. But just as you wouldn't normally implement your own hash
+specific requirements. But just as you wouldn’t normally implement your own hash
 table in Java (instead of using `HashMap` or `ImmutableMap`), you should
 consider using `common.graph` (or, if necessary, another existing graph library)
 for all the reasons listed above.
