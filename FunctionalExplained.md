@@ -2,12 +2,12 @@
 
 ## Caveats
 
-Java 8 includes the [`java.util.function`] and [`java.util.stream`] packages,
+Java 8+ includes the [`java.util.function`] and [`java.util.stream`] packages,
 which supersede Guava's functional programming classes for projects at that
 language level.
 
 While Guava's functional utilities are usable on Java versions prior to Java 8,
-functional programming without Java 8 requires awkward and verbose use of
+functional programming without Java 8+ requires awkward and verbose use of
 anonymous classes.
 
 *Excessive* use of Guava's functional programming idioms can lead to verbose,
