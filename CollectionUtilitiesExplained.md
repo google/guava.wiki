@@ -27,14 +27,14 @@ Interface    | JDK or Guava? | Corresponding Guava utility class
 
 ## Static constructors
 
-Before JDK 7, constructing new generic collections requires unpleasant code
+Before JDK 7, constructing new generic collections required unpleasant code
 duplication:
 
 ```java
 List<TypeThatsTooLongForItsOwnGood> list = new ArrayList<TypeThatsTooLongForItsOwnGood>();
 ```
 
-I think we can all agree that this is unpleasant. Guava provides static methods
+I think we can all agree that this is unpleasant. Guava added static methods
 that use generics to infer the type on the right side:
 
 ```java
@@ -42,22 +42,27 @@ List<TypeThatsTooLongForItsOwnGood> list = Lists.newArrayList();
 Map<KeyType, LongishValueType> map = Maps.newLinkedHashMap();
 ```
 
-To be sure, the diamond operator in JDK 7 makes this less of a hassle:
+These methods became obsolete with the introduction of the diamond operator in
+JDK 7:
 
 ```java
 List<TypeThatsTooLongForItsOwnGood> list = new ArrayList<>();
 ```
 
-But Guava goes further than this. With the factory method pattern, we can
-initialize collections with their starting elements very conveniently.
+Guava does also offer static factory methods to initialize collections with
+their starting elements in one line of code:
 
 ```java
 Set<Type> copySet = Sets.newHashSet(elements);
 List<String> theseElements = Lists.newArrayList("alpha", "beta", "gamma");
 ```
 
-Additionally, with the ability to name factory methods (Effective Java item 1),
-we can improve the readability of initializing collections to sizes:
+However, we generally recommend using our immutable collections instead.
+
+One unusual case in which our static factory methods can still be useful is
+initialization collections based on their expected number of elements. With the
+ability to name factory methods (Effective Java item 1), we can improve
+readability:
 
 ```java
 List<Type> exactly100 = Lists.newArrayListWithCapacity(100);

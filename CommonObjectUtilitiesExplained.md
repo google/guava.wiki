@@ -14,8 +14,7 @@ Objects.equal("a", null); // returns false
 Objects.equal(null, null); // returns true
 ```
 
-_Note_: The newly introduced `Objects` class in JDK 7 provides the equivalent
-[`Objects.equals`] method.
+Nowadays, prefer the JDK's equivalent [`Objects.equals`] method.
 
 ## hashCode
 
@@ -24,8 +23,7 @@ Hashing all the fields of an `Object` should be simpler. Guava's
 specified sequence of fields. Use `Objects.hashCode(field1, field2, ...,
 fieldn)` instead of building the hash by hand.
 
-_Note_: The newly introduced `Objects` class in JDK 7 provides the equivalent
-[`Objects.hash(Object...)`].
+Nowadays, prefer the JDK's equivalent [`Objects.hash(Object...)`].
 
 ## toString
 

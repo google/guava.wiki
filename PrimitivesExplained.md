@@ -82,7 +82,7 @@ Signature                                        | Description                  
 ## General utility methods
 
 Guava provides a number of basic utilities which were not part of JDK 6. Some of
-these methods, however, are available in JDK 7.
+these methods, however, have since become available in the JDK.
 
 | Signature              | Description                | Availability           |
 | :--------------------- | :------------------------- | :--------------------- |

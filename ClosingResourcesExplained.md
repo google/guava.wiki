@@ -2,10 +2,10 @@
 
 Closing `Closeable` resources properly when finished with them is important for
 ensuring that socket connections are closed, file descriptors are not leaked,
-etc. as well as for ensuring correct program behavior. Pre-JDK7, it's extremely
-difficult to do properly, with many pitfalls that may not be immediately
-obvious. It's notoriously _almost never_ done correctly, even within the JDK
-itself.
+etc. as well as for ensuring correct program behavior. Pre-JDK7, it was
+extremely difficult to do properly, with many pitfalls that may not be
+immediately obvious. It's notoriously *almost never* done correctly, even within
+the JDK itself.
 
 Here's an example of some typical code to open, use and close an `InputStream`
 in JDK6:
@@ -76,10 +76,9 @@ failure to complete the intended write operations.
 
 ## try-with-resources
 
-_If you're using JDK7+_, this is easy: use
-[try-with-resources](http://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html).
-Here's an example of opening and closing multiple resources using
-try-with-resources:
+[try-with-resources](http://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html)
+is now the preferred solution. Here's an example of opening and closing multiple
+resources using try-with-resources:
 
 ```java
 try (InputStream in = openInputStream();
