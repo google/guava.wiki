@@ -116,8 +116,8 @@ Files.asByteSource(file).copyTo(sink);
 
 ## Closer
 
-`Closer` is a class added to Guava in release 14.0. It's intended as a poor
-man's try-with-resources block for code that must compile and run under JDK6.
+`Closer` is a class added to Guava in release 14.0. It was intended as a poor
+man's try-with-resources block for code that had to compile and run under JDK6.
 Here's an example of using it:
 
 ```java
@@ -134,12 +134,11 @@ try {
 ```
 
 Calling `close()` on the `Closer` will safely close all `Closeable` objects that
-have been registered with it. When _running_ under Java 7, it even uses the same
-mechanism for suppressing additional exceptions that try-with-resources uses,
-producing behavior that should be identical. Do note that when using `Closer`,
-it's very important to follow the prescribed usage pattern: any `Throwable`
-thrown from the block where the `Closeable` resources are used must be caught
-and rethrown through `Closer`'s `rethrow` method before calling
-`closer.close()`. Also note that if you wish to catch any exception thrown from
-this whole block of code, you should wrap the entire thing in _another_ `try`
-block.
+have been registered with it. In fact, it even uses the same mechanism for
+suppressing additional exceptions that try-with-resources uses, producing
+behavior that should be identical. Do note that when using `Closer`, it's very
+important to follow the prescribed usage pattern: any `Throwable` thrown from
+the block where the `Closeable` resources are used must be caught and rethrown
+through `Closer`'s `rethrow` method before calling `closer.close()`. Also note
+that if you wish to catch any exception thrown from this whole block of code,
+you should wrap the entire thing in *another* `try` block.
