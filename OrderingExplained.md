@@ -36,7 +36,7 @@ directly:
 ```java
 Ordering<String> byLengthOrdering = new Ordering<String>() {
   public int compare(String left, String right) {
-    return Ints.compare(left.length(), right.length());
+    return Integer.compare(left.length(), right.length());
   }
 };
 ```
