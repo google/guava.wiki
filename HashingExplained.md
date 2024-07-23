@@ -27,7 +27,7 @@ Let's look at a sample piece of code using this library.
 HashFunction hf = Hashing.md5();
 HashCode hc = hf.newHasher()
        .putLong(id)
-       .putString(name, Charsets.UTF_8)
+       .putString(name, UTF_8)
        .putObject(person, personFunnel)
        .hash();
 ```
@@ -71,18 +71,17 @@ Funnel<Person> personFunnel = new Funnel<Person>() {
   public void funnel(Person person, PrimitiveSink into) {
     into
         .putInt(person.id)
-        .putString(person.firstName, Charsets.UTF_8)
-        .putString(person.lastName, Charsets.UTF_8)
+        .putString(person.firstName, UTF_8)
+        .putString(person.lastName, UTF_8)
         .putInt(birthYear);
   }
 };
 ```
 
-_Note:_ `putString("abc", Charsets.UTF_8).putString("def", Charsets.UTF_8)` is
-fully equivalent to `putString("ab", Charsets.UTF_8).putString("cdef",
-Charsets.UTF_8)`, because they produce the same byte sequence. This can cause
-unintended hash collisions. Adding separators of some kind can help eliminate
-unintended hash collisions.
+*Note:* `putString("abc", UTF_8).putString("def", UTF_8)` is fully equivalent to
+`putString("ab", UTF_8).putString("cdef", UTF_8)`, because they produce the same
+byte sequence. This can cause unintended hash collisions. Adding separators of
+some kind can help eliminate unintended hash collisions.
 
 #### HashCode
 

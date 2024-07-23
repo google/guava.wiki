@@ -134,7 +134,7 @@ These methods are all named:
 
 ```java
 // Read the lines of a UTF-8 text file
-ImmutableList<String> lines = Files.asCharSource(file, Charsets.UTF_8)
+ImmutableList<String> lines = Files.asCharSource(file, UTF_8)
     .readLines();
 
 // Count distinct word occurrences in a file
@@ -142,7 +142,7 @@ Multiset<String> wordOccurrences = HashMultiset.create(
     Splitter.on(CharMatcher.whitespace())
         .trimResults()
         .omitEmptyStrings()
-        .split(Files.asCharSource(file, Charsets.UTF_8).read()));
+        .split(Files.asCharSource(file, UTF_8).read()));
 
 // SHA-1 a file
 HashCode hash = Files.asByteSource(file).hash(Hashing.sha1());

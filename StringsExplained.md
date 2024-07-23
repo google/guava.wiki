@@ -223,7 +223,8 @@ returns a `boolean`.)
 
 ## Charsets
 
-Don't do this:
+`Charsets` is now obsolete in favor of the constants in [`StandardCharsets`].
+They enable you to change this code...
 
 ```java
 try {
@@ -234,20 +235,11 @@ try {
 }
 ```
 
-Do this instead:
+...to this...
 
 ```java
-bytes = string.getBytes(Charsets.UTF_8);
+bytes = string.getBytes(UTF_8);
 ```
-
-[`Charsets`] provides constant references to the six standard `Charset`
-implementations guaranteed to be supported by all Java platform implementations.
-Use them instead of referring to charsets by their names.
-
-TODO: an explanation of charsets and when to use them
-
-(Note: If you're using JDK7, you should use the constants in
-[`StandardCharsets`]
 
 ## CaseFormat
 
@@ -319,7 +311,6 @@ class.
 [`retainFrom(CharSequence)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#retainFrom-java.lang.CharSequence-
 [`trimFrom(CharSequence)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#trimFrom-java.lang.CharSequence-
 [`replaceFrom(CharSequence, CharSequence)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#replaceFrom-java.lang.CharSequence-java.lang.CharSequence-
-[`Charsets`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Charsets.html
 [`StandardCharsets`]: http://docs.oracle.com/javase/7/docs/api/java/nio/charset/StandardCharsets.html
 [`LOWER_CAMEL`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CaseFormat.html#LOWER_CAMEL
 [`LOWER_HYPHEN`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CaseFormat.html#LOWER_HYPHEN
