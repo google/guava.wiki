@@ -31,7 +31,7 @@ Immutable objects have many advantages, including:
     ([analysis](https://github.com/DimitrisAndreou/memory-measurer/blob/master/ElementCostInDataStructures.txt))
 *   Can be used as a constant, with the expectation that it will remain fixed.
 
-Making immutable copies of objects is a good defensive programming technique.
+<p id="unmodifiable">Making immutable copies of objects is a good defensive programming technique.
 Guava provides simple, easy-to-use immutable versions of each standard
 `Collection` type, including Guava's own `Collection` variations.
 
