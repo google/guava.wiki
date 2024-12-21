@@ -31,15 +31,9 @@ Immutable objects have many advantages, including:
     ([analysis](https://github.com/DimitrisAndreou/memory-measurer/blob/master/ElementCostInDataStructures.txt))
 *   Can be used as a constant, with the expectation that it will remain fixed.
 
-<p id="unmodifiable">Making immutable copies of objects is a good defensive programming technique.
+Making immutable copies of objects is a good defensive programming technique.
 Guava provides simple, easy-to-use immutable versions of each standard
 `Collection` type, including Guava's own `Collection` variations.
-
-**When you don't expect to modify a collection, or expect a collection to remain
-constant, it's a good practice to defensively copy it into an immutable
-collection.**
-
-### Unmodifiable is not immutable
 
 The JDK provides `Collections.unmodifiableXXX` methods, but in our opinion,
 these can be
@@ -52,7 +46,9 @@ these can be
     collections, including concurrent modification checks, extra space in hash
     tables, etc.
 
-### Null elements
+**When you don't expect to modify a collection, or expect a collection to remain
+constant, it's a good practice to defensively copy it into an immutable
+collection.**
 
 **Important:** Each of the Guava immutable collection implementations _rejects
 null values._ We did an exhaustive study on Google's internal code base that
