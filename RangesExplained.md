@@ -243,9 +243,9 @@ aspects of the `DiscreteDomain` contract that you *must* remember.
 
 *   A discrete domain always represents the entire set of values of its type; it
     cannot represent partial domains such as "prime integers" or "strings of
-    length 5." So you cannot, for example, construct a `DiscreteDomain` to view
-    a set of days in a range, with a JODA `DateTime` that includes times up to
-    the second: because this would not contain all elements of the type.
+    length 5." So you should not, for example, construct a
+    `DiscreteDomain<LocalDateTime>` with only minute precision, since this would
+    not contain all possible elements of the type (it has nanosecond precision).
 *   A `DiscreteDomain` may be infinite -- a `BigInteger` `DiscreteDomain`, for
     example. In this case, you should use the default implementation of
     `minValue()` and `maxValue()`, which throw a `NoSuchElementException`. This
