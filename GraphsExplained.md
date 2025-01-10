@@ -693,7 +693,7 @@ present in the `Multimap`.
 
 ### Accessor behavior
 
-As of version 32.1.4, all implementations of the graph types are contractually
+For Guava 33.1.0+, all implementations of the graph types are contractually
 required to return unmodifiable views that become invalid if their arguments are
 removed from the graph. See the "Accessor methods" section above for details.
 
