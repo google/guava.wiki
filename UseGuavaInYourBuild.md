@@ -72,11 +72,11 @@ We created it as part of [making `ListenableFuture` available as a separate
 artifact from the rest of
 Guava](https://groups.google.com/g/guava-announce/c/Km82fZG68Sw).
 
-(In rare cases, you may also need to include the `checker-qual` dependency at
+(In rare cases, you may also need to include the `jspecify` dependency at
 runtime. Specifically, if you run under JDK 8 and you use reflection on Guava
 types, you may encounter
 [JDK-8152174](https://bugs.openjdk.org/browse/JDK-8152174). To avoid this, you
-can upgrade to JDK 9, or you can stop excluding the `checker-qual` dependency.)
+can upgrade to JDK 9+, or you can stop excluding the `jspecify` dependency.)
 
 Guava also depends on some artifacts that contain only annotations. We use those
 annotations primarily to help certain compilers and static analyzers, so the
