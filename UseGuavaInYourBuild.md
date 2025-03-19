@@ -67,7 +67,7 @@ Android flavor.)
 ## What about Guava's own dependencies?
 
 Guava has one dependency that is needed for linkage at runtime:
-[`com.google.guava:failureaccess:1.0.2`](https://repo1.maven.org/maven2/com/google/guava/failureaccess/1.0.2/).
+[`com.google.guava:failureaccess:1.0.3`](https://repo1.maven.org/maven2/com/google/guava/failureaccess/1.0.3/).
 We created it as part of [making `ListenableFuture` available as a separate
 artifact from the rest of
 Guava](https://groups.google.com/g/guava-announce/c/Km82fZG68Sw).
