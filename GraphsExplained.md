@@ -577,7 +577,7 @@ that makes sense for the particular type:
 *   `ValueGraph.equals()` defines two `ValueGraph`s to be equal if they have the
     same node and edge sets, and equal edges have equal values.
 *   `Network.equals()` defines two `Network`s to be equal if they have the same
-    node and edge sets, and each edge object has connects the same nodes in the
+    node and edge sets, and each edge object connects the same nodes in the
     same direction (if any).
 
 In addition, for each graph type, two graphs can be equal only if their edges
@@ -636,7 +636,7 @@ Example:
 MutableGraph<Integer> graph;
 ...
 Set<Integer> view = graph.adjacentNodes(node);  // accessor based on 'node'
-Set<Integer> copy = ImmutableGraph.copyOf(view);
+Set<Integer> copy = ImmutableSet.copyOf(view);
 graph.removeNode(node); // invalidates 'view'
 view.size(); // throws IllegalStateException
 view.equals(view);  // evaluates to 'true'
@@ -727,7 +727,7 @@ In the case where the graph is undirected, the ordering of the arguments `u` and
 
 ```java
 // This is the preferred syntax since 23.0 for all graph types.
-graphs.hasEdgeConnecting(u, v);
+graph.hasEdgeConnecting(u, v);
 
 // These are equivalent (to each other and to the above expression).
 graph.successors(u).contains(v);
@@ -739,7 +739,7 @@ graph.adjacentNodes(u).contains(v);
 // This works only for Networks.
 !network.edgesConnecting(u, v).isEmpty();
 
-// This works only if "network" has at most a single edge connecting u to v.
+// These work only if "network" has at most a single edge connecting u to v.
 network.edgeConnecting(u, v).isPresent();  // Java 8+ only
 network.edgeConnectingOrNull(u, v) != null;
 
@@ -816,7 +816,7 @@ Set<N> getTwoHopNeighbors(Graph<N> graph, N node) {
 void updateDistancesFrom(Network<N, E> network, N node) {
   double nodeDistance = distances.get(node);
   for (E outEdge : network.outEdges(node)) {
-    N target = network.target(outEdge);
+    N target = network.incidentNodes(outEdge).target();
     double targetDistance = nodeDistance + edgeWeights.apply(outEdge);
     if (targetDistance < distances.getOrDefault(target, Double.MAX_VALUE)) {
       distances.put(target, targetDistance);
