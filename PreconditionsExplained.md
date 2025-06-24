@@ -1,7 +1,7 @@
 # Preconditions
 
 Guava provides a number of precondition checking utilities in the
-[`Preconditions`] class. We strongly recommend importing these statically.
+[`Preconditions`] class. We strongly recommend static importing these APIs.
 
 Each method has three variants:
 
@@ -14,13 +14,13 @@ Each method has three variants:
     *   Note: `checkNotNull`, `checkArgument` and `checkState` have a large
         number of overloads taking combinations of primitive and `Object`
         parameters rather than a varargs array &mdash; this allows calls such as
-        those above to avoid both primitive boxing and varags array allocation
+        those above to avoid both primitive boxing and varargs array allocation
         in the vast majority of cases.
 
 Examples of the third variant:
 
 ```java
-checkArgument(i >= 0, "Argument was %s but expected nonnegative", i);
+checkArgument(numChildren >= 0, "numChildren (%s) cannot be negative", numChildren);
 checkArgument(i < j, "Expected i < j, but %s >= %s", i, j);
 ```
 
