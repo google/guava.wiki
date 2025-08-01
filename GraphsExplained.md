@@ -128,13 +128,13 @@ comparing graphs).
 ## Graph Types
 
 There are three top-level graph interfaces, that are distinguished by their
-representation of edges: `Graph`, `ValueGraph`, and `Network`.  These are
+representation of edges: `Graph`, `ValueGraph`, and `Network`. These are
 sibling types, i.e., none is a subtype of any of the others.
 
 Each of these "top-level" interfaces extends [`SuccessorsFunction`] and
-[`PredecessorsFunction`].  These interfaces are meant to be used as the type of
+[`PredecessorsFunction`]. These interfaces are meant to be used as the type of
 a parameter to graph algorithms (such as breadth first traversal) that only need
-a way of accessing the successors/predecessors of a node in a graph.  This
+a way of accessing the successors/predecessors of a node in a graph. This
 is especially useful in cases where the owner of a graph already has a
 representation that works for them and doesn't particularly want to serialize
 their representation into a `common.graph` type just to run one graph algorithm.
@@ -358,7 +358,7 @@ Unlike the other Guava `Immutable` types, however, these implementations do not
 have any method signatures for mutation methods, so they don't need to throw
 `UnsupportedOperationException` for attempted mutates.
 
-You create an instance of an `ImmutableGraph`, etc. in one of two ways:
+You create an instance of an [`ImmutableGraph`], etc. in one of two ways:
 
 Using `GraphBuilder`:
 
@@ -405,13 +405,13 @@ guarantees -- not merely a specific implementation. You should treat them as
 interfaces in every important sense of the word.
 
 Fields and method return values that store an `Immutable*` instance (such as
-`ImmutableGraph`) should be declared to be of the `Immutable*` type rather than
-the corresponding interface type (such as `Graph`). This communicates to callers
-all of the semantic guarantees listed above, which is almost always very useful
-information.
+[`ImmutableGraph`]) should be declared to be of the `Immutable*` type rather
+than the corresponding interface type (such as `Graph`). This communicates to
+callers all of the semantic guarantees listed above, which is almost always very
+useful information.
 
-On the other hand, a parameter type of `ImmutableGraph` is generally a nuisance
-to callers. Instead, accept `Graph`.
+On the other hand, a parameter type of [`ImmutableGraph`] is generally a
+nuisance to callers. Instead, accept `Graph`.
 
 **Warning**: as noted [elsewhere](#elements-and-mutable-state), it is almost
 always a bad idea to modify an element (in a way that affects its `equals()`
@@ -437,7 +437,7 @@ an element of the graph.
 #### Consistency between `hashCode()` and `equals()`
 
 `hashCode()` must be consistent with `equals()` as defined by
-[`Object.hashCode()`](https://docs.oracle.com/javase/8/docs/api/java/lang/Object.html#hashCode--).
+[`Object.hashCode()`].
 
 #### Ordering consistency with `equals()`
 
@@ -504,14 +504,30 @@ null elements.
 
 ## Graph traversal
 
-The [`Traverser`] class provides methods for breadth-first and depth-first
-traversals of simple graph-like structures, including but not limited to the
-`common.graph`'s graph types.
+The [`Traverser`] class provides methods for traversals of simple graph-like
+structures, including but not limited to the `common.graph`'s graph types. It
+operates on the functional interface [`SuccessorFunction`] (which the
+`common.graph` graph types extend) and includes the following capabilities:
+
+*   breadth-first and depth-first traversal
+*   traversals optimized for trees as well as for general graphs
+*   traversals starting from a single input node, or a set of nodes
+
+The [`Traverser`] methods return an [`Iterable`], which supports operations such
+as skipping the first (N) node(s) using [`Iterables`].`skip(Iterable, int)`.
+You can also wrap the return value in a `Set` (for example, using
+[`ImmutableSet`].`copyOf(Iterable)`); this provides quick access to individual
+elements but incurs extra time and space overhead.
+
+These methods can be used as the basis for additional capabilities, such as
+calculating the transitive closure of a graph (see
+[Utility functions](#utility-functions) for more on this).
+
+### Traversal example
 
 Let's say you want to look for a file in a file system. It may be impractical to
-put all file paths into an in-memory graph type. However, [`Traverser`] works
-with a functional interface ([`SuccessorsFunction`], also implemented by the
-graph types):
+put all file paths into an in-memory graph type. However, because [`Traverser`]
+operates on [`SuccessorsFunction`], you can easily provide a lambda function:
 
 ```java
 Iterable<Path> iterable =
@@ -528,6 +544,13 @@ The example above is (roughly) how [`Files.fileTraverser()`] and
 [`MoreFiles.fileTraverser()`] are implemented for the local filesystem,
 returning `Traverser<java.io.File>` and `Traverser<java.nio.file.Path>`
 respectively.
+
+If you want to traverse an instance of one of the `common.graph` graph types,
+you can pass that object directly instead of defining a lambda:
+
+```java
+Traverser.forGraph(graph).breadthFirst(startNode);
+```
 
 ## Utility functions
 
@@ -898,8 +921,8 @@ to adapt `common.graph` graphs into `JGraphT` graphs.
 Rolling your own solution is sometimes the right answer if you have very
 specific requirements. But just as you wouldn't normally implement your own hash
 table in Java (instead of using `HashMap` or `ImmutableMap`), you should
-consider using `common.graph` (or, if necessary, another existing graph library)
-for all the reasons listed above.
+consider using `common.graph` (or, if necessary, another existing graph
+library).
 
 ## Major Contributors
 
@@ -922,14 +945,17 @@ the greatest impact.
     recent additions such as [`Traverser`] and immutable graph builders. He also
     has a major influence on the future direction of the project.
 
-[`Comparable`]: https://docs.oracle.com/javase/8/docs/api/java/lang/Comparable.html
-[`Comparator`]: https://docs.oracle.com/javase/8/docs/api/java/util/Comparator.html
-[`ElementOrder.stable()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/graph/ElementOrder.html#stable--
+[`Comparable`]: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Comparable.html
+[`Comparator`]: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Comparator.html
+[`Iterable`]: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Iterable.html
+[`Object.hashCode()`]: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#hashCode()
+[`ImmutableSet`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableSet.html
+[`Iterables`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html
+[`ElementOrder.stable()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/graph/ElementOrder.html#stable()
 [`Graph`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/graph/Graph.html
 [`GraphBuilder`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/graph/GraphBuilder.html
 [`Graphs`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/graph/Graphs.html
 [`ImmutableGraph`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/graph/ImmutableGraph.html
-[`ImmutableNetwork`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/graph/ImmutableNetwork.html
 [`MutableGraph`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/graph/MutableGraph.html
 [`MutableNetwork`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/graph/MutableNetwork.html
 [`MutableValueGraph`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/graph/MutableValueGraph.html
@@ -940,8 +966,8 @@ the greatest impact.
 [`Traverser`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/graph/Traverser.html
 [`ValueGraph`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/graph/ValueGraph.html
 [`ValueGraphBuilder`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/graph/ValueGraphBuilder.html
-[`Files.fileTraverser()`]: https://guava.dev/releases/27.0-jre/api/docs/com/google/common/io/Files.html#fileTraverser--
-[`MoreFiles.fileTraverser()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/io/MoreFiles.html#fileTraverser()
-[`Graphs.java`]: https://guava.dev/releases/23.0/api/docs/com/google/common/graph/Graphs.html
-[`Graphs.transpose()`]: https://guava.dev/releases/23.0/api/docs/com/google/common/graph/Graphs.html#transpose-com.google.common.graph.Graph-
-[`Graphs.transitiveClosure()`]: https://guava.dev/releases/23.0/api/docs/com/google/common/graph/Graphs.html#transitiveClosure-com.google.common.graph.Graph-
+[`Files.fileTraverser()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/Files.html#fileTraverser()
+[`MoreFiles.fileTraverser()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/io/MoreFiles.html#fileTraverser()
+[`Graphs.java`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/graph/Graphs.html
+[`Graphs.transpose()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/graph/Graphs.html#transpose(com.google.common.graph.Graph)
+[`Graphs.transitiveClosure()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/graph/Graphs.html#transitiveClosure(com.google.common.graph.Graph)
