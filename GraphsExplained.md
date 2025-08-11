@@ -127,7 +127,7 @@ comparing graphs).
 
 ## Graph Types
 
-There are three top-level graph interfaces, that are distinguished by their
+There are three top-level graph interfaces. They are distinguished by their
 representation of edges: `Graph`, `ValueGraph`, and `Network`. These are
 sibling types, i.e., none is a subtype of any of the others.
 
@@ -144,8 +144,8 @@ their representation into a `common.graph` type just to run one graph algorithm.
 [`Graph`] is the simplest and most fundamental graph type. It defines the
 low-level operators for dealing with node-to-node relationships, such as
 `successors(node)`, `adjacentNodes(node)`, and `inDegree(node)`. Its nodes are
-first-class unique objects; you can think of them as analogous to `Map` keys
-into the `Graph` internal data structures.
+first-class [unique](#uniqueness) objects; you can think of them as analogous to
+`Map` keys into the `Graph` internal data structures.
 
 The edges of a `Graph` are completely anonymous; they are defined only in terms
 of their endpoints.
@@ -165,10 +165,10 @@ which one can take a direct flight.
 couple of methods that retrieve a value for a specified edge.
 
 The edges of a `ValueGraph` each have an associated user-specified value. These
-values need not be unique (as nodes are); the relationship between a
-`ValueGraph` and a `Graph` is analogous to that between a `Map` and a `Set`; a
-`Graph`'s edges are a set of pairs of endpoints, and a `ValueGraph`'s edges are
-a map from pairs of endpoints to values.)
+values need not be [unique](#uniqueness) (as nodes must be). The relationship
+between a `ValueGraph` and a `Graph` is analogous to that between a `Map` and a
+`Set`: a `Graph`'s edges are a set of pairs of endpoints, and a `ValueGraph`'s
+edges are a map from pairs of endpoints to values.
 
 [`ValueGraph`] provides an `asGraph()` method which returns a `Graph` view of
 the `ValueGraph`. This allows methods which operate on `Graph` instances to
@@ -189,10 +189,10 @@ the distance between the two `Airport`s that the edge connects.
 that work with edges and node-to-edge relationships, such as `outEdges(node)`,
 `incidentNodes(edge)`, and `edgesConnecting(nodeU, nodeV)`.
 
-The edges of a `Network` are first-class (unique) objects, just as nodes are in
-all graph types. The uniqueness constraint for edges allows [`Network`] to
-natively support parallel edges, as well as the methods relating to edges and
-node-to-edge relationships.
+The edges of a `Network` are first-class ([unique](#uniqueness)) objects, just
+as nodes are in all graph types. The uniqueness constraint for edges allows
+[`Network`] to natively support parallel edges, as well as the methods relating
+to edges and node-to-edge relationships.
 
 [`Network`] provides an `asGraph()` method which returns a `Graph` view of the
 `Network`. This allows methods which operate on `Graph` instances to function
@@ -218,14 +218,15 @@ nodes is connected by at most one edge, and you don't need to associate any
 information with edges.
 
 [`ValueGraph`] has edges which have values (e.g., edge weights or labels) that
-may or may not be unique. You should use `ValueGraph` if each pair of nodes is
-connected by at most one edge, and you need to associate information with edges
-that may be the same for different edges (for example, edge weights).
+may or may not be [unique](#uniqueness). You should use `ValueGraph` if each
+pair of nodes is connected by at most one edge, and you need to associate
+information with edges that may be the same for different edges (for example,
+edge weights).
 
-[`Network`] has edges which are first-class unique objects, just as nodes are.
-You should use `Network` if your edge objects are unique, and you want to be
-able to issue queries that reference them. (Note that this uniqueness allows
-`Network` to support parallel edges.)
+[`Network`] has edges which are first-class [unique](#uniqueness) objects, just
+as nodes are. You should use `Network` if your edge objects are unique, and you
+want to be able to issue queries that reference them. (Note that this uniqueness
+allows `Network` to support parallel edges.)
 
 ## Building graph instances
 
