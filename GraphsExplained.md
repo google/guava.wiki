@@ -104,7 +104,7 @@ As a whole, `common.graph` supports graphs of the following varieties:
 The kinds of graphs supported by a particular `common.graph` type are specified
 in its Javadoc. The kinds of graphs supported by the built-in implementations of
 each graph type are specified in the Javadoc for its associated `Builder` type.
-Specific *implementations* of the types in this library (especially third-party
+Specific _implementations_ of the types in this library (especially third-party
 implementations) are not required to support all of these varieties, and may
 support others in addition.
 
@@ -112,7 +112,7 @@ The library is agnostic as to the choice of underlying data structures:
 relationships can be stored as matrices, adjacency lists, adjacency maps, etc.
 depending on what use cases the implementor wants to optimize for.
 
-`common.graph` does not (at this time) include *explicit* support for the
+`common.graph` does not (at this time) include _explicit_ support for the
 following graph variants, although they can be modeled using the existing types:
 
 *   trees, forests
@@ -128,14 +128,14 @@ comparing graphs).
 ## Graph Types
 
 There are three top-level graph interfaces. They are distinguished by their
-representation of edges: `Graph`, `ValueGraph`, and `Network`. These are sibling
-types, i.e., none is a subtype of any of the others.
+representation of edges: `Graph`, `ValueGraph`, and `Network`. These are
+sibling types, i.e., none is a subtype of any of the others.
 
 Each of these "top-level" interfaces extends [`SuccessorsFunction`] and
-[`PredecessorsFunction`]. These interfaces are meant to be used as the type of a
-parameter to graph algorithms (such as breadth first traversal) that only need a
-way of accessing the successors/predecessors of a node in a graph. This is
-especially useful in cases where the owner of a graph already has a
+[`PredecessorsFunction`]. These interfaces are meant to be used as the type of
+a parameter to graph algorithms (such as breadth first traversal) that only need
+a way of accessing the successors/predecessors of a node in a graph. This
+is especially useful in cases where the owner of a graph already has a
 representation that works for them and doesn't particularly want to serialize
 their representation into a `common.graph` type just to run one graph algorithm.
 
@@ -170,6 +170,10 @@ between a `ValueGraph` and a `Graph` is analogous to that between a `Map` and a
 `Set`: a `Graph`'s edges are a set of pairs of endpoints, and a `ValueGraph`'s
 edges are a map from pairs of endpoints to values.
 
+[`ValueGraph`] provides an `asGraph()` method which returns a `Graph` view of
+the `ValueGraph`. This allows methods which operate on `Graph` instances to
+function for `ValueGraph` instances as well.
+
 Example use case: `ValueGraph<Airport, Distance>`, whose edge values represent
 the distance between the two `Airport`s that the edge connects.
 
@@ -189,6 +193,10 @@ The edges of a `Network` are first-class ([unique](#uniqueness)) objects, just
 as nodes are in all graph types. The uniqueness constraint for edges allows
 [`Network`] to natively support parallel edges, as well as the methods relating
 to edges and node-to-edge relationships.
+
+[`Network`] provides an `asGraph()` method which returns a `Graph` view of the
+`Network`. This allows methods which operate on `Graph` instances to function
+for `Network` instances as well.
 
 Example use case: `Network<Airport, Flight>`, in which the edges represent the
 specific flights that one can take to get from one airport to another.
@@ -219,19 +227,6 @@ edge weights).
 as nodes are. You should use `Network` if your edge objects are unique, and you
 want to be able to issue queries that reference them. (Note that this uniqueness
 allows `Network` to support parallel edges.)
-
-### Viewing networks as graphs and vice versa
-
-[`ValueGraph`] and [`Network`] provide an `asGraph()` method, which returns a
-`Graph` view. This allows methods that operate on `Graph` instances to function
-for `ValueGraph` or `Network` instances as well.
-
-Similarly, [`Graph`] and [`ValueGraph`] provide an `asNetwork()` method, which
-returns a `Network` view. This allows methods that operate on `Network`
-instances to function for `Graph` instances as well.
-
-For information on choosing an input graph type for your algorithm, see
-[Graph types for algorithms](#graph-types-for-algorithms).
 
 ## Building graph instances
 
@@ -285,7 +280,7 @@ ImmutableGraph<Country> countryAdjacencyGraph =
         specifying them on the graph type itself is sufficient.
     *   The `build()` method returns a `Mutable` subtype of the associated graph
         type, which provides mutation methods; more on this in
-        [`Mutable` and `Immutable` graphs](#mutable-and-immutable-graphs),
+        ["`Mutable` and `Immutable` graphs"](#mutable-and-immutable-graphs),
         below.
 *   Building immutable graphs
     *   You can call `immutable()` on the same `Builder` instance multiple times
@@ -346,8 +341,8 @@ does need to mutate an object, it's helpful for your code to have to call
 attention to that fact by working with a type that labels itself "Mutable".
 
 Since [`Graph`], etc. are interfaces, even though they don't include mutation
-methods, providing an instance of this interface to a caller *does not
-guarantee* that it will not be mutated by the caller, as (if it is in fact a
+methods, providing an instance of this interface to a caller _does not
+guarantee_ that it will not be mutated by the caller, as (if it is in fact a
 `Mutable*` subtype) the caller could cast it to that subtype. If you want to
 provide a contractual guarantee that a graph which is a method parameter or
 return value cannot be modified, you should use the `Immutable` implementations;
@@ -453,8 +448,8 @@ ordering must be consistent with `equals()`, as defined by [`Comparator`] and
 
 #### Non-recursiveness
 
-`hashCode` and `equals()` *must not* recursively reference other elements, as in
-this example:
+`hashCode` and `equals()` _must not_ recursively reference other
+    elements, as in this example:
 
 ```java
 // DON'T use a class like this as a graph element (or Map key/Set element)
@@ -474,8 +469,8 @@ public final class Node<T> {
 }
 ```
 
-Using such a class as a `common.graph` element type (e.g., `Graph<Node<T>>`) has
-these problems:
+Using such a class as a `common.graph` element type (e.g., `Graph<Node<T>>`)
+has these problems:
 
 *   **redundancy**: the implementations of `Graph` provided by the
     `common.graph` library already store these relationships
@@ -484,8 +479,8 @@ these problems:
 *   **infeasibility**: if there are cycles in the graph, `equals()` and
     `hashCode()` may never terminate
 
-Instead, just use the `T` value itself as the node type (assuming that the `T`
-values are themselves valid `Map` keys).
+Instead, just use the `T` value itself as the node type (assuming that the
+`T` values are themselves valid `Map` keys).
 
 ### Elements and mutable state
 
@@ -512,7 +507,7 @@ null elements.
 
 The [`Traverser`] class provides methods for traversals of simple graph-like
 structures, including but not limited to the `common.graph`'s graph types. It
-operates on the functional interface [`SuccessorsFunction`] (which the
+operates on the functional interface [`SuccessorFunction`] (which the
 `common.graph` graph types extend) and includes the following capabilities:
 
 *   breadth-first and depth-first traversal
@@ -520,8 +515,8 @@ operates on the functional interface [`SuccessorsFunction`] (which the
 *   traversals starting from a single input node, or a set of nodes
 
 The [`Traverser`] methods return an [`Iterable`], which supports operations such
-as skipping the first (N) node(s) using [`Iterables`].`skip(Iterable, int)`. You
-can also wrap the return value in a `Set` (for example, using
+as skipping the first (N) node(s) using [`Iterables`].`skip(Iterable, int)`.
+You can also wrap the return value in a `Set` (for example, using
 [`ImmutableSet`].`copyOf(Iterable)`); this provides quick access to individual
 elements but incurs extra time and space overhead.
 
@@ -606,8 +601,8 @@ that makes sense for the particular type:
 *   `ValueGraph.equals()` defines two `ValueGraph`s to be equal if they have the
     same node and edge sets, and equal edges have equal values.
 *   `Network.equals()` defines two `Network`s to be equal if they have the same
-    node and edge sets, and each edge object connects the same nodes in the same
-    direction (if any).
+    node and edge sets, and each edge object connects the same nodes in the
+    same direction (if any).
 
 In addition, for each graph type, two graphs can be equal only if their edges
 have the same directedness (both graphs are directed or both are undirected).
@@ -741,54 +736,6 @@ as:
 *   `Graph.edges()`
 *   `Network.asGraph()`
 
-#### Graph types for algorithms
-
-If you're creating a public API, the input type for a graph algorithm should use
-a type that depends on the capabilities required by the algorithm:
-
-*   Use [`PredecessorsFunction`], and [`SuccessorsFunction`] for algorithms that
-    only need to look at the predecessors/successors of a given node.
-    *   example: depth/breadth-first traversals (see [`Traverser`])
-    *   capabilities required: `successors()`, `predecessors()` only
-*   Use [`Graph`] for node-focused algorithms.
-    *   examples: connected components, transitive closure, spanning tree
-    *   capabilities required: traversal methods, `nodes()`, `*degree()`, graph
-        properties
-*   Use [`ValueGraph`] or [`Network`] for edge-focused algorithms.
-    *   examples: shortest path, minimum spanning tree, flows (max flow/min
-        cut), clustering, centrality/scoring algorithms (PageRank, HITS,
-        betweenness), transformations, visualization
-    *   capabilities required: node-focused methods, `inEdges()`, `outEdges()`,
-        `*edge*Connecting()`, `edges()`
-
-[`PredecessorsFunction`] and [`SuccessorsFunction`] are supertypes of each graph
-type, so any such method parameter can take as input any graph type:
-
-```
-Graph<N> graph = ...
-for (N node : Traverser.forGraph(graph).breadthFirst(startNode)) { ... }
-```
-
-[`Graph`], [`ValueGraph`], and [`Network`] are sibling types with no common
-supertype, so common.graph provides conversion methods as described in
-[Viewing networks as graphs and vice versa](#viewing-networks-as-graphs-and-vice-versa):
-
-```
-Network<N, E> network = ...
-Graphs.transitiveClosure(network.asGraph(), ...);
-```
-
-In some cases, it may be appropriate to relax the above guidance:
-
-*   If the output of an algorithm should be a graph of the same type as the
-    input (for example, filtering methods such as `Graphs.inducedSubgraph()`), a
-    separate implementation for each relevant graph type may be needed.
-*   If you're creating an internal method that will only be used by your own
-    code in a specific context, then it can operate on whatever graph types are
-    convenient and appropriate (for example, if you're working with `ValueGraph`
-    objects, any custom traversals can also operate on `ValueGraph` rather
-    `SuccessorsFunction`).
-
 ## Code examples
 
 ### Is `node` in the graph?
@@ -920,12 +867,12 @@ The same arguments apply to graphs as to many other things that Guava does:
 
 ### What kinds of graphs does `common.graph` support?
 
-This is answered in the [Capabilities](#capabilities) section, above.
+This is answered in the ["Capabilities"](#capabilities) section, above.
 
 ### `common.graph` doesn’t have feature/algorithm X, can you add it?
 
-Maybe. You can email us at `guava-discuss@googlegroups.com` or
-[open an issue on GitHub](https://github.com/google/guava/issues).
+Maybe. You can email us at `guava-discuss@googlegroups.com` or [open an issue on
+GitHub](https://github.com/google/guava/issues).
 
 Our philosophy is that something should only be part of Guava if (a) it fits in
 with Guava’s core mission and (b) there is good reason to expect that it will be
