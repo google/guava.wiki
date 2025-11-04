@@ -173,4 +173,4 @@ Gradle users can do the same with the [Shadow Plugin].
 
 [dependency management]: https://maven.apache.org/guides/introduction/introduction-to-dependency-mechanism.html#Transitive_Dependencies
 [important-warnings]: https://github.com/google/guava/blob/master/README.md#important-warnings
-[Shadow Plugin]: https://imperceptiblethoughts.com/shadow/#relocating_packages
+[Shadow Plugin]: https://gradleup.com/shadow/configuration/relocation/
