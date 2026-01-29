@@ -38,8 +38,8 @@ including [Flow](https://kotlinlang.org/docs/flow.html) and
 better served by individual libraries that provide specialized support for
 particular use cases.
 
-[Spring]: https://docs.spring.io/spring-framework/docs/current/reference/html/core.html#beans-introduction
-[spring-autowired]: https://docs.spring.io/spring-framework/docs/current/reference/html/core.html#beans-autowired-annotation
+[Spring]: https://docs.spring.io/spring-framework/reference/core/beans/introduction.html
+[spring-autowired]: https://docs.spring.io/spring-framework/reference/core/beans/annotation-config/autowired.html
 
 Disadvantages of EventBus include:
 
@@ -103,7 +103,7 @@ To listen for a specific flavor of event (say, a `CustomerChangeEvent`)...
     event -- such as `CustomerChangeEventListener`.
 *   **...with `EventBus`:** create a method that accepts `CustomerChangeEvent`
     as its sole argument, and mark it with the
-    [`@Subscribe`](https://guava.dev/releases/snapshot/api/docs/com/google/common/eventbus/Subscribe.html)
+    [`@Subscribe`](https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/eventbus/Subscribe.html)
     annotation.
 
 To register your listener methods with the event producers...
@@ -113,7 +113,7 @@ To register your listener methods with the event producers...
     defined in common interfaces, so in addition to knowing every possible
     producer, you must also know its type.
 *   **...with `EventBus`:** pass your object to the
-    [`EventBus.register(Object)`](https://guava.dev/releases/snapshot/api/docs/com/google/common/eventbus/EventBus.html#register-java.lang.Object-)
+    [`EventBus.register(Object)`](https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/eventbus/EventBus.html#register\(java.lang.Object\))
     method on an `EventBus`. You'll need to make sure that your object shares an
     `EventBus` instance with the event producers.
 
@@ -129,7 +129,7 @@ To listen for and detect events that were dispatched without listeners...
 *   **...in traditional Java events:** add code to each event-dispatching method
     (perhaps using AOP).
 *   **...with `EventBus`:** subscribe to
-    [`DeadEvent`](https://guava.dev/releases/snapshot/api/docs/com/google/common/eventbus/DeadEvent.html).
+    [`DeadEvent`](https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/eventbus/DeadEvent.html).
     The `EventBus` will notify you of any events that were posted but not
     delivered. (Handy for debugging.)
 
@@ -147,7 +147,7 @@ To dispatch an event to listeners...
 *   **...in traditional Java events:** write a method to dispatch events to each
     event listener, including error isolation and (if desired) asynchronicity.
 *   **...with `EventBus`:** pass the event object to an `EventBus`'s
-    [`EventBus.post(Object)`](https://guava.dev/releases/snapshot/api/docs/com/google/common/eventbus/EventBus.html#post-java.lang.Object-)
+    [`EventBus.post(Object)`](https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/eventbus/EventBus.html#post\(java.lang.Object\))
     method.
 
 ## Glossary
@@ -159,7 +159,7 @@ Event             | Any object that may be <em>posted</em> to a bus.
 :---------------- | :-----------------------------------------------
 Subscribing       | The act of registering a <em>listener</em> with an `EventBus`, so that its <em>subscriber methods</em> will receive events.
 Listener          | An object that wishes to receive events, by exposing <em>subscriber methods</em>.
-Subscriber method | A public method that the `EventBus` should use to deliver <em>posted</em> events. Subscriber methods are marked by the [`@Subscribe`](https://guava.dev/releases/snapshot/api/docs/com/google/common/eventbus/Subscribe.html) annotation.
+Subscriber method | A public method that the `EventBus` should use to deliver <em>posted</em> events. Subscriber methods are marked by the [`@Subscribe`](https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/eventbus/Subscribe.html) annotation.
 Posting an event  | Making the event available to any <em>listeners</em> through the `EventBus`.
 
 ## FAQ

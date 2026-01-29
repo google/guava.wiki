@@ -121,7 +121,7 @@ Method                   | Description
 `getRawType()`           | Returns the most-known runtime class.
 `getSubtype(Class<?>)`   | Returns some subtype of `this` that has the specified raw class. For example, if this is `Iterable<String>` and the argument is `List.class`, the result will be `List<String>`.
 `getSupertype(Class<?>)` | Generifies the specified raw class to be a supertype of this type. For example, if this is `Set<String>` and the argument is `Iterable.class`, the result will be `Iterable<String>`.
-`isSupertypeOf(type)`    | Returns true if this type is a supertype of the given type. "Supertype" is defined according to [the rules for type arguments](http://docs.oracle.com/javase/specs/jls/se8/html/jls-4.html#jls-4.5.1) introduced with Java generics.
+`isSupertypeOf(type)`    | Returns true if this type is a supertype of the given type. "Supertype" is defined according to [the rules for type arguments](https://docs.oracle.com/javase/specs/jls/se25/html/jls-4.html#jls-4.5.1) introduced with Java generics.
 `getTypes()`             | Returns the set of all classes and interfaces that this type is or is a subtype of. The returned `Set` also provides methods `classes()` and `interfaces()` to let you view only the superclasses and superinterfaces.
 `isArray()`              | Checks if this type is known to be an array, such as `int[]` or even `<? extends A[]>`.
 `getComponentType()`     | Returns the array component type.
@@ -315,14 +315,14 @@ maintainability and testability. In cases when you have no choice while
 inter-operating with a legacy framework, this method helps to keep the code less
 ugly.
 
-[`TypeToken`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/reflect/TypeToken.html
+[`TypeToken`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/reflect/TypeToken.html
 [Guice]: https://github.com/google/guice
 [`TypeLiteral`]: https://google.github.io/guice/api-docs/latest/javadoc/com/google/inject/TypeLiteral.html
-[`ParameterizedType`]: http://docs.oracle.com/javase/8/docs/api/java/lang/reflect/ParameterizedType.html
-[`Invokable`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/reflect/Invokable.html
-[`Reflection.newProxy(Class, InvocationHandler)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/reflect/Reflection.html#newProxy-java.lang.Class-java.lang.reflect.InvocationHandler-
-[`AbstractInvocationHandler`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/reflect/AbstractInvocationHandler.html
-[handleInvocation]: https://guava.dev/releases/snapshot/api/docs/com/google/common/reflect/AbstractInvocationHandler.html#handleInvocation-java.lang.Object-java.lang.reflect.Method-java.lang.Object[]-
-[`ClassPath`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/reflect/ClassPath.html
-[`ClassInfo`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/reflect/ClassPath.ClassInfo.html
-[`Reflection.initialize(Class...)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/reflect/Reflection.html#initialize-java.lang.Class...-
+[`ParameterizedType`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/reflect/ParameterizedType.html
+[`Invokable`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/reflect/Invokable.html
+[`Reflection.newProxy(Class, InvocationHandler)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/reflect/Reflection.html#newProxy(java.lang.Class,java.lang.reflect.InvocationHandler)
+[`AbstractInvocationHandler`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/reflect/AbstractInvocationHandler.html
+[handleInvocation]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/reflect/AbstractInvocationHandler.html#handleInvocation(java.lang.Object,java.lang.reflect.Method,java.lang.Object[])
+[`ClassPath`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/reflect/ClassPath.html
+[`ClassInfo`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/reflect/ClassPath.ClassInfo.html
+[`Reflection.initialize(Class...)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/reflect/Reflection.html#initialize(java.lang.Class...)

@@ -268,48 +268,48 @@ one of the following:
     get a `Predicate`.)
 *   Use a wrapper class around your objects that defines the desired ordering.
 
-[Range]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html
-[`open(C, C)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#open-java.lang.Comparable-java.lang.Comparable-
-[`closed(C, C)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#closed-java.lang.Comparable-java.lang.Comparable-
-[`closedOpen(C, C)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#closedOpen-java.lang.Comparable-java.lang.Comparable-
-[`openClosed(C, C)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#openClosed-java.lang.Comparable-java.lang.Comparable-
-[`greaterThan(C)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#greaterThan-C-
-[`atLeast(C)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#atLeast-C-
-[`lessThan(C)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#lessThan-C-
-[`atMost(C)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#atMost-C-
-[`all()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#all--
-[`range(C, BoundType, C, BoundType)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#range-java.lang.Comparable-com.google.common.collect.BoundType-java.lang.Comparable-com.google.common.collect.BoundType-
-[`downTo(C, BoundType)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#downTo-java.lang.Comparable-com.google.common.collect.BoundType-
-[`upTo(C, BoundType)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#upTo-java.lang.Comparable-com.google.common.collect.BoundType-
-[`BoundType`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/BoundType.html
-[`contains(C)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#contains-C-
-[`hasLowerBound()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#hasLowerBound--
-[`hasUpperBound()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#hasUpperBound--
-[`lowerBoundType()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#lowerBoundType--
-[`upperBoundType()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#upperBoundType--
-[`lowerEndpoint()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#lowerEndpoint--
-[`upperEndpoint()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#upperEndpoint--
-[`isEmpty()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#isEmpty--
-[`encloses(Range)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#encloses-com.google.common.collect.Range-
-[`Range.isConnected(Range)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#isConnected-com.google.common.collect.Range-
+[Range]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html
+[`open(C, C)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#open(java.lang.Comparable,java.lang.Comparable)
+[`closed(C, C)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#closed(java.lang.Comparable,java.lang.Comparable)
+[`closedOpen(C, C)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#closedOpen(java.lang.Comparable,java.lang.Comparable)
+[`openClosed(C, C)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#openClosed(java.lang.Comparable,java.lang.Comparable)
+[`greaterThan(C)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#greaterThan(C)
+[`atLeast(C)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#atLeast(C)
+[`lessThan(C)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#lessThan(C)
+[`atMost(C)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#atMost(C)
+[`all()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#all()
+[`range(C, BoundType, C, BoundType)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#range(java.lang.Comparable,com.google.common.collect.BoundType,java.lang.Comparable,com.google.common.collect.BoundType)
+[`downTo(C, BoundType)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#downTo(java.lang.Comparable,com.google.common.collect.BoundType)
+[`upTo(C, BoundType)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#upTo(java.lang.Comparable,com.google.common.collect.BoundType)
+[`BoundType`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/BoundType.html
+[`contains(C)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#contains(C)
+[`hasLowerBound()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#hasLowerBound()
+[`hasUpperBound()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#hasUpperBound()
+[`lowerBoundType()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#lowerBoundType()
+[`upperBoundType()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#upperBoundType()
+[`lowerEndpoint()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#lowerEndpoint()
+[`upperEndpoint()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#upperEndpoint()
+[`isEmpty()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#isEmpty()
+[`encloses(Range)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#encloses(com.google.common.collect.Range)
+[`Range.isConnected(Range)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#isConnected(com.google.common.collect.Range)
 
 [partial ordering]: GuavaTermsExplained#partial-ordering
 [reflexive]: GuavaTermsExplained#reflexive
 [symmetric]: GuavaTermsExplained#symmetric
 [relation]: GuavaTermsExplained#relation
 
-[`Range.intersection(Range)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#intersection-com.google.common.collect.Range-
+[`Range.intersection(Range)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#intersection(com.google.common.collect.Range)
 
 [commutative]: GuavaTermsExplained#commutative
 [associative]: GuavaTermsExplained#associative
 [binary operation]: GuavaTermsExplained#binary-operation
 
-[`Range.span(Range)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#span-com.google.common.collect.Range-
+[`Range.span(Range)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#span(com.google.common.collect.Range)
 
 [closed]: GuavaTermsExplained#closed
 
-[DiscreteDomain]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/DiscreteDomain.html
-[`integers()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/DiscreteDomain.html#integers--
-[`longs()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/DiscreteDomain.html#longs--
-[`ContiguousSet.create(range, domain)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ContiguousSet.html#create-com.google.common.collect.Range-com.google.common.collect.DiscreteDomain-
-[`canonical(domain)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Range.html#canonical-com.google.common.collect.DiscreteDomain-
+[DiscreteDomain]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/DiscreteDomain.html
+[`integers()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/DiscreteDomain.html#integers()
+[`longs()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/DiscreteDomain.html#longs()
+[`ContiguousSet.create(range, domain)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/ContiguousSet.html#create(com.google.common.collect.Range,com.google.common.collect.DiscreteDomain)
+[`canonical(domain)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Range.html#canonical(com.google.common.collect.DiscreteDomain)

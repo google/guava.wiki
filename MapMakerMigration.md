@@ -103,15 +103,15 @@ that the `asMap()` view will never compute new values on a call to
 `asMap().get(key)`. This is specifically deliberate to avoid the "magical"
 unpredictable behavior of computing maps.
 
-[`CacheBuilder`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheBuilder.html
-[`AtomicLongMap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/AtomicLongMap.html
-[`CacheBuilder.build()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheBuilder.html#build--
-[`CacheBuilder.build(CacheLoader)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheBuilder.html#build-com.google.common.cache.CacheLoader-
-[`LoadingCache`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/LoadingCache.html
-[`asMap()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/LoadingCache.html#asMap--
-[`CacheLoader`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheLoader.html
-[`load(K key)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheLoader.html#load-K-
-[`loadAll(Iterable<? extends K>)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheLoader.html#loadAll-java.lang.Iterable-
-[`reload(K key, V oldValue)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheLoader.html#reload-K-V-
-[`refreshAfterWrite`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheBuilder.html#refreshAfterWrite-long-java.util.concurrent.TimeUnit-
-[`CacheLoader.from(Function)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/cache/CacheLoader.html#from-com.google.common.base.Function-
+[`CacheBuilder`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/cache/CacheBuilder.html
+[`AtomicLongMap`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/AtomicLongMap.html
+[`CacheBuilder.build()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/cache/CacheBuilder.html#build()
+[`CacheBuilder.build(CacheLoader)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/cache/CacheBuilder.html#build(com.google.common.cache.CacheLoader)
+[`LoadingCache`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/cache/LoadingCache.html
+[`asMap()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/cache/LoadingCache.html#asMap()
+[`CacheLoader`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/cache/CacheLoader.html
+[`load(K key)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/cache/CacheLoader.html#load(K)
+[`loadAll(Iterable<? extends K>)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/cache/CacheLoader.html#loadAll(java.lang.Iterable)
+[`reload(K key, V oldValue)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/cache/CacheLoader.html#reload(K,V)
+[`refreshAfterWrite`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/cache/CacheBuilder.html#refreshAfterWrite(long,java.util.concurrent.TimeUnit)
+[`CacheLoader.from(Function)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/cache/CacheLoader.html#from(com.google.common.base.Function)

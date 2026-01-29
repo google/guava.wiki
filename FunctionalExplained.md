@@ -157,35 +157,35 @@ methods return *views*.
 | :-------------- | :--------------------------------------------------- |
 | `Iterable`      | [`Iterables.filter(Iterable, Predicate)`]<br>[`FluentIterable.filter(Predicate)`] |
 
-[`java.util.function`]: https://docs.oracle.com/javase/8/docs/api/java/util/function/package-summary.html
-[`java.util.stream`]: https://docs.oracle.com/javase/8/docs/api/java/util/stream/package-summary.html
+[`java.util.function`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/function/package-summary.html
+[`java.util.stream`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html
 
 [collection utilities]: CollectionUtilitiesExplained
 
-[`CharMatcher`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html
-[`CharMatcher.forPredicate`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/CharMatcher.html#forPredicate-com.google.common.base.Predicate-
+[`CharMatcher`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/CharMatcher.html
+[`CharMatcher.forPredicate`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/CharMatcher.html#forPredicate(com.google.common.base.Predicate)
 
 [`CharMatcher` article]: StringsExplained#CharMatcher
 [`Ranges` article]: RangesExplained
 
-[`Functions`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Functions.html
-[`forMap(Map<A, B>)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Functions.html#forMap-java.util.Map-
-[`compose(Function<B, C>, Function<A, B>)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Functions.html#compose-com.google.common.base.Function-com.google.common.base.Function-
-[`constant(T)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Functions.html#constant-E-
-[`identity()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Functions.html#identity--
-[`toStringFunction()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Functions.html#toStringFunction--
-[`Predicates`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html
-[`instanceOf(Class)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html#instanceOf-java.lang.Class-
-[`assignableFrom(Class)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html#assignableFrom-java.lang.Class-
-[`contains(Pattern)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html#contains-java.util.regex.Pattern-
-[`in(Collection)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html#in-java.util.Collection-
-[`isNull()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html#isNull--
-[`alwaysFalse()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html#alwaysFalse--
-[`alwaysTrue()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html#alwaysTrue--
-[`equalTo(Object)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html#equalTo-T-
-[`compose(Predicate, Function)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html#compose-com.google.common.base.Predicate-com.google.common.base.Function-
-[`and(Predicate...)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html#and-com.google.common.base.Predicate...-
-[`or(Predicate...)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html#or-com.google.common.base.Predicate...-
-[`not(Predicate)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Predicates.html#not-com.google.common.base.Predicate-
-[`Iterables.filter(Iterable, Predicate)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#filter-java.lang.Iterable-com.google.common.base.Predicate-
-[`FluentIterable.filter(Predicate)`]: https://guava.dev/releases/12.0/api/docs/com/google/common/collect/FluentIterable.html#filter-com.google.common.base.Predicate-
+[`Functions`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Functions.html
+[`forMap(Map<A, B>)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Functions.html#forMap(java.util.Map)
+[`compose(Function<B, C>, Function<A, B>)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Functions.html#compose(com.google.common.base.Function,com.google.common.base.Function)
+[`constant(T)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Functions.html#constant(E)
+[`identity()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Functions.html#identity()
+[`toStringFunction()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Functions.html#toStringFunction()
+[`Predicates`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Predicates.html
+[`instanceOf(Class)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Predicates.html#instanceOf(java.lang.Class)
+[`assignableFrom(Class)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Predicates.html#assignableFrom(java.lang.Class)
+[`contains(Pattern)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Predicates.html#contains(java.util.regex.Pattern)
+[`in(Collection)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Predicates.html#in(java.util.Collection)
+[`isNull()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Predicates.html#isNull()
+[`alwaysFalse()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Predicates.html#alwaysFalse()
+[`alwaysTrue()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Predicates.html#alwaysTrue()
+[`equalTo(Object)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Predicates.html#equalTo(T)
+[`compose(Predicate, Function)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Predicates.html#compose(com.google.common.base.Predicate,com.google.common.base.Function)
+[`and(Predicate...)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Predicates.html#and(com.google.common.base.Predicate...)
+[`or(Predicate...)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Predicates.html#or(com.google.common.base.Predicate...)
+[`not(Predicate)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Predicates.html#not(com.google.common.base.Predicate)
+[`Iterables.filter(Iterable, Predicate)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html#filter(java.lang.Iterable,com.google.common.base.Predicate)
+[`FluentIterable.filter(Predicate)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/FluentIterable.html#filter(com.google.common.base.Predicate)

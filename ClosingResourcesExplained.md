@@ -76,7 +76,7 @@ failure to complete the intended write operations.
 
 ## try-with-resources
 
-[try-with-resources](http://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html)
+[try-with-resources](https://docs.oracle.com/javase/tutorial/essential/exceptions/tryResourceClose.html)
 is now the preferred solution. Here's an example of opening and closing multiple
 resources using try-with-resources:
 

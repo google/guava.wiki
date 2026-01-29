@@ -91,12 +91,12 @@ smart enough not to do more work than it must. Additional comparison utilities
 can be found in Guava's "fluent Comparator" class [`Ordering`], explained
 [here][ordering].
 
-[`Objects.equal`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Objects.html#equal-java.lang.Object-java.lang.Object-
-[`Objects.equals`]: http://docs.oracle.com/javase/7/docs/api/java/util/Objects.html#equals(java.lang.Object,%20java.lang.Object)
-[`Objects.hashCode(Object...)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Objects.html#hashCode-java.lang.Object...-
-[`Objects.hash(Object...)`]: http://docs.oracle.com/javase/7/docs/api/java/util/Objects.html#hash(java.lang.Object...)
-[`MoreObjects.toStringHelper()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/MoreObjects.html#toStringHelper-java.lang.Object-
-[`ComparisonChain`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ComparisonChain.html
-[`Ordering`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Ordering.html
+[`Objects.equal`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Objects.html#equal(java.lang.Object,java.lang.Object)
+[`Objects.equals`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Objects.html#equals(java.lang.Object,java.lang.Object)
+[`Objects.hashCode(Object...)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Objects.html#hashCode(java.lang.Object...)
+[`Objects.hash(Object...)`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Objects.html#hash(java.lang.Object...)
+[`MoreObjects.toStringHelper()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/MoreObjects.html#toStringHelper(java.lang.Object)
+[`ComparisonChain`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/ComparisonChain.html
+[`Ordering`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Ordering.html
 
 [ordering]: OrderingExplained

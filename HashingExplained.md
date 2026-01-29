@@ -146,28 +146,28 @@ Method                                            | Description
 [`HashCode combineUnordered(Iterable<HashCode>)`] | Combines hash codes in an unordered fashion, so that if two hashes obtained from this method are the same, then it is likely that each was computed from the same hashes in some order.
 [`int consistentHash(HashCode, int buckets)`]     | Assigns the hash code a consistent "bucket" which minimizes the need for remapping as the number of buckets grows. See [Wikipedia](http://en.wikipedia.org/wiki/Consistent_hashing) for details.
 
-[`com.google.common.hash`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/package-summary.html
-[`HashFunction`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/HashFunction.html
-[`Hasher`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/Hasher.html
-[`Hashing`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/Hashing.html
-[`Funnel`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/Funnel.html
-[`hash()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/Hasher.html#hash--
-[`HashCode`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/HashCode.html
-[`asInt()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/HashCode.html#asInt--
-[`asLong()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/HashCode.html#asLong--
-[`asBytes()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/HashCode.html#asBytes--
-[`writeBytesTo(array, offset, maxLength)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/HashCode.html#writeBytesTo-byte[]-int-int-
-[`BloomFilter<T>`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/BloomFilter.html
-[`create(Funnel funnel, int expectedInsertions, double falsePositiveProbability)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/BloomFilter.html#create-com.google.common.hash.Funnel-int-double-
-[`boolean mightContain(T)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/BloomFilter.html#mightContain-T-
-[`void put(T)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/BloomFilter.html#put-T-
-[`md5()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/Hashing.html#md5--
-[`murmur3_128()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/Hashing.html#murmur3_128--
-[`murmur3_32()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/Hashing.html#murmur3_32--
-[`sha1()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/Hashing.html#sha1--
-[`sha256()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/Hashing.html#sha256--
-[`sha512()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/Hashing.html#sha512--
-[`goodFastHash(int bits)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/Hashing.html#goodFastHash-int-
-[`HashCode combineOrdered(Iterable<HashCode>)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/Hashing.html#combineOrdered-java.lang.Iterable-
-[`HashCode combineUnordered(Iterable<HashCode>)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/Hashing.html#combineUnordered-java.lang.Iterable-
-[`int consistentHash(HashCode, int buckets)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/hash/Hashing.html#consistentHash-com.google.common.hash.HashCode-int-
+[`com.google.common.hash`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/package-summary.html
+[`HashFunction`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/HashFunction.html
+[`Hasher`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/Hasher.html
+[`Hashing`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/Hashing.html
+[`Funnel`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/Funnel.html
+[`hash()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/Hasher.html#hash()
+[`HashCode`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/HashCode.html
+[`asInt()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/HashCode.html#asInt()
+[`asLong()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/HashCode.html#asLong()
+[`asBytes()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/HashCode.html#asBytes()
+[`writeBytesTo(array, offset, maxLength)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/HashCode.html#writeBytesTo(byte[],int,int)
+[`BloomFilter<T>`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/BloomFilter.html
+[`create(Funnel funnel, int expectedInsertions, double falsePositiveProbability)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/BloomFilter.html#create(com.google.common.hash.Funnel,int,double)
+[`boolean mightContain(T)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/BloomFilter.html#mightContain(T)
+[`void put(T)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/BloomFilter.html#put(T)
+[`md5()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/Hashing.html#md5()
+[`murmur3_128()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/Hashing.html#murmur3_128()
+[`murmur3_32()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/Hashing.html#murmur3_32()
+[`sha1()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/Hashing.html#sha1()
+[`sha256()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/Hashing.html#sha256()
+[`sha512()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/Hashing.html#sha512()
+[`goodFastHash(int bits)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/Hashing.html#goodFastHash(int)
+[`HashCode combineOrdered(Iterable<HashCode>)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/Hashing.html#combineOrdered(java.lang.Iterable)
+[`HashCode combineUnordered(Iterable<HashCode>)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/Hashing.html#combineUnordered(java.lang.Iterable)
+[`int consistentHash(HashCode, int buckets)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/hash/Hashing.html#consistentHash(com.google.common.hash.HashCode,int)

@@ -181,45 +181,45 @@ and `awaitHealthy()` will still work as expected. The only requirement that
 `ServiceManager` enforces is that all `Services` must be `NEW` when
 `ServiceManager` is constructed.
 
-[`Service`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/Service.html
-[NEW]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/Service.State.html#NEW
-[STARTING]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/Service.State.html#STARTING
-[RUNNING]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/Service.State.html#RUNNING
-[STOPPING]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/Service.State.html#STOPPING
-[TERMINATED]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/Service.State.html#TERMINATED
-[FAILED]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/Service.State.html#FAILED
-[`startAsync()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/Service.html#startAsync--
-[`stopAsync()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/Service.html#stopAsync--
-[`addListener()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/Service.html#addListener--
-[`Service.Listener`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/Service.Listener.html
-[`awaitRunning()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/Service.html#awaitRunning--
-[`awaitTerminated()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/Service.html#awaitTerminated--
-[`AbstractIdleService`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/AbstractIdleService.html
-[`startUp()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/AbstractIdleService.html#startUp--
-[`shutDown()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/AbstractIdleService.html#shutDown--
-[`AbstractExecutionThreadService`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/AbstractExecutionThreadService.html
-[`run()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/AbstractExecutionThreadService.html#run--
-[`triggerShutdown()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/AbstractExecutionThreadService.html#triggerShutdown--
-[`AbstractScheduledService`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/AbstractScheduledService.html
-[`runOneIteration()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/AbstractScheduledService.html#runOneIteration--
-[`scheduler()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/AbstractScheduledService.html#scheduler--
-[`AbstractScheduledService.Scheduler`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/AbstractScheduledService.Scheduler.html
-[`newFixedRateSchedule(initialDelay, delay, TimeUnit)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/AbstractScheduledService.Scheduler.html#newFixedRateSchedule-long-long-java.util.concurrent.TimeUnit-
-[`newFixedDelaySchedule(initialDelay, delay, TimeUnit)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/AbstractScheduledService.Scheduler.html#newFixedDelaySchedule-long-long-java.util.concurrent.TimeUnit-
-[`CustomScheduler`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/AbstractScheduledService.CustomScheduler.html
-[`AbstractService`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/AbstractService.html
-[`doStart()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/AbstractService.html#doStart--
-[`notifyStarted()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/AbstractService.html#notifyStarted--
-[`notifyFailed()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/AbstractService.html#notifyFailed-java.lang.Throwable-
-[`doStop()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/AbstractService.html#doStop--
-[`notifyStopped()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/AbstractService.html#notifyStopped--
-[`ServiceManager`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/ServiceManager.html
-[`ServiceManager.startAsync()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/ServiceManager.html#startAsync--
-[`ServiceManager.stopAsync()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/ServiceManager.html#stopAsync--
-[`ServiceManager.addListener`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/ServiceManager.html#addListener-com.google.common.util.concurrent.ServiceManager.Listener-java.util.concurrent.Executor-
-[`ServiceManager.Listener`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/ServiceManager.Listener.html
-[`awaitHealthy()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/ServiceManager.html#awaitHealthy--
-[`awaitStopped()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/ServiceManager.html#awaitStopped--
-[`isHealthy()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/ServiceManager.html#isHealthy--
-[`servicesByState()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/ServiceManager.html#servicesByState--
-[`startupTimes()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/util/concurrent/ServiceManager.html#startupTimes--
+[`Service`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/Service.html
+[NEW]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/Service.State.html#NEW
+[STARTING]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/Service.State.html#STARTING
+[RUNNING]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/Service.State.html#RUNNING
+[STOPPING]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/Service.State.html#STOPPING
+[TERMINATED]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/Service.State.html#TERMINATED
+[FAILED]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/Service.State.html#FAILED
+[`startAsync()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/Service.html#startAsync()
+[`stopAsync()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/Service.html#stopAsync()
+[`addListener()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/Service.html#addListener()
+[`Service.Listener`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/Service.Listener.html
+[`awaitRunning()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/Service.html#awaitRunning()
+[`awaitTerminated()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/Service.html#awaitTerminated()
+[`AbstractIdleService`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/AbstractIdleService.html
+[`startUp()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/AbstractIdleService.html#startUp()
+[`shutDown()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/AbstractIdleService.html#shutDown()
+[`AbstractExecutionThreadService`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/AbstractExecutionThreadService.html
+[`run()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/AbstractExecutionThreadService.html#run()
+[`triggerShutdown()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/AbstractExecutionThreadService.html#triggerShutdown()
+[`AbstractScheduledService`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/AbstractScheduledService.html
+[`runOneIteration()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/AbstractScheduledService.html#runOneIteration()
+[`scheduler()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/AbstractScheduledService.html#scheduler()
+[`AbstractScheduledService.Scheduler`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/AbstractScheduledService.Scheduler.html
+[`newFixedRateSchedule(initialDelay, delay, TimeUnit)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/AbstractScheduledService.Scheduler.html#newFixedRateSchedule(long,long,java.util.concurrent.TimeUnit)
+[`newFixedDelaySchedule(initialDelay, delay, TimeUnit)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/AbstractScheduledService.Scheduler.html#newFixedDelaySchedule(long,long,java.util.concurrent.TimeUnit)
+[`CustomScheduler`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/AbstractScheduledService.CustomScheduler.html
+[`AbstractService`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/AbstractService.html
+[`doStart()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/AbstractService.html#doStart()
+[`notifyStarted()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/AbstractService.html#notifyStarted()
+[`notifyFailed()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/AbstractService.html#notifyFailed(java.lang.Throwable)
+[`doStop()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/AbstractService.html#doStop()
+[`notifyStopped()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/AbstractService.html#notifyStopped()
+[`ServiceManager`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/ServiceManager.html
+[`ServiceManager.startAsync()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/ServiceManager.html#startAsync()
+[`ServiceManager.stopAsync()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/ServiceManager.html#stopAsync()
+[`ServiceManager.addListener`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/ServiceManager.html#addListener(com.google.common.util.concurrent.ServiceManager.Listener,java.util.concurrent.Executor)
+[`ServiceManager.Listener`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/ServiceManager.Listener.html
+[`awaitHealthy()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/ServiceManager.html#awaitHealthy()
+[`awaitStopped()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/ServiceManager.html#awaitStopped()
+[`isHealthy()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/ServiceManager.html#isHealthy()
+[`servicesByState()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/ServiceManager.html#servicesByState()
+[`startupTimes()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/ServiceManager.html#startupTimes()

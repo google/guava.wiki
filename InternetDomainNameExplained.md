@@ -153,4 +153,4 @@ huge variety of inputs...but the failure cases are all bugs just waiting to
 happen, and the set of failure cases will change as PSL updates are incorporated
 into the code underlying `InternetDomainName`.
 
-[`InternetDomainName`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/net/InternetDomainName.html
+[`InternetDomainName`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/net/InternetDomainName.html

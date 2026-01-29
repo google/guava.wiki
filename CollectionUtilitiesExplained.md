@@ -553,151 +553,151 @@ however, using [`ImmutableTable`] instead in most cases.
 *   [`unmodifiableTable`]
 *   [`unmodifiableRowSortedTable`]
 
-[`java.util.Collections`]: http://docs.oracle.com/javase/7/docs/api/java/util/Collections.html
-[`Collections2`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Collections2.html
-[`Lists`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Lists.html
-[`Sets`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Sets.html
-[`Maps`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Maps.html
-[`Queues`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Queues.html
+[`java.util.Collections`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collections.html
+[`Collections2`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Collections2.html
+[`Lists`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Lists.html
+[`Sets`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Sets.html
+[`Maps`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Maps.html
+[`Queues`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Queues.html
 
 [`Multiset`]: NewCollectionTypesExplained#Multiset
 
-[`Multisets`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multisets.html
+[`Multisets`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multisets.html
 
 [`Multimap`]: NewCollectionTypesExplained#Multimap
 
-[`Multimaps`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html
+[`Multimaps`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multimaps.html
 
 [`BiMap`]: NewCollectionTypesExplained#BiMap
 [`Table`]: NewCollectionTypesExplained#Table
 
-[`Tables`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Tables.html
+[`Tables`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Tables.html
 
 [functional]: FunctionalExplained
 
-[`Iterables`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html
-[`Iterators`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterators.html
-[`FluentIterable`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/FluentIterable.html
-[`concat(Iterable<Iterable>)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#concat-java.lang.Iterable-
-[`concat(Iterable...)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#concat-java.lang.Iterable...-
-[`frequency(Iterable, Object)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#frequency-java.lang.Iterable-java.lang.Object-
-[`partition(Iterable, int)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#partition-java.lang.Iterable-int-
-[`Lists.partition(List, int)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Lists.html#partition-java.util.List-int-
-[`paddedPartition(Iterable, int)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#paddedPartition-java.lang.Iterable-int-
-[`getFirst(Iterable, T default)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#getFirst-java.lang.Iterable-T-
-[`FluentIterable.first()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/FluentIterable.html#first--
-[`getLast(Iterable)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#getLast-java.lang.Iterable-
-[`getLast(Iterable, T default)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#getLast-java.lang.Iterable-T-
-[`FluentIterable.last()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/FluentIterable.html#last--
-[`elementsEqual(Iterable, Iterable)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#elementsEqual-java.lang.Iterable-java.lang.Iterable-
-[`unmodifiableIterable(Iterable)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#unmodifiableIterable-java.lang.Iterable-
-[`limit(Iterable, int)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#limit-java.lang.Iterable-int-
-[`FluentIterable.limit(int)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/FluentIterable.html#limit-int-
-[`getOnlyElement(Iterable)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#getOnlyElement-java.lang.Iterable-
-[`getOnlyElement(Iterable, T default)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#getOnlyElement-java.lang.Iterable-T-
-[`addAll(Collection addTo, Iterable toAdd)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#addAll-java.util.Collection-java.lang.Iterable-
-[`contains(Iterable, Object)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#contains-java.lang.Iterable-java.lang.Object-
-[`FluentIterable.contains(Object)`]: https://guava.dev/releases/12.0/api/docs/com/google/common/collect/FluentIterable.html#contains-java.lang.Object-
-[`removeAll(Iterable removeFrom, Collection toRemove)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#removeAll-java.lang.Iterable-java.util.Collection-
-[`retainAll(Iterable removeFrom, Collection toRetain)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#retainAll-java.lang.Iterable-java.util.Collection-
-[`size(Iterable)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#size-java.lang.Iterable-
-[`FluentIterable.size()`]: https://guava.dev/releases/12.0/api/docs/com/google/common/collect/FluentIterable.html#size--
-[`toArray(Iterable, Class)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#toArray-java.lang.Iterable-java.lang.Class-
-[`FluentIterable.toArray(Class)`]: https://guava.dev/releases/12.0/api/docs/com/google/common/collect/FluentIterable.html#toArray-java.lang.Class-
-[`isEmpty(Iterable)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#isEmpty-java.lang.Iterable-
-[`FluentIterable.isEmpty()`]: https://guava.dev/releases/12.0/api/docs/com/google/common/collect/FluentIterable.html#isEmpty--
-[`get(Iterable, int)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#get-java.lang.Iterable-int-
-[`FluentIterable.get(int)`]: https://guava.dev/releases/12.0/api/docs/com/google/common/collect/FluentIterable.html#get-int-
-[`toString(Iterable)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Iterables.html#toString-java.lang.Iterable-
-[`FluentIterable.toString()`]: https://guava.dev/releases/12.0/api/docs/com/google/common/collect/FluentIterable.html#toString--
-[`toImmutableList()`]: https://guava.dev/releases/12.0/api/docs/com/google/common/collect/FluentIterable.html#toImmutableList--
-[`toImmutableSet()`]: https://guava.dev/releases/12.0/api/docs/com/google/common/collect/FluentIterable.html#toImmutableSet--
-[`toImmutableSortedSet(Comparator)`]: https://guava.dev/releases/12.0/api/docs/com/google/common/collect/FluentIterable.html#toImmutableSortedSet-java.util.Comparator-
-[`partition(List, int)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Lists.html#partition-java.util.List-int-
-[`reverse(List)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Lists.html#reverse-java.util.List-
-[`ImmutableList.reverse()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableList.html#reverse--
-[newArrayList]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Lists.html#newArrayList--
-[newArrayList(E...)]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Lists.html#newArrayList-E...-
-[newArrayList(Iterable)]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Lists.html#newArrayList-java.lang.Iterable-
-[newArrayListWithCapacity]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Lists.html#newArrayListWithCapacity-int-
-[newArrayListWithExpectedSize]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Lists.html#newArrayListWithExpectedSize-int-
-[newArrayList(Iterator)]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Lists.html#newArrayList-java.util.Iterator-
-[newLinkedList]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Lists.html#newLinkedList--
-[newLinkedList(Iterable)]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Lists.html#newLinkedList-java.lang.Iterable-
-[`SetView`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Sets.SetView.html
-[`copyInto(Set)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Sets.SetView.html#copyInto-S-
-[`immutableCopy()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Sets.SetView.html#immutableCopy--
-[`union(Set, Set)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Sets.html#union-java.util.Set-java.util.Set-
-[`intersection(Set, Set)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Sets.html#intersection-java.util.Set-java.util.Set-
-[`difference(Set, Set)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Sets.html#difference-java.util.Set-java.util.Set-
-[`symmetricDifference(Set, Set)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Sets.html#symmetricDifference-java.util.Set-java.util.Set-
-[`cartesianProduct(List<Set>)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Sets.html#cartesianProduct-java.util.List-
-[`cartesianProduct(Set...)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Sets.html#cartesianProduct-java.util.Set...-
-[`powerSet(Set)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Sets.html#powerSet-java.util.Set-
-[newHashSet]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Sets.html#newHashSet--
-[newHashSet(E...)]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Sets.html#newHashSet-E...-
-[newHashSet(Iterable)]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Sets.html#newHashSet-java.lang.Iterable-
-[newHashSetWithExpectedSize]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Sets.html#newHashSetWithExpectedSize-int-
-[newHashSet(Iterator)]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Sets.html#newHashSet-java.util.Iterator-
-[newLinkedHashSet]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Sets.html#newLinkedHashSet--
-[newLinkedHashSet(Iterable)]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Sets.html#newLinkedHashSet-java.lang.Iterable-
-[newLinkedHashSetWithExpectedSize]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Sets.html#newLinkedHashSetWithExpectedSize-int-
-[newTreeSet]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Sets.html#newTreeSet--
-[newTreeSet(Comparator)]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Sets.html#newTreeSet-java.util.Comparator-
-[newTreeSet(Iterable)]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Sets.html#newTreeSet-java.lang.Iterable-
-[`Maps.uniqueIndex(Iterable, Function)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Maps.html#uniqueIndex-java.lang.Iterable-com.google.common.base.Function-
-[`Maps.difference(Map, Map)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Maps.html#difference-java.util.Map-java.util.Map-
-[`entriesInCommon()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/MapDifference.html#entriesInCommon--
-[`entriesDiffering()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/MapDifference.html#entriesDiffering--
-[`MapDifference.ValueDifference`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/MapDifference.ValueDifference.html
-[`entriesOnlyOnLeft()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/MapDifference.html#entriesOnlyOnLeft--
-[`entriesOnlyOnRight()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/MapDifference.html#entriesOnlyOnRight--
-[`synchronizedBiMap(BiMap)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Maps.html#synchronizedBiMap-com.google.common.collect.BiMap-
-[`unmodifiableBiMap(BiMap)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Maps.html#unmodifiableBiMap-com.google.common.collect.BiMap-
-[newHashMap]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Maps.html#newHashMap--
-[newHashMap(Map)]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Maps.html#newHashMap-java.util.Map-
-[newHashMapWithExpectedSize]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Maps.html#newHashMapWithExpectedSize-int-
-[newLinkedHashMap]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Maps.html#newLinkedHashMap--
-[newLinkedHashMap(Map)]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Maps.html#newLinkedHashMap-java.util.Map-
-[newTreeMap]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Maps.html#newTreeMap--
-[newTreeMap(Comparator)]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Maps.html#newTreeMap-java.util.Comparator-
-[newTreeMap(SortedMap)]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Maps.html#newTreeMap-java.util.SortedMap-
-[newEnumMap(Class)]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Maps.html#newEnumMap-java.lang.Class-
-[newEnumMap(Map)]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Maps.html#newEnumMap-java.util.Map-
-[newConcurrentMap]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Maps.html#newConcurrentMap--
-[newIdentityHashMap]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Maps.html#newIdentityHashMap--
-[`containsOccurrences(Multiset sup, Multiset sub)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multisets.html#containsOccurrences-com.google.common.collect.Multiset-com.google.common.collect.Multiset-
-[`removeOccurrences(Multiset removeFrom, Multiset toRemove)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multisets.html#removeOccurrences-com.google.common.collect.Multiset-com.google.common.collect.Multiset-
-[`retainOccurrences(Multiset removeFrom, Multiset toRetain)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multisets.html#retainOccurrences-com.google.common.collect.Multiset-com.google.common.collect.Multiset-
-[`intersection(Multiset, Multiset)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multisets.html#intersection-com.google.common.collect.Multiset-com.google.common.collect.Multiset-
-[`copyHighestCountFirst(Multiset)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multisets.html#copyHighestCountFirst-com.google.common.collect.Multiset-
-[`unmodifiableMultiset(Multiset)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multisets.html#unmodifiableMultiset-com.google.common.collect.Multiset-
-[`unmodifiableSortedMultiset(SortedMultiset)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multisets.html#unmodifiableSortedMultiset-com.google.common.collect.SortedMultiset-
-[`Multimaps.index(Iterable, Function)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#index-java.lang.Iterable-com.google.common.base.Function-
-[`invertFrom(Multimap toInvert, Multimap dest)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#invertFrom-com.google.common.collect.Multimap-M-
-[`ImmutableMultimap.inverse()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableMultimap.html#inverse--
-[`forMap(Map)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#forMap-java.util.Map-
-[`unmodifiableMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#unmodifiableMultimap-com.google.common.collect.Multimap-
-[`unmodifiableListMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#unmodifiableListMultimap-com.google.common.collect.ListMultimap-
-[`unmodifiableSetMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#unmodifiableSetMultimap-com.google.common.collect.SetMultimap-
-[`unmodifiableSortedSetMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#unmodifiableSortedSetMultimap-com.google.common.collect.SortedSetMultimap-
-[`synchronizedMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#synchronizedMultimap-com.google.common.collect.Multimap-
-[`synchronizedListMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#synchronizedListMultimap-com.google.common.collect.ListMultimap-
-[`synchronizedSetMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#synchronizedSetMultimap-com.google.common.collect.SetMultimap-
-[`synchronizedSortedSetMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#synchronizedSortedSetMultimap-com.google.common.collect.SortedSetMultimap-
-[`newMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#newMultimap-java.util.Map-com.google.common.base.Supplier-
-[`newListMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#newListMultimap-java.util.Map-com.google.common.base.Supplier-
-[`newSetMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#newSetMultimap-java.util.Map-com.google.common.base.Supplier-
-[`newSortedSetMultimap`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Multimaps.html#newSortedSetMultimap-java.util.Map-com.google.common.base.Supplier-
-[`Tables.newCustomTable(Map, Supplier<Map>)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Tables.html#newCustomTable-java.util.Map-com.google.common.base.Supplier-
-[`transpose(Table<R, C, V>)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Tables.html#transpose-com.google.common.collect.Table-
-[`ImmutableTable`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/ImmutableTable.html
-[`unmodifiableTable`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Tables.html#unmodifiableTable-com.google.common.collect.Table-
-[`unmodifiableRowSortedTable`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/collect/Tables.html#unmodifiableRowSortedTable-com.google.common.collect.RowSortedTable-
-[`Comparators.max(a, b)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Comparators.html#max-T-T-
-[`Comparators.max(a, b, cmp)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Comparators.html#max-T-T-java.util.Comparator-
-[`Math.max(a, b)`]: https://docs.oracle.com/javase/8/docs/api/java/lang/Math.html#max-long-long-
-[`Longs.max(a, b, c)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/Longs.html#max-long...-
-[`Ints.max(a, b, c)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/Ints.html#max-int...-
-[`Collections.max(asList(a, b, c))`]: https://docs.oracle.com/javase/8/docs/api/java/util/Collections.html#max-java.util.Collection-
-[`Collections.max(asList(a, b, c), cmp)`]: https://docs.oracle.com/javase/8/docs/api/java/util/Collections.html#max-java.util.Collection-java.util.Comparator-
+[`Iterables`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html
+[`Iterators`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterators.html
+[`FluentIterable`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/FluentIterable.html
+[`concat(Iterable<Iterable>)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html#concat(java.lang.Iterable)
+[`concat(Iterable...)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html#concat(java.lang.Iterable...)
+[`frequency(Iterable, Object)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html#frequency(java.lang.Iterable,java.lang.Object)
+[`partition(Iterable, int)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html#partition(java.lang.Iterable,int)
+[`Lists.partition(List, int)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Lists.html#partition(java.util.List,int)
+[`paddedPartition(Iterable, int)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html#paddedPartition(java.lang.Iterable,int)
+[`getFirst(Iterable, T default)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html#getFirst(java.lang.Iterable,T)
+[`FluentIterable.first()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/FluentIterable.html#first()
+[`getLast(Iterable)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html#getLast(java.lang.Iterable)
+[`getLast(Iterable, T default)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html#getLast(java.lang.Iterable,T)
+[`FluentIterable.last()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/FluentIterable.html#last()
+[`elementsEqual(Iterable, Iterable)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html#elementsEqual(java.lang.Iterable,java.lang.Iterable)
+[`unmodifiableIterable(Iterable)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html#unmodifiableIterable(java.lang.Iterable)
+[`limit(Iterable, int)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html#limit(java.lang.Iterable,int)
+[`FluentIterable.limit(int)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/FluentIterable.html#limit(int)
+[`getOnlyElement(Iterable)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html#getOnlyElement(java.lang.Iterable)
+[`getOnlyElement(Iterable, T default)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html#getOnlyElement(java.lang.Iterable,T)
+[`addAll(Collection addTo, Iterable toAdd)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html#addAll(java.util.Collection,java.lang.Iterable)
+[`contains(Iterable, Object)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html#contains(java.lang.Iterable,java.lang.Object)
+[`FluentIterable.contains(Object)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/FluentIterable.html#contains(java.lang.Object)
+[`removeAll(Iterable removeFrom, Collection toRemove)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html#removeAll(java.lang.Iterable,java.util.Collection)
+[`retainAll(Iterable removeFrom, Collection toRetain)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html#retainAll(java.lang.Iterable,java.util.Collection)
+[`size(Iterable)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html#size(java.lang.Iterable)
+[`FluentIterable.size()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/FluentIterable.html#size()
+[`toArray(Iterable, Class)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html#toArray(java.lang.Iterable,java.lang.Class)
+[`FluentIterable.toArray(Class)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/FluentIterable.html#toArray(java.lang.Class)
+[`isEmpty(Iterable)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html#isEmpty(java.lang.Iterable)
+[`FluentIterable.isEmpty()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/FluentIterable.html#isEmpty()
+[`get(Iterable, int)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html#get(java.lang.Iterable,int)
+[`FluentIterable.get(int)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/FluentIterable.html#get(int)
+[`toString(Iterable)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html#toString(java.lang.Iterable)
+[`FluentIterable.toString()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/FluentIterable.html#toString()
+[`toImmutableList()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/FluentIterable.html#toImmutableList()
+[`toImmutableSet()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/FluentIterable.html#toImmutableSet()
+[`toImmutableSortedSet(Comparator)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/FluentIterable.html#toImmutableSortedSet(java.util.Comparator)
+[`partition(List, int)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Lists.html#partition(java.util.List,int)
+[`reverse(List)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Lists.html#reverse(java.util.List)
+[`ImmutableList.reverse()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/ImmutableList.html#reverse()
+[newArrayList]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Lists.html#newArrayList()
+[newArrayList(E...)]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Lists.html#newArrayList(E...)
+[newArrayList(Iterable)]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Lists.html#newArrayList(java.lang.Iterable)
+[newArrayListWithCapacity]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Lists.html#newArrayListWithCapacity(int)
+[newArrayListWithExpectedSize]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Lists.html#newArrayListWithExpectedSize(int)
+[newArrayList(Iterator)]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Lists.html#newArrayList(java.util.Iterator)
+[newLinkedList]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Lists.html#newLinkedList()
+[newLinkedList(Iterable)]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Lists.html#newLinkedList(java.lang.Iterable)
+[`SetView`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Sets.SetView.html
+[`copyInto(Set)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Sets.SetView.html#copyInto(S)
+[`immutableCopy()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Sets.SetView.html#immutableCopy()
+[`union(Set, Set)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Sets.html#union(java.util.Set,java.util.Set)
+[`intersection(Set, Set)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Sets.html#intersection(java.util.Set,java.util.Set)
+[`difference(Set, Set)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Sets.html#difference(java.util.Set,java.util.Set)
+[`symmetricDifference(Set, Set)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Sets.html#symmetricDifference(java.util.Set,java.util.Set)
+[`cartesianProduct(List<Set>)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Sets.html#cartesianProduct(java.util.List)
+[`cartesianProduct(Set...)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Sets.html#cartesianProduct(java.util.Set...)
+[`powerSet(Set)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Sets.html#powerSet(java.util.Set)
+[newHashSet]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Sets.html#newHashSet()
+[newHashSet(E...)]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Sets.html#newHashSet(E...)
+[newHashSet(Iterable)]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Sets.html#newHashSet(java.lang.Iterable)
+[newHashSetWithExpectedSize]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Sets.html#newHashSetWithExpectedSize(int)
+[newHashSet(Iterator)]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Sets.html#newHashSet(java.util.Iterator)
+[newLinkedHashSet]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Sets.html#newLinkedHashSet()
+[newLinkedHashSet(Iterable)]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Sets.html#newLinkedHashSet(java.lang.Iterable)
+[newLinkedHashSetWithExpectedSize]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Sets.html#newLinkedHashSetWithExpectedSize(int)
+[newTreeSet]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Sets.html#newTreeSet()
+[newTreeSet(Comparator)]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Sets.html#newTreeSet(java.util.Comparator)
+[newTreeSet(Iterable)]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Sets.html#newTreeSet(java.lang.Iterable)
+[`Maps.uniqueIndex(Iterable, Function)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Maps.html#uniqueIndex(java.lang.Iterable,com.google.common.base.Function)
+[`Maps.difference(Map, Map)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Maps.html#difference(java.util.Map,java.util.Map)
+[`entriesInCommon()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/MapDifference.html#entriesInCommon()
+[`entriesDiffering()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/MapDifference.html#entriesDiffering()
+[`MapDifference.ValueDifference`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/MapDifference.ValueDifference.html
+[`entriesOnlyOnLeft()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/MapDifference.html#entriesOnlyOnLeft()
+[`entriesOnlyOnRight()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/MapDifference.html#entriesOnlyOnRight()
+[`synchronizedBiMap(BiMap)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Maps.html#synchronizedBiMap(com.google.common.collect.BiMap)
+[`unmodifiableBiMap(BiMap)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Maps.html#unmodifiableBiMap(com.google.common.collect.BiMap)
+[newHashMap]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Maps.html#newHashMap()
+[newHashMap(Map)]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Maps.html#newHashMap(java.util.Map)
+[newHashMapWithExpectedSize]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Maps.html#newHashMapWithExpectedSize(int)
+[newLinkedHashMap]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Maps.html#newLinkedHashMap()
+[newLinkedHashMap(Map)]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Maps.html#newLinkedHashMap(java.util.Map)
+[newTreeMap]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Maps.html#newTreeMap()
+[newTreeMap(Comparator)]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Maps.html#newTreeMap(java.util.Comparator)
+[newTreeMap(SortedMap)]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Maps.html#newTreeMap(java.util.SortedMap)
+[newEnumMap(Class)]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Maps.html#newEnumMap(java.lang.Class)
+[newEnumMap(Map)]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Maps.html#newEnumMap(java.util.Map)
+[newConcurrentMap]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Maps.html#newConcurrentMap()
+[newIdentityHashMap]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Maps.html#newIdentityHashMap()
+[`containsOccurrences(Multiset sup, Multiset sub)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multisets.html#containsOccurrences(com.google.common.collect.Multiset,com.google.common.collect.Multiset)
+[`removeOccurrences(Multiset removeFrom, Multiset toRemove)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multisets.html#removeOccurrences(com.google.common.collect.Multiset,com.google.common.collect.Multiset)
+[`retainOccurrences(Multiset removeFrom, Multiset toRetain)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multisets.html#retainOccurrences(com.google.common.collect.Multiset,com.google.common.collect.Multiset)
+[`intersection(Multiset, Multiset)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multisets.html#intersection(com.google.common.collect.Multiset,com.google.common.collect.Multiset)
+[`copyHighestCountFirst(Multiset)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multisets.html#copyHighestCountFirst(com.google.common.collect.Multiset)
+[`unmodifiableMultiset(Multiset)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multisets.html#unmodifiableMultiset(com.google.common.collect.Multiset)
+[`unmodifiableSortedMultiset(SortedMultiset)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multisets.html#unmodifiableSortedMultiset(com.google.common.collect.SortedMultiset)
+[`Multimaps.index(Iterable, Function)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multimaps.html#index(java.lang.Iterable,com.google.common.base.Function)
+[`invertFrom(Multimap toInvert, Multimap dest)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multimaps.html#invertFrom(com.google.common.collect.Multimap,M)
+[`ImmutableMultimap.inverse()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/ImmutableMultimap.html#inverse()
+[`forMap(Map)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multimaps.html#forMap(java.util.Map)
+[`unmodifiableMultimap`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multimaps.html#unmodifiableMultimap(com.google.common.collect.Multimap)
+[`unmodifiableListMultimap`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multimaps.html#unmodifiableListMultimap(com.google.common.collect.ListMultimap)
+[`unmodifiableSetMultimap`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multimaps.html#unmodifiableSetMultimap(com.google.common.collect.SetMultimap)
+[`unmodifiableSortedSetMultimap`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multimaps.html#unmodifiableSortedSetMultimap(com.google.common.collect.SortedSetMultimap)
+[`synchronizedMultimap`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multimaps.html#synchronizedMultimap(com.google.common.collect.Multimap)
+[`synchronizedListMultimap`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multimaps.html#synchronizedListMultimap(com.google.common.collect.ListMultimap)
+[`synchronizedSetMultimap`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multimaps.html#synchronizedSetMultimap(com.google.common.collect.SetMultimap)
+[`synchronizedSortedSetMultimap`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multimaps.html#synchronizedSortedSetMultimap(com.google.common.collect.SortedSetMultimap)
+[`newMultimap`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multimaps.html#newMultimap(java.util.Map,com.google.common.base.Supplier)
+[`newListMultimap`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multimaps.html#newListMultimap(java.util.Map,com.google.common.base.Supplier)
+[`newSetMultimap`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multimaps.html#newSetMultimap(java.util.Map,com.google.common.base.Supplier)
+[`newSortedSetMultimap`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Multimaps.html#newSortedSetMultimap(java.util.Map,com.google.common.base.Supplier)
+[`Tables.newCustomTable(Map, Supplier<Map>)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Tables.html#newCustomTable(java.util.Map,com.google.common.base.Supplier)
+[`transpose(Table<R, C, V>)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Tables.html#transpose(com.google.common.collect.Table)
+[`ImmutableTable`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/ImmutableTable.html
+[`unmodifiableTable`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Tables.html#unmodifiableTable(com.google.common.collect.Table)
+[`unmodifiableRowSortedTable`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Tables.html#unmodifiableRowSortedTable(com.google.common.collect.RowSortedTable)
+[`Comparators.max(a, b)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Comparators.html#max(T,T)
+[`Comparators.max(a, b, cmp)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Comparators.html#max(T,T,java.util.Comparator)
+[`Math.max(a, b)`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Math.html#max(long,long)
+[`Longs.max(a, b, c)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/Longs.html#max(long...)
+[`Ints.max(a, b, c)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/Ints.html#max(int...)
+[`Collections.max(asList(a, b, c))`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collections.html#max(java.util.Collection)
+[`Collections.max(asList(a, b, c), cmp)`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collections.html#max(java.util.Collection,java.util.Comparator)

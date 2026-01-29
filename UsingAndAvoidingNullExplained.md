@@ -145,15 +145,15 @@ smell.)
 
 [Doug Lea]: http://en.wikipedia.org/wiki/Doug_Lea
 [Sir C. A. R. Hoare]: http://en.wikipedia.org/wiki/C._A._R._Hoare
-[`Optional.of(T)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Optional.html#of-T-
-[`Optional.absent()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Optional.html#absent--
-[`Optional.fromNullable(T)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Optional.html#fromNullable-T-
-[`boolean isPresent()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Optional.html#isPresent--
-[`T get()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Optional.html#get--
-[`T or(T)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Optional.html#or-T-
-[`T orNull()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Optional.html#orNull--
-[`Set<T> asSet()`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Optional.html#asSet--
-[`MoreObjects.firstNonNull(T, T)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/MoreObjects.html#firstNonNull-T-T-
-[`emptyToNull(String)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Strings.html#emptyToNull-java.lang.String-
-[`isNullOrEmpty(String)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Strings.html#isNullOrEmpty-java.lang.String-
-[`nullToEmpty(String)`]: https://guava.dev/releases/snapshot/api/docs/com/google/common/base/Strings.html#nullToEmpty-java.lang.String-
+[`Optional.of(T)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Optional.html#of(T)
+[`Optional.absent()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Optional.html#absent()
+[`Optional.fromNullable(T)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Optional.html#fromNullable(T)
+[`boolean isPresent()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Optional.html#isPresent()
+[`T get()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Optional.html#get()
+[`T or(T)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Optional.html#or(T)
+[`T orNull()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Optional.html#orNull()
+[`Set<T> asSet()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Optional.html#asSet()
+[`MoreObjects.firstNonNull(T, T)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/MoreObjects.html#firstNonNull(T,T)
+[`emptyToNull(String)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Strings.html#emptyToNull(java.lang.String)
+[`isNullOrEmpty(String)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Strings.html#isNullOrEmpty(java.lang.String)
+[`nullToEmpty(String)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Strings.html#nullToEmpty(java.lang.String)
