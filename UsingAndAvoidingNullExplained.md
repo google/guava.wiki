@@ -6,7 +6,7 @@
 > invention of the null reference
 
 Careless use of `null` can cause a staggering variety of bugs. Studying the
-Google code base, we found that something like 95% of collections weren't
+Google codebase, we found that something like 95% of collections weren't
 supposed to have any null values in them, and having those fail fast rather than
 silently accept `null` would have been helpful to developers.
 
@@ -108,12 +108,12 @@ the Javadoc for details.
 
 ### What's the point?
 
-Besides the increase in readability that comes from giving `null` a _name_, the
-biggest advantage of Optional is its idiot-proof-ness. It forces you to actively
-think about the absent case if you want your program to compile at all, since
-you have to actively unwrap the Optional and address that case. Null makes it
-disturbingly easy to simply forget things, and though FindBugs helps, we don't
-think it addresses the issue nearly as well.
+Besides the increase in readability that comes from giving `null` a *name*, the
+biggest advantage of Optional is that it forces you to actively think about the
+absent case if you want your program to compile at all (since you have to
+actively unwrap the Optional and address that case). Null makes it disturbingly
+easy to simply forget things, and though FindBugs helps, we don't think it
+addresses the issue nearly as well.
 
 This is especially relevant when you're **returning** values that may or may not
 be "present." You (and others) are far more likely to forget that
