@@ -27,7 +27,7 @@ double mean = doubleStream.average().getAsDouble();
 ```java
 double max = doubleStream.max().getAsDouble();
 
-double max = Double.max(doubleA, doubleB);  // Java 8+ only
+double max = Double.max(doubleA, doubleB);
 
 double max = Doubles.max(doubleA, doubleB, doubleC);
 

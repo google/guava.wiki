@@ -587,10 +587,10 @@ You can add an edge whose incident nodes have not previously been added to the
 graph. If they're not already present, they're silently added to the graph:
 
 ```java
-MutableGraph<Integer> graph = GraphBuilder.directed().build();  // graph is empty
-graph.putEdge(1, 2);  // this adds 1 and 2 as nodes of this graph, and puts
-                      // an edge between them
-if (graph.nodes().contains(1)) {  // evaluates to "true"
+MutableGraph<Integer> graph = GraphBuilder.directed().build(); // graph is empty
+graph.putEdge(1, 2); // this adds 1 and 2 as nodes of this graph, and puts
+                     // an edge between them
+if (graph.nodes().contains(1)) { // evaluates to "true"
   ...
 }
 ```
@@ -664,16 +664,16 @@ Example:
 ```java
 MutableGraph<Integer> graph;
 ...
-Set<Integer> view = graph.adjacentNodes(node);  // accessor based on 'node'
+Set<Integer> view = graph.adjacentNodes(node); // accessor based on 'node'
 Set<Integer> copy = ImmutableSet.copyOf(view);
 graph.removeNode(node); // invalidates 'view'
 view.size(); // throws IllegalStateException
-view.equals(view);  // evaluates to 'true'
-view.equals(copy);  // throws IllegalStateException
-copy.equals(view);  // throws IllegalStateException
-view.hashCode();  // does not throw
+view.equals(view); // evaluates to 'true'
+view.equals(copy); // throws IllegalStateException
+copy.equals(view); // throws IllegalStateException
+view.hashCode(); // does not throw
 
-graph.addNode(node);  // the behavior of 'view' is now undefined
+graph.addNode(node); // the behavior of 'view' is now undefined
 ```
 
 While some Java Collection Framework methods such as `contains()` take `Object`
@@ -817,11 +817,11 @@ graph.adjacentNodes(u).contains(v);
 !network.edgesConnecting(u, v).isEmpty();
 
 // These work only if "network" has at most a single edge connecting u to v.
-network.edgeConnecting(u, v).isPresent();  // Java 8+ only
+network.edgeConnecting(u, v).isPresent(); // Java 8+ only
 network.edgeConnectingOrNull(u, v) != null;
 
 // These work only for ValueGraphs.
-valueGraph.edgeValue(u, v).isPresent();  // Java 8+ only
+valueGraph.edgeValue(u, v).isPresent(); // Java 8+ only
 valueGraph.edgeValueOrDefault(u, v, null) != null;
 ```
 
@@ -844,10 +844,10 @@ Set<Integer> successorsOfTwo = graph.successors(2); // returns {3}
 ```java
 MutableValueGraph<Integer, Double> weightedGraph = ValueGraphBuilder.directed().build();
 weightedGraph.addNode(1);
-weightedGraph.putEdgeValue(2, 3, 1.5);  // also adds nodes 2 and 3 if not already present
-weightedGraph.putEdgeValue(3, 5, 1.5);  // edge values (like Map values) need not be unique
+weightedGraph.putEdgeValue(2, 3, 1.5); // also adds nodes 2 and 3 if not already present
+weightedGraph.putEdgeValue(3, 5, 1.5); // edge values (like Map values) need not be unique
 ...
-weightedGraph.putEdgeValue(2, 3, 2.0);  // updates the value for (2,3) to 2.0
+weightedGraph.putEdgeValue(2, 3, 2.0); // updates the value for (2,3) to 2.0
 ```
 
 ### Basic [`Network`] example
@@ -855,15 +855,15 @@ weightedGraph.putEdgeValue(2, 3, 2.0);  // updates the value for (2,3) to 2.0
 ```java
 MutableNetwork<Integer, String> network = NetworkBuilder.directed().build();
 network.addNode(1);
-network.addEdge("2->3", 2, 3);  // also adds nodes 2 and 3 if not already present
+network.addEdge("2->3", 2, 3); // also adds nodes 2 and 3 if not already present
 
-Set<Integer> successorsOfTwo = network.successors(2);  // returns {3}
-Set<String> outEdgesOfTwo = network.outEdges(2);   // returns {"2->3"}
+Set<Integer> successorsOfTwo = network.successors(2); // returns {3}
+Set<String> outEdgesOfTwo = network.outEdges(2);  // returns {"2->3"}
 
-network.addEdge("2->3 too", 2, 3);  // throws; Network disallows parallel edges
-                                    // by default
-network.addEdge("2->3", 2, 3);  // no effect; this edge is already present
-                                // and connecting these nodes in this order
+network.addEdge("2->3 too", 2, 3); // throws; Network disallows parallel edges
+                                   // by default
+network.addEdge("2->3", 2, 3); // no effect; this edge is already present
+                               // and connecting these nodes in this order
 
 Set<String> inEdgesOfFour = network.inEdges(4); // throws; node not in graph
 ```
