@@ -165,10 +165,10 @@ Executor)`], or [`ExecutorService.submit(Callable)`] and
 [`FutureCallback<V>`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/FutureCallback.html
 [`onSuccess(V)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/FutureCallback.html#onSuccess(V)
 [`onFailure(Throwable)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/FutureCallback.html#onFailure(java.lang.Throwable)
-[`ExecutorService.submit(Callable)`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ExecutorService.html#submit(java.util.concurrent.Callable)
+[`ExecutorService.submit(Callable)`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/concurrent/ExecutorService.html#submit(java.util.concurrent.Callable)
 [`ListeningExecutorService`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/ListeningExecutorService.html
 [`MoreExecutors.listeningDecorator(ExecutorService)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/MoreExecutors.html#listeningDecorator(java.util.concurrent.ExecutorService)
-[`FutureTask`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/FutureTask.html
+[`FutureTask`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/concurrent/FutureTask.html
 [`ListenableFutureTask.create(Callable<V>)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/ListenableFutureTask.html#create(java.util.concurrent.Callable)
 [`ListenableFutureTask.create(Runnable, V)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/ListenableFutureTask.html#create(java.lang.Runnable,V)
 [`AbstractFuture<V>`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/util/concurrent/AbstractFuture.html

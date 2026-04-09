@@ -72,10 +72,10 @@ getting that far. The context is what matters, and using different kinds of
 conditional failures conveys that context.
 
 [Precondition]: https://github.com/google/guava/wiki/PreconditionsExplained
-[`IllegalArgumentException`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalArgumentException.html
-[`IllegalStateException`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/IllegalStateException.html
+[`IllegalArgumentException`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/lang/IllegalArgumentException.html
+[`IllegalStateException`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/lang/IllegalStateException.html
 [`assert`]: https://docs.oracle.com/javase/8/docs/technotes/guides/language/assert.html
-[`AssertionError`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/AssertionError.html
+[`AssertionError`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/lang/AssertionError.html
 [Verification]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Verify.html
 [`VerifyException`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/VerifyException.html
 [`assertThat`]: https://truth.dev

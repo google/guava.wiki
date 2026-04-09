@@ -57,4 +57,4 @@ own line.
 [`checkElementIndex(int index, int size)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Preconditions.html#checkElementIndex(int,int)
 [`checkPositionIndex(int index, int size)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Preconditions.html#checkPositionIndex(int,int)
 [`checkPositionIndexes(int start, int end, int size)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Preconditions.html#checkPositionIndexes(int,int,int)
-[`Objects.requireNonNull`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Objects.html#requireNonNull(java.lang.Object,java.lang.String)
+[`Objects.requireNonNull`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/Objects.html#requireNonNull(java.lang.Object,java.lang.String)

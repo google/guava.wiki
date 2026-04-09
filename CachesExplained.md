@@ -467,8 +467,8 @@ additional effort into a proposed `AsyncLoadingCache`, which would return
 [`expireAfterWrite(long, TimeUnit)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/cache/CacheBuilder.html#expireAfterWrite(long,java.util.concurrent.TimeUnit)
 [Ticker]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/Ticker.html
 [`CacheBuilder.ticker(Ticker)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/cache/CacheBuilder.html#ticker(com.google.common.base.Ticker)
-[weak references]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/WeakReference.html
-[soft references]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ref/SoftReference.html
+[weak references]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/lang/ref/WeakReference.html
+[soft references]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/lang/ref/SoftReference.html
 [`CacheBuilder.weakKeys()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/cache/CacheBuilder.html#weakKeys()
 [`CacheBuilder.weakValues()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/cache/CacheBuilder.html#weakValues()
 [`CacheBuilder.softValues()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/cache/CacheBuilder.html#softValues()
@@ -481,7 +481,7 @@ additional effort into a proposed `AsyncLoadingCache`, which would return
 [`RemovalCause`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/cache/RemovalCause.html
 [`RemovalListeners.asynchronous(RemovalListener, Executor)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/cache/RemovalListeners.html#asynchronous(com.google.common.cache.RemovalListener,java.util.concurrent.Executor)
 [`Cache.cleanUp()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/cache/Cache.html#cleanUp()
-[`ScheduledExecutorService`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ScheduledExecutorService.html
+[`ScheduledExecutorService`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/concurrent/ScheduledExecutorService.html
 [`LoadingCache.refresh(K)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/cache/LoadingCache.html#refresh(K)
 [`CacheLoader.reload(K, V)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/cache/CacheLoader.html#reload(K,V)
 [`CacheBuilder.refreshAfterWrite(long, TimeUnit)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/cache/CacheBuilder.html#refreshAfterWrite(long,java.util.concurrent.TimeUnit)

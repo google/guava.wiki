@@ -148,8 +148,8 @@ use and conversion easier.
 | `BigInteger bigIntegerValue()`       | Get the value of this `UnsignedPrim` as a `BigInteger`. |
 | `toString()`, `toString(int radix)`  | Returns a string representation of this unsigned value. |
 
-[`Arrays`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Arrays.html
-[`Integer`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html
+[`Arrays`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/Arrays.html
+[`Integer`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/lang/Integer.html
 [`Bytes`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/Bytes.html
 [`SignedBytes`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/SignedBytes.html
 [`UnsignedBytes`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/UnsignedBytes.html
@@ -164,14 +164,14 @@ use and conversion easier.
 [`Doubles`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/Doubles.html
 [`Chars`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/Chars.html
 [`Booleans`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/Booleans.html
-[`Arrays.asList`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Arrays.html#asList(T...)
-[`Collection.toArray()`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html#toArray()
+[`Arrays.asList`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/Arrays.html#asList(T...)
+[`Collection.toArray()`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/Collection.html#toArray()
 [`Iterables.concat`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html#concat(java.lang.Iterable...)
-[`Collection.contains`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collection.html#contains(java.lang.Object)
-[`List.indexOf`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html#indexOf(java.lang.Object)
-[`List.lastIndexOf`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html#lastIndexOf(java.lang.Object)
-[`Collections.min`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collections.html#min(java.util.Collection)
-[`Collections.max`]: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collections.html#max(java.util.Collection)
+[`Collection.contains`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/Collection.html#contains(java.lang.Object)
+[`List.indexOf`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/List.html#indexOf(java.lang.Object)
+[`List.lastIndexOf`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/List.html#lastIndexOf(java.lang.Object)
+[`Collections.min`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/Collections.html#min(java.util.Collection)
+[`Collections.max`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/Collections.html#max(java.util.Collection)
 [`Joiner.on(separator).join`]: https://github.com/google/guava/wiki/StringsExplained#joiner
 [`Ordering.natural().lexicographical()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Ordering.html#lexicographical()
 [`int UnsignedInts.parseUnsignedInt(String)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/UnsignedInts.html#parseUnsignedInt(java.lang.String)
