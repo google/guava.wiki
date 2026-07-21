@@ -104,8 +104,8 @@ If you wish to avoid the dependencies, you can usually safely exclude them.
 
 (Users sometimes request that we make the annotations available at compile-time
 but not runtime. This is
-[not currently possible](https://issues.apache.org/jira/browse/MNG-2205?focusedCommentId=16267311&page=com.atlassian.jira.plugin.system.issuetabpanels:comment-tabpanel#comment-16267311)
-in Maven's model. But it is possible in Gradle's model, so we are
+[not currently possible](https://github.com/apache/maven/issues/4265) in Maven's
+model. But it is possible in Gradle's model, so we are
 [trying it with j2objc-annotations](https://github.com/google/guava/issues/6604#issuecomment-1612630374)
 (whose annotations don't have runtime retention, anyway) and may
 [try it with our other annotations in the future](https://github.com/google/guava/pull/6606).
