@@ -167,8 +167,8 @@ Range.closed(1, 5).isConnected(Range.closed(6, 10)); // returns false
 #### `intersection`
 
 [`Range.intersection(Range)`] returns the maximal range enclosed by both this
-range and other (which exists iff these ranges are connected), or if no such
-range exists, throws an `IllegalArgumentException`.
+range and other (which exists if and only if these ranges are connected), or if
+no such range exists, throws an `IllegalArgumentException`.
 
 `intersection` is a [commutative], [associative][]
 [operation][binary-operation].
