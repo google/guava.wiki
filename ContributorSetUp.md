@@ -48,7 +48,7 @@ Yay!
 
 _TODO: fill this in_
 
-You'll need to use `./mvnw install` to build.
+You'll need to use `./mvnw package` to build.
 
 Pass `-Dmaven.test.skip=true` to skip tests.
 
