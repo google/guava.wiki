@@ -21,10 +21,12 @@ enhance existing comparators.
 
 Common orderings are provided by static methods:
 
-Method              | Description
-:------------------ | :----------
-[`natural()`]       | Uses the *natural ordering* on Comparable types.
-[`usingToString()`] | Compares objects by the lexicographical ordering of their string representations, as returned by `toString()`.
+| Method              | Description                                         |
+| :------------------ | :-------------------------------------------------- |
+| [`natural()`]       | Uses the *natural ordering* on Comparable types.    |
+| [`usingToString()`] | Compares objects by the lexicographical ordering of |
+:                     : their string representations, as returned by        :
+:                     : `toString()`.                                       :
 
 Making a preexisting `Comparator` into an `Ordering` is as simple as using
 [`Ordering.from(Comparator)`].
@@ -46,13 +48,20 @@ Ordering<String> byLengthOrdering = new Ordering<String>() {
 A given `Ordering` can be wrapped to obtain derived orderings. Some of the most
 commonly used variations include:
 
-Method                   | Description
-:----------------------- | :----------
-[`reverse()`]            | Returns the reverse ordering.
-[`nullsFirst()`]         | Returns an `Ordering` that orders nulls before non-null elements, and otherwise behaves the same as the original `Ordering`. See also [`nullsLast()`]
-[`compound(Comparator)`] | Returns an `Ordering` which uses the specified `Comparator` to "break ties."
-[`lexicographical()`]    | Returns an `Ordering` that orders iterables lexicographically by their elements.
-[`onResultOf(Function)`] | Returns an `Ordering` which orders values by applying the function to them and then comparing the results using the original `Ordering`.
+| Method                   | Description                                       |
+| :----------------------- | :------------------------------------------------ |
+| [`reverse()`]            | Returns the reverse ordering.                     |
+| [`nullsFirst()`]         | Returns an `Ordering` that orders nulls before    |
+:                          : non-null elements, and otherwise behaves the same :
+:                          : as the original `Ordering`. See also              :
+:                          : [`nullsLast()`]                                   :
+| [`compound(Comparator)`] | Returns an `Ordering` which uses the specified    |
+:                          : `Comparator` to "break ties."                     :
+| [`lexicographical()`]    | Returns an `Ordering` that orders iterables       |
+:                          : lexicographically by their elements.              :
+| [`onResultOf(Function)`] | Returns an `Ordering` which orders values by      |
+:                          : applying the function to them and then comparing  :
+:                          : the results using the original `Ordering`.        :
 
 For example, let's say you want a comparator for the class...
 

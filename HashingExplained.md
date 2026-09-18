@@ -103,10 +103,11 @@ comprehensive, and we recommend
 
 Our hashing library has a built-in Bloom filter implementation, which requires
 only that you implement a `Funnel` to decompose your type into primitive types.
-You can obtain a fresh [`BloomFilter<T>`] with [`create(Funnel funnel, int
-expectedInsertions, double falsePositiveProbability)`], or just accept the
-default false probability of 3%. `BloomFilter<T>` offers the methods [`boolean
-mightContain(T)`] and [`void put(T)`], which are self-explanatory enough.
+You can obtain a fresh [`BloomFilter<T>`] with
+[`create(Funnel funnel, int expectedInsertions, double falsePositiveProbability)`],
+or just accept the default false probability of 3%. `BloomFilter<T>` offers the
+methods [`boolean mightContain(T)`] and [`void put(T)`], which are
+self-explanatory enough.
 
 ```java
 BloomFilter<Person> friends = BloomFilter.create(personFunnel, 500, 0.01);

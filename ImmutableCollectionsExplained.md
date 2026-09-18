@@ -50,8 +50,8 @@ these can be
 constant, it's a good practice to defensively copy it into an immutable
 collection.**
 
-**Important:** Each of the Guava immutable collection implementations _rejects
-null values._ We did an exhaustive study on Google's internal code base that
+**Important:** Each of the Guava immutable collection implementations *rejects
+null values.* We did an exhaustive study on Google's internal code base that
 indicated that `null` elements were allowed in collections about 5% of the time,
 and the other 95% of cases were best served by failing fast on nulls. If you
 need to use null values, consider using `Collections.unmodifiableList` and its

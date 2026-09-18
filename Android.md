@@ -15,7 +15,7 @@ experts. We converged on the following set of priorities:
 
 *   Do not compromise on API design principles. Maintain API compatibility
     between the Android and mainline branches.
-*   Optimize for code size _after applying ProGuard shrinking._ Most Android
+*   Optimize for code size *after applying ProGuard shrinking.* Most Android
     apps need to prioritize APK size, but for apps where this is a concern, they
     should already be using ProGuard. For simplicity, we measured shrunk JAR
     size in bytes, classes, and methods, after applying Google's internal
@@ -78,7 +78,7 @@ than storing pointers to entry objects. Similarly, we developed algorithmic
 tweaks allowing `ImmutableSortedMap` to sort the keys and values together
 without combining them into `Entry` objects as would typically be required.
 
-Generally speaking, we did not achieve data structures that were _as_ compact as
+Generally speaking, we did not achieve data structures that were *as* compact as
 Android's `ArrayMap` and `ArraySet`, but we came close while still providing the
 O(1) asymptotics we expect from these structures.
 

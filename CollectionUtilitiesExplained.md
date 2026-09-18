@@ -104,8 +104,8 @@ which wraps an `Iterable` and provides a "fluent" syntax for many of these
 operations.
 
 The following is a selection of the most commonly used utilities, although many
-of the more "functional" methods in `Iterables` are discussed in [Guava
-functional idioms][functional].
+of the more "functional" methods in `Iterables` are discussed in
+[Guava functional idioms][functional].
 
 ### General
 
@@ -157,8 +157,8 @@ Method                                                  | Analogous `Collection`
 
 ### FluentIterable
 
-Besides the methods covered above and in the functional idioms [article]
-[functional], `FluentIterable` has a few convenient methods for copying
+Besides the methods covered above and in the functional idioms
+[article][functional], `FluentIterable` has a few convenient methods for copying
 into an immutable collection:
 
 Result Type          | Method
@@ -172,10 +172,13 @@ Result Type          | Method
 In addition to static constructor methods and functional programming methods,
 [`Lists`] provides a number of valuable utility methods on `List` objects.
 
-Method                   | Description
-:----------------------- | :----------
-[`partition(List, int)`] | Returns a view of the underlying list, partitioned into chunks of the specified size.
-[`reverse(List)`]        | Returns a reversed view of the specified list. *Note*: if the list is immutable, consider [`ImmutableList.reverse()`] instead.
+| Method                   | Description                                    |
+| :----------------------- | :--------------------------------------------- |
+| [`partition(List, int)`] | Returns a view of the underlying list,         |
+:                          : partitioned into chunks of the specified size. :
+| [`reverse(List)`]        | Returns a reversed view of the specified list. |
+:                          : *Note*\: if the list is immutable, consider    :
+:                          : [`ImmutableList.reverse()`] instead.           :
 
 ```java
 List<Integer> countUp = Ints.asList(1, 2, 3, 4, 5);
@@ -188,10 +191,15 @@ List<List<Integer>> parts = Lists.partition(countUp, 2); // {{1, 2}, {3, 4}, {5}
 
 `Lists` provides the following static factory methods:
 
-Implementation | Factories
-:------------- | :--------
-`ArrayList`    | [basic][newArrayList], [with elements][newArrayList(E...)], [from `Iterable`][newArrayList(Iterable)], [with exact capacity][newArrayListWithCapacity], [with expected size][newArrayListWithExpectedSize], [from `Iterator`][newArrayList(Iterator)]
-`LinkedList`   | [basic][newLinkedList], [from `Iterable`][newLinkedList(Iterable)]
+| Implementation | Factories                                                   |
+| :------------- | :---------------------------------------------------------- |
+| `ArrayList`    | [basic][newArrayList], [with elements][newArrayList(E...)], |
+:                : [from `Iterable`][newArrayList(Iterable)], [with exact      :
+:                : capacity][newArrayListWithCapacity], [with expected         :
+:                : size][newArrayListWithExpectedSize], [from                  :
+:                : `Iterator`][newArrayList(Iterator)]                         :
+| `LinkedList`   | [basic][newLinkedList], [from                               |
+:                : `Iterable`][newLinkedList(Iterable)]                        :
 
 ## Comparators
 
@@ -251,10 +259,24 @@ return intersection.immutableCopy();
 
 ### Other Set Utilities
 
-Method                          | Description                                                                             | See Also
-:------------------------------ | :-------------------------------------------------------------------------------------- | :-------
-[`cartesianProduct(List<Set>)`] | Returns every possible list that can be obtained by choosing one element from each set. | [`cartesianProduct(Set...)`]
-[`powerSet(Set)`]               | Returns the set of subsets of the specified set.                                        |
+| Method                          | Description | See Also                     |
+| :------------------------------ | :---------- | :--------------------------- |
+| [`cartesianProduct(List<Set>)`] | Returns     | [`cartesianProduct(Set...)`] |
+:                                 : every       :                              :
+:                                 : possible    :                              :
+:                                 : list that   :                              :
+:                                 : can be      :                              :
+:                                 : obtained by :                              :
+:                                 : choosing    :                              :
+:                                 : one element :                              :
+:                                 : from each   :                              :
+:                                 : set.        :                              :
+| [`powerSet(Set)`]               | Returns the |                              |
+:                                 : set of      :                              :
+:                                 : subsets of  :                              :
+:                                 : the         :                              :
+:                                 : specified   :                              :
+:                                 : set.        :                              :
 
 ```java
 Set<String> animals = ImmutableSet.of("gerbil", "hamster");
@@ -272,11 +294,21 @@ Set<Set<String>> animalSets = Sets.powerSet(animals);
 
 `Sets` provides the following static factory methods:
 
-Implementation  | Factories
-:-------------- | :--------
-`HashSet`       | [basic][newHashSet], [with elements][newHashSet(E...)], [from `Iterable`][newHashSet(Iterable)], [with expected size][newHashSetWithExpectedSize], [from `Iterator`][newHashSet(Iterator)]
-`LinkedHashSet` | [basic][newLinkedHashSet], [from `Iterable`][newLinkedHashSet(Iterable)], [with expected size][newLinkedHashSetWithExpectedSize]
-`TreeSet`       | [basic][newTreeSet], [with `Comparator`][newTreeSet(Comparator)], [from `Iterable`][newTreeSet(Iterable)]
+| Implementation  | Factories                                |
+| :-------------- | :--------------------------------------- |
+| `HashSet`       | [basic][newHashSet], [with               |
+:                 : elements][newHashSet(E...)], [from       :
+:                 : `Iterable`][newHashSet(Iterable)], [with :
+:                 : expected                                 :
+:                 : size][newHashSetWithExpectedSize], [from :
+:                 : `Iterator`][newHashSet(Iterator)]        :
+| `LinkedHashSet` | [basic][newLinkedHashSet], [from         |
+:                 : `Iterable`][newLinkedHashSet(Iterable)], :
+:                 : [with expected                           :
+:                 : size][newLinkedHashSetWithExpectedSize]  :
+| `TreeSet`       | [basic][newTreeSet], [with               |
+:                 : `Comparator`][newTreeSet(Comparator)],   :
+:                 : [from `Iterable`][newTreeSet(Iterable)]  :
 
 ## Maps
 
@@ -307,12 +339,18 @@ If indices are *not* unique, see `Multimaps.index` below.
 two maps. It returns a `MapDifference` object, which breaks down the Venn
 diagram into:
 
-Method                   | Description
-:----------------------- | :----------
-[`entriesInCommon()`]    | The entries which are in both maps, with both matching keys and values.
-[`entriesDiffering()`]   | The entries with the same keys, but differing values. The values in this map are of type [`MapDifference.ValueDifference`], which lets you look at the left and right values.
-[`entriesOnlyOnLeft()`]  | Returns the entries whose keys are in the left but not in the right map.
-[`entriesOnlyOnRight()`] | Returns the entries whose keys are in the right but not in the left map.
+| Method                   | Description                                       |
+| :----------------------- | :------------------------------------------------ |
+| [`entriesInCommon()`]    | The entries which are in both maps, with both     |
+:                          : matching keys and values.                         :
+| [`entriesDiffering()`]   | The entries with the same keys, but differing     |
+:                          : values. The values in this map are of type        :
+:                          : [`MapDifference.ValueDifference`], which lets you :
+:                          : look at the left and right values.                :
+| [`entriesOnlyOnLeft()`]  | Returns the entries whose keys are in the left    |
+:                          : but not in the right map.                         :
+| [`entriesOnlyOnRight()`] | Returns the entries whose keys are in the right   |
+:                          : but not in the left map.                          :
 
 ```java
 Map<String, Integer> left = ImmutableMap.of("a", 1, "b", 2, "c", 3);
@@ -339,14 +377,22 @@ a `Map`.
 
 `Maps` provides the following static factory methods.
 
-Implementation    | Factories
-:---------------- | :--------
-`HashMap`         | [basic][newHashMap], [from `Map`][newHashMap(Map)], [with expected size][newHashMapWithExpectedSize]
-`LinkedHashMap`   | [basic][newLinkedHashMap], [from `Map`][newLinkedHashMap(Map)]
-`TreeMap`         | [basic][newTreeMap], [from `Comparator`][newTreeMap(Comparator)], [from `SortedMap`][newTreeMap(SortedMap)]
-`EnumMap`         | [from `Class`][newEnumMap(Class)], [from `Map`][newEnumMap(Map)]
-`ConcurrentMap`   | [basic][newConcurrentMap]
-`IdentityHashMap` | [basic][newIdentityHashMap]
+| Implementation    | Factories                              |
+| :---------------- | :------------------------------------- |
+| `HashMap`         | [basic][newHashMap], [from             |
+:                   : `Map`][newHashMap(Map)], [with         :
+:                   : expected                               :
+:                   : size][newHashMapWithExpectedSize]      :
+| `LinkedHashMap`   | [basic][newLinkedHashMap], [from       |
+:                   : `Map`][newLinkedHashMap(Map)]          :
+| `TreeMap`         | [basic][newTreeMap], [from             |
+:                   : `Comparator`][newTreeMap(Comparator)], :
+:                   : [from                                  :
+:                   : `SortedMap`][newTreeMap(SortedMap)]    :
+| `EnumMap`         | [from `Class`][newEnumMap(Class)],     |
+:                   : [from `Map`][newEnumMap(Map)]          :
+| `ConcurrentMap`   | [basic][newConcurrentMap]              |
+| `IdentityHashMap` | [basic][newIdentityHashMap]            |
 
 ## Multisets
 
@@ -381,11 +427,17 @@ multiset2.isEmpty(); // returns true
 
 Other utilities in `Multisets` include:
 
-Method                                         | Description
-:--------------------------------------------- | :----------
-[`copyHighestCountFirst(Multiset)`]            | Returns an immutable copy of the multiset that iterates over elements in descending frequency order.
-[`unmodifiableMultiset(Multiset)`]             | Returns an unmodifiable view of the multiset.
-[`unmodifiableSortedMultiset(SortedMultiset)`] | Returns an unmodifiable view of the sorted multiset.
+| Method                                         | Description                 |
+| :--------------------------------------------- | :-------------------------- |
+| [`copyHighestCountFirst(Multiset)`]            | Returns an immutable copy   |
+:                                                : of the multiset that        :
+:                                                : iterates over elements in   :
+:                                                : descending frequency order. :
+| [`unmodifiableMultiset(Multiset)`]             | Returns an unmodifiable     |
+:                                                : view of the multiset.       :
+| [`unmodifiableSortedMultiset(SortedMultiset)`] | Returns an unmodifiable     |
+:                                                : view of the sorted          :
+:                                                : multiset.                   :
 
 ```java
 Multiset<String> multiset = HashMultiset.create();
@@ -432,9 +484,9 @@ ImmutableListMultimap<Integer, String> digitsByLength = Multimaps.index(digits, 
 ### `invertFrom`
 
 Since `Multimap` can map many keys to one value, and one key to many values, it
-can be useful to invert a `Multimap`. Guava provides [`invertFrom(Multimap
-toInvert, Multimap dest)`] to let you do this, without choosing an
-implementation for you.
+can be useful to invert a `Multimap`. Guava provides
+[`invertFrom(Multimap toInvert, Multimap dest)`] to let you do this, without
+choosing an implementation for you.
 
 *NOTE:* If you are using an `ImmutableMultimap`, consider
 [`ImmutableMultimap.inverse()`] instead.

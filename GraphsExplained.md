@@ -512,8 +512,9 @@ null elements.
 
 The [`Traverser`] class provides methods for traversals of simple graph-like
 structures, including but not limited to the `common.graph`'s graph types. It
-operates on the functional interface [`SuccessorsFunction`] (which the
-`common.graph` graph types extend) and includes the following capabilities:
+operates on the functional interface
+[`SuccessorsFunction`](which the `common.graph` graph types extend) and includes
+the following capabilities:
 
 *   breadth-first and depth-first traversal
 *   traversals optimized for trees as well as for general graphs

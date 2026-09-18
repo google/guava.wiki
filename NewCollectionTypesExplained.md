@@ -69,15 +69,23 @@ interface, save in rare cases with precedent in the JDK itself -- specifically,
 occurrence of each element in the `Collection` for each time it appears, which
 is much more convenient than the for loop required by the `Map` approach above.
 
-Method               | Description
-:------------------- | :----------
-[`count(E)`]         | Count the number of occurrences of an element that have been added to this multiset.
-[`elementSet()`]     | View the distinct elements of a `Multiset<E>` as a `Set<E>`.
-[`entrySet()`]       | Similar to `Map.entrySet()`, returns a `Set<Multiset.Entry<E>>`, containing entries supporting `getElement()` and `getCount()`.
-[`add(E, int)`]      | Adds the specified number of occurrences of the specified element.
-[`remove(E, int)`]   | Removes the specified number of occurrences of the specified element.
-[`setCount(E, int)`] | Sets the occurrence count of the specified element to the specified nonnegative value.
-`size()`             | Returns the total number of occurrences of all elements in the `Multiset`.
+| Method               | Description                                           |
+| :------------------- | :---------------------------------------------------- |
+| [`count(E)`]         | Count the number of occurrences of an element that    |
+:                      : have been added to this multiset.                     :
+| [`elementSet()`]     | View the distinct elements of a `Multiset<E>` as a    |
+:                      : `Set<E>`.                                             :
+| [`entrySet()`]       | Similar to `Map.entrySet()`, returns a                |
+:                      : `Set<Multiset.Entry<E>>`, containing entries          :
+:                      : supporting `getElement()` and `getCount()`.           :
+| [`add(E, int)`]      | Adds the specified number of occurrences of the       |
+:                      : specified element.                                    :
+| [`remove(E, int)`]   | Removes the specified number of occurrences of the    |
+:                      : specified element.                                    :
+| [`setCount(E, int)`] | Sets the occurrence count of the specified element to |
+:                      : the specified nonnegative value.                      :
+| `size()`             | Returns the total number of occurrences of all        |
+:                      : elements in the `Multiset`.                           :
 
 ### Multiset Is Not A Map
 
@@ -201,13 +209,54 @@ writes through to the underlying multimap.
 
 Other ways of modifying the multimap (more directly) include:
 
-Signature                         | Description                                                                                                                                                                                                           | Equivalent
-:-------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------
-[`put(K, V)`]                     | Adds an association from the key to the value.                                                                                                                                                                        | `multimap.get(key).add(value)`
-[`putAll(K, Iterable<V>)`]        | Adds associations from the key to each of the values in turn.                                                                                                                                                         | `Iterables.addAll(multimap.get(key), values)`
-[`remove(K, V)`]                  | Removes one association from `key` to `value` and returns `true` if the multimap changed.                                                                                                                             | `multimap.get(key).remove(value)`
-[`removeAll(K)`]                  | Removes and returns all the values associated with the specified key. The returned collection may or may not be modifiable, but modifying it will not affect the multimap. (Returns the appropriate collection type.) | `multimap.get(key).clear()`
-[`replaceValues(K, Iterable<V>)`] | Clears all the values associated with `key` and sets `key` to be associated with each of `values`. Returns the values that were previously associated with the key.                                                   | `multimap.get(key).clear(); Iterables.addAll(multimap.get(key), values)`
+| Signature          | Description      | Equivalent                           |
+| :----------------- | :--------------- | :----------------------------------- |
+| [`put(K, V)`]      | Adds an          | `multimap.get(key).add(value)`       |
+:                    : association from :                                      :
+:                    : the key to the   :                                      :
+:                    : value.           :                                      :
+| [`putAll(K,        | Adds             | `Iterables.addAll(multimap.get(key), |
+: Iterable<V>)`]     : associations     : values)`                             :
+:                    : from the key to  :                                      :
+:                    : each of the      :                                      :
+:                    : values in turn.  :                                      :
+| [`remove(K, V)`]   | Removes one      | `multimap.get(key).remove(value)`    |
+:                    : association from :                                      :
+:                    : `key` to `value` :                                      :
+:                    : and returns      :                                      :
+:                    : `true` if the    :                                      :
+:                    : multimap         :                                      :
+:                    : changed.         :                                      :
+| [`removeAll(K)`]   | Removes and      | `multimap.get(key).clear()`          |
+:                    : returns all the  :                                      :
+:                    : values           :                                      :
+:                    : associated with  :                                      :
+:                    : the specified    :                                      :
+:                    : key. The         :                                      :
+:                    : returned         :                                      :
+:                    : collection may   :                                      :
+:                    : or may not be    :                                      :
+:                    : modifiable, but  :                                      :
+:                    : modifying it     :                                      :
+:                    : will not affect  :                                      :
+:                    : the multimap.    :                                      :
+:                    : (Returns the     :                                      :
+:                    : appropriate      :                                      :
+:                    : collection       :                                      :
+:                    : type.)           :                                      :
+| [`replaceValues(K, | Clears all the   | `multimap.get(key).clear();          |
+: Iterable<V>)`]     : values           : Iterables.addAll(multimap.get(key),  :
+:                    : associated with  : values)`                             :
+:                    : `key` and sets   :                                      :
+:                    : `key` to be      :                                      :
+:                    : associated with  :                                      :
+:                    : each of          :                                      :
+:                    : `values`.        :                                      :
+:                    : Returns the      :                                      :
+:                    : values that were :                                      :
+:                    : previously       :                                      :
+:                    : associated with  :                                      :
+:                    : the key.         :                                      :
 
 ### Views
 
@@ -284,10 +333,10 @@ Be aware that not all implementations are actually implemented as a `Map<K,
 Collection<V>>` with the listed implementations! (In particular, several
 `Multimap` implementations use custom hash tables to minimize overhead.)
 
-If you need more customization, use [`Multimaps.newMultimap(Map,
-Supplier<Collection>)`] or the [list][newListMultimap] and [set][newSetMultimap]
-versions to use a custom collection, list, or set implementation to back your
-multimap.
+If you need more customization, use
+[`Multimaps.newMultimap(Map, Supplier<Collection>)`] or the
+[list][newListMultimap] and [set][newSetMultimap] versions to use a custom
+collection, list, or set implementation to back your multimap.
 
 ## BiMap
 
@@ -357,9 +406,9 @@ number of views to let you use the data from any angle, including
 *   Analogous column methods are provided: [`columnMap()`], [`columnKeySet()`],
     and [`column(c)`]. (Column-based access is somewhat less efficient than
     row-based access.)
-*   [`cellSet()`] returns a view of the `Table` as a set of [`Table.Cell<R, C,
-    V>`]. `Cell` is much like `Map.Entry`, but distinguishes the row and column
-    keys.
+*   [`cellSet()`] returns a view of the `Table` as a set of
+    [`Table.Cell<R, C, V>`]. `Cell` is much like `Map.Entry`, but distinguishes
+    the row and column keys.
 
 Several `Table` implementations are provided, including:
 

@@ -14,9 +14,9 @@ of our internal refactorings. Currently, these refactorings use
 simple, before-and-after code examples in Java.
 
 Currently, Refaster is released as part of Google's Java compiler tools project,
-[Error Prone]. Our external support for
-Refaster is still somewhat experimental, but we hope you'll be interested in
-experimenting with it. The documentation can be found [here][refaster-docs]. The
+[Error Prone]. Our external support for Refaster is still somewhat experimental,
+but we hope you'll be interested in experimenting with it. The documentation can
+be found [here][refaster-docs]. The
 [refactorings released with Guava][refactorings] should be applicable by
 directly following those instructions.
 

@@ -155,7 +155,8 @@ methods return *views*.
 
 | Collection type | Filter methods                                       |
 | :-------------- | :--------------------------------------------------- |
-| `Iterable`      | [`Iterables.filter(Iterable, Predicate)`]<br>[`FluentIterable.filter(Predicate)`] |
+| `Iterable`      | [`Iterables.filter(Iterable,                         |
+:                 : Predicate)`]<br>[`FluentIterable.filter(Predicate)`] :
 
 [`java.util.function`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/function/package-summary.html
 [`java.util.stream`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/stream/package-summary.html

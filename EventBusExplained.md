@@ -3,7 +3,7 @@
 `EventBus` allows publish-subscribe-style communication between components
 without requiring the components to explicitly register with one another (and
 thus be aware of each other). It is designed exclusively to replace traditional
-Java in-process event distribution using explicit registration. It is _not_ a
+Java in-process event distribution using explicit registration. It is *not* a
 general-purpose publish-subscribe system, nor is it intended for interprocess
 communication.
 
@@ -253,10 +253,10 @@ interface Subscriber<T> {
 }
 ```
 
-Due to erasure, no single class can implement a generic interface more than
-once with different type parameters. This is a giant step backwards from
-traditional Java Events, where even if `actionPerformed` and `keyPressed`
-aren't very meaningful names, at least you can implement both methods!
+Due to erasure, no single class can implement a generic interface more than once
+with different type parameters. This is a giant step backwards from traditional
+Java Events, where even if `actionPerformed` and `keyPressed` aren't very
+meaningful names, at least you can implement both methods!
 
 #### Doesn't `EventBus` destroy static typing and eliminate automated refactoring support?
 
@@ -287,7 +287,7 @@ Nothing at all.
 
 The Event Bus was designed to integrate with containers and module systems, with
 Guice as the prototypical example. In these cases, it's convenient to have the
-container/factory/environment pass _every_ created object to an `EventBus`'s
+container/factory/environment pass *every* created object to an `EventBus`'s
 `register(Object)` method.
 
 This way, any object created by the container/factory/environment can hook into
@@ -312,11 +312,11 @@ researching.)
 
 #### What `EventBus` problems may only be detected later, at runtime?
 
-If a component posts events with no registered listeners, it _may_ indicate an
+If a component posts events with no registered listeners, it *may* indicate an
 error (typically an indication that you missed a `@Subscribe` annotation, or
 that the listening component is not loaded).
 
-(Note that this is _not necessarily_ indicative of a problem. There are many
+(Note that this is *not necessarily* indicative of a problem. There are many
 cases where an application will deliberately ignore a posted event, particularly
 if the event is coming from code you don't control.)
 
@@ -337,7 +337,7 @@ well. We prefer hitting the nail on the head for most use cases to doing
 decently on all use cases.
 
 Additionally, making `EventBus` extensible -- and making it useful and
-productive to extend, while _still_ allowing ourselves to make additions to the
+productive to extend, while *still* allowing ourselves to make additions to the
 core `EventBus` API that don't conflict with any of your extensions -- is an
 extremely difficult problem.
 

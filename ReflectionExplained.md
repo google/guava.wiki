@@ -27,7 +27,7 @@ but with one important difference: it supports non-reified types such as `T`,
 
 #### Background: Type Erasure and Reflection
 
-Java doesn't retain generic type information for _objects_ at runtime. If you
+Java doesn't retain generic type information for *objects* at runtime. If you
 have an `ArrayList<String>` object at runtime, you cannot determine that it had
 the generic type `ArrayList<String>` -- and you can, with unsafe raw types, cast
 it to `ArrayList<Object>`.

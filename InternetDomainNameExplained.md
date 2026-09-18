@@ -34,20 +34,19 @@ interest:
 
 *   [Top-Level Domain (TLD)](http://en.wikipedia.org/wiki/Top_level_domain): A
     single-label domain with no children, such as `com` or `au`.
-*   Registry suffix: A domain, such as `com` or `co.uk`, controlled by a [domain
-    name registry](https://en.wikipedia.org/wiki/Domain_name_registry) (e.g.
-    [Verisign](https://en.wikipedia.org/wiki/.com) for `com`), under which
-    people can register subdomains through a [domain name
-    registrar](https://en.wikipedia.org/wiki/Domain_name_registrar) (e.g.
-    Namecheap). Such domain name registrations are legally protected by internet
-    governing bodies like [ICANN](http://en.wikipedia.org/wiki/ICANN).
+*   Registry suffix: A domain, such as `com` or `co.uk`, controlled by a
+    [domain name registry](https://en.wikipedia.org/wiki/Domain_name_registry)
+    (e.g. [Verisign](https://en.wikipedia.org/wiki/.com) for `com`), under which
+    people can register subdomains through a
+    [domain name registrar](https://en.wikipedia.org/wiki/Domain_name_registrar)
+    (e.g. Namecheap). Such domain name registrations are legally protected by
+    internet governing bodies like [ICANN](http://en.wikipedia.org/wiki/ICANN).
 *   [Public suffix](http://en.wikipedia.org/wiki/Public_Suffix_List): This
     category is a superset of the registry suffixes, additionally including
     suffixes like `blogspot.com` that are not registry-controlled but allow the
     public to register subdomains. There are several common cases where it is
-    more appropriate to categorize domains by public suffix rather than
-    registry suffix. For example, one should never set cookies on a public
-    suffix.
+    more appropriate to categorize domains by public suffix rather than registry
+    suffix. For example, one should never set cookies on a public suffix.
 *   Effective Top-Level Domain: A deprecated synonym for "public suffix".
 
 It's worth reading the linked articles carefully before proceeding.

@@ -40,7 +40,7 @@ If you want to use `null` as a value in a Map -- leave out that entry; keep a
 separate `Set` of non-null keys (or null keys). It's very easy to mix up the
 cases where a `Map` contains an entry for a key, with value `null`, and the case
 where the `Map` has no entry for a key. It's much better just to keep such keys
-separate, and to think about what it _means_ to your application when the value
+separate, and to think about what it *means* to your application when the value
 associated with a key is `null`.
 
 If you're using nulls in a `List` -- if the list is sparse, might you rather use
@@ -85,23 +85,34 @@ We list some of the most common `Optional` operations here.
 
 Each of these are static methods on `Optional`.
 
-Method                       | Description
-:--------------------------- | :----------
-[`Optional.of(T)`]           | Make an Optional containing the given non-null value, or fail fast on null.
-[`Optional.absent()`]        | Return an absent Optional of some type.
-[`Optional.fromNullable(T)`] | Turn the given possibly-null reference into an Optional, treating non-null as present and null as absent.
+| Method                       | Description                                   |
+| :--------------------------- | :-------------------------------------------- |
+| [`Optional.of(T)`]           | Make an Optional containing the given         |
+:                              : non-null value, or fail fast on null.         :
+| [`Optional.absent()`]        | Return an absent Optional of some type.       |
+| [`Optional.fromNullable(T)`] | Turn the given possibly-null reference into   |
+:                              : an Optional, treating non-null as present and :
+:                              : null as absent.                               :
 
 ### Query methods
 
 Each of these are non-static methods on a particular `Optional<T>` value.
 
-Method                  | Description
-:---------------------- | :----------
-[`boolean isPresent()`] | Returns `true` if this `Optional` contains a non-null instance.
-[`T get()`]             | Returns the contained `T` instance, which must be present; otherwise, throws an `IllegalStateException`.
-[`T or(T)`]             | Returns the present value in this `Optional`, or if there is none, returns the specified default.
-[`T orNull()`]          | Returns the present value in this `Optional`, or if there is none, returns `null`. The inverse operation of `fromNullable`.
-[`Set<T> asSet()`]      | Returns an immutable singleton `Set` containing the instance in this `Optional`, if there is one, or otherwise an empty immutable set.
+| Method                  | Description                                       |
+| :---------------------- | :------------------------------------------------ |
+| [`boolean isPresent()`] | Returns `true` if this `Optional` contains a      |
+:                         : non-null instance.                                :
+| [`T get()`]             | Returns the contained `T` instance, which must be |
+:                         : present; otherwise, throws an                     :
+:                         : `IllegalStateException`.                          :
+| [`T or(T)`]             | Returns the present value in this `Optional`, or  |
+:                         : if there is none, returns the specified default.  :
+| [`T orNull()`]          | Returns the present value in this `Optional`, or  |
+:                         : if there is none, returns `null`. The inverse     :
+:                         : operation of `fromNullable`.                      :
+| [`Set<T> asSet()`]      | Returns an immutable singleton `Set` containing   |
+:                         : the instance in this `Optional`, if there is one, :
+:                         : or otherwise an empty immutable set.              :
 
 `Optional` provides several more handy utility methods besides these; consult
 the Javadoc for details.
@@ -137,7 +148,7 @@ A couple of methods dealing with possibly-null `String` values are provided in
 *   [`nullToEmpty(String)`]
 
 We would like to emphasize that these methods are primarily for interfacing with
-unpleasant APIs that equate null strings and empty strings. Every time _you_
+unpleasant APIs that equate null strings and empty strings. Every time *you*
 write code that conflates null strings and empty strings, the Guava team weeps.
 (If null strings and empty strings mean actively different things, that's
 better, but treating them as the same thing is a disturbingly common code

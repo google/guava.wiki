@@ -2,7 +2,7 @@
 
 ## Overview
 
-The _primitive_ types of Java are the basic types:
+The *primitive* types of Java are the basic types:
 
 *   `byte`
 *   `short`
@@ -13,8 +13,8 @@ The _primitive_ types of Java are the basic types:
 *   `char`
 *   `boolean`
 
-**_Before searching Guava for a method, you should check if it is in [`Arrays`]
-or the corresponding JDK wrapper type, e.g. [`Integer`]._**
+***Before searching Guava for a method, you should check if it is in [`Arrays`]
+or the corresponding JDK wrapper type, e.g. [`Integer`].***
 
 These types cannot be used as objects or as type parameters to generic types,
 which means that many general-purpose utilities cannot be applied to them. Guava
@@ -58,26 +58,54 @@ Primitive arrays are the most efficient way (in both memory and performance) to
 work with primitive types in aggregate. Guava provides a variety of utilities to
 work with these methods.
 
-Signature                                        | Description                                                                                                        | Collection analogue                      | Availability
-:----------------------------------------------- | :----------------------------------------------------------------------------------------------------------------- | :--------------------------------------- | :-----------
-`List<Wrapper> asList(prim... backingArray)`     | Wraps a primitive array as a `List` of the corresponding wrapper type.                                             | [`Arrays.asList`]                        | Sign-independent`*`
-`prim[] toArray(Collection<Wrapper> collection)` | Copies a collection into a new `prim[]`. This method is as thread-safe as `collection.toArray()`.                  | [`Collection.toArray()`]                 | Sign-independent
-`prim[] concat(prim[]... arrays)`                | Concatenate several primitive arrays.                                                                              | [`Iterables.concat`]                     | Sign-independent
-`boolean contains(prim[] array, prim target)`    | Determines if the specified element is in the specified array.                                                     | [`Collection.contains`]                  | Sign-independent
-`int indexOf(prim[] array, prim target)`         | Finds the index of the first appearance of the value `target` in `array`, or returns `-1` if no such value exists. | [`List.indexOf`]                         | Sign-independent
-`int lastIndexOf(prim[] array, prim target)`     | Finds the index of the last appearance of the value `target` in `array`, or returns `-1` if no such value exists.  | [`List.lastIndexOf`]                     | Sign-independent
-`prim min(prim... array)`                        | Returns the minimum _element_ of the array.                                                                        | [`Collections.min`]                      | Sign-dependent`**`
-`prim max(prim... array)`                        | Returns the maximum _element_ of the array.                                                                        | [`Collections.max`]                      | Sign-dependent
-`String join(String separator, prim... array)`   | Constructs a string containing the elements of `array`, separated by `separator`.                                  | [`Joiner.on(separator).join`]            | Sign-dependent
-`Comparator<prim[]> lexicographicalComparator()` | A comparator which compares primitive arrays lexicographically.                                                    | [`Ordering.natural().lexicographical()`] | Sign-dependent
+| Signature                    | Description             | Collection analogue                      | Availability        |
+| :--------------------------- | :---------------------- | :--------------------------------------- | :------------------ |
+| `List<Wrapper>               | Wraps a primitive array | [`Arrays.asList`]                        | Sign-independent`*` |
+: asList(prim...               : as a `List` of the      :                                          :                     :
+: backingArray)`               : corresponding wrapper   :                                          :                     :
+:                              : type.                   :                                          :                     :
+| `prim[]                      | Copies a collection     | [`Collection.toArray()`]                 | Sign-independent    |
+: toArray(Collection<Wrapper>  : into a new `prim[]`.    :                                          :                     :
+: collection)`                 : This method is as       :                                          :                     :
+:                              : thread-safe as          :                                          :                     :
+:                              : `collection.toArray()`. :                                          :                     :
+| `prim[] concat(prim[]...     | Concatenate several     | [`Iterables.concat`]                     | Sign-independent    |
+: arrays)`                     : primitive arrays.       :                                          :                     :
+| `boolean contains(prim[]     | Determines if the       | [`Collection.contains`]                  | Sign-independent    |
+: array, prim target)`         : specified element is in :                                          :                     :
+:                              : the specified array.    :                                          :                     :
+| `int indexOf(prim[] array,   | Finds the index of the  | [`List.indexOf`]                         | Sign-independent    |
+: prim target)`                : first appearance of the :                                          :                     :
+:                              : value `target` in       :                                          :                     :
+:                              : `array`, or returns     :                                          :                     :
+:                              : `-1` if no such value   :                                          :                     :
+:                              : exists.                 :                                          :                     :
+| `int lastIndexOf(prim[]      | Finds the index of the  | [`List.lastIndexOf`]                     | Sign-independent    |
+: array, prim target)`         : last appearance of the  :                                          :                     :
+:                              : value `target` in       :                                          :                     :
+:                              : `array`, or returns     :                                          :                     :
+:                              : `-1` if no such value   :                                          :                     :
+:                              : exists.                 :                                          :                     :
+| `prim min(prim... array)`    | Returns the minimum     | [`Collections.min`]                      | Sign-dependent`**`  |
+:                              : *element* of the array. :                                          :                     :
+| `prim max(prim... array)`    | Returns the maximum     | [`Collections.max`]                      | Sign-dependent      |
+:                              : *element* of the array. :                                          :                     :
+| `String join(String          | Constructs a string     | [`Joiner.on(separator).join`]            | Sign-dependent      |
+: separator, prim... array)`   : containing the elements :                                          :                     :
+:                              : of `array`, separated   :                                          :                     :
+:                              : by `separator`.         :                                          :                     :
+| `Comparator<prim[]>          | A comparator which      | [`Ordering.natural().lexicographical()`] | Sign-dependent      |
+: lexicographicalComparator()` : compares primitive      :                                          :                     :
+:                              : arrays                  :                                          :                     :
+:                              : lexicographically.      :                                          :                     :
 
 `*` Sign-independent methods are present in: `Bytes`, `Shorts`, `Ints`, `Longs`,
-`Floats`, `Doubles`, `Chars`, `Booleans`. _Not_ `UnsignedInts`, `UnsignedLongs`,
+`Floats`, `Doubles`, `Chars`, `Booleans`. *Not* `UnsignedInts`, `UnsignedLongs`,
 `SignedBytes`, or `UnsignedBytes`.
 
 `**` Sign-dependent methods are present in: `SignedBytes`, `UnsignedBytes`,
 `Shorts`, `Ints`, `Longs`, `Floats`, `Doubles`, `Chars`, `Booleans`,
-`UnsignedInts`, `UnsignedLongs`. _Not_ `Bytes`.
+`UnsignedInts`, `UnsignedLongs`. *Not* `Bytes`.
 
 ## General utility methods
 
@@ -86,14 +114,30 @@ these methods, however, have since become available in the JDK.
 
 | Signature              | Description                | Availability           |
 | :--------------------- | :------------------------- | :--------------------- |
-| `int compare(prim a, prim b)` | A traditional `Comparator.compare` method, but on the primitive types. _Provided in the JDK wrapper classes as of JDK 7._ | Sign-dependent |
-| `prim checkedCast(long value)` | Casts the specified value  to `prim`, _unless_ the specified value does not fit into a `prim`, in which case an `IllegalArgumentException` is thrown. | Sign-dependent for integral types only`*` |
-| `prim saturatedCast(long value)` | Casts the specified value to `prim`, unless the specified value does not fit into a `prim`, in which case the closest `prim` value is used. | Sign-dependent for integral types only |
+| `int compare(prim a,   | A traditional              | Sign-dependent         |
+: prim b)`               : `Comparator.compare`       :                        :
+:                        : method, but on the         :                        :
+:                        : primitive types. *Provided :                        :
+:                        : in the JDK wrapper classes :                        :
+:                        : as of JDK 7.*              :                        :
+| `prim checkedCast(long | Casts the specified value  | Sign-dependent for     |
+: value)`                : to `prim`, *unless* the    : integral types only`*` :
+:                        : specified value does not   :                        :
+:                        : fit into a `prim`, in      :                        :
+:                        : which case an              :                        :
+:                        : `IllegalArgumentException` :                        :
+:                        : is thrown.                 :                        :
+| `prim                  | Casts the specified value  | Sign-dependent for     |
+: saturatedCast(long     : to `prim`, unless the      : integral types only    :
+: value)`                : specified value does not   :                        :
+:                        : fit into a `prim`, in      :                        :
+:                        : which case the closest     :                        :
+:                        : `prim` value is used.      :                        :
 
 `*`Here, integral types include `byte`, `short`, `int`, `long`. Integral types
-do _not_ include `char`, `boolean`, `float`, or `double`.
+do *not* include `char`, `boolean`, `float`, or `double`.
 
-_Note:_ Rounding from `double` is provided in
+*Note:* Rounding from `double` is provided in
 `com.google.common.math.DoubleMath`, and supports a variety of rounding modes.
 See [the article](https://github.com/google/guava/wiki/MathExplained) for
 details.
@@ -104,12 +148,24 @@ Guava provides methods to convert primitive types to and from byte array
 representations **in big-endian order**. All methods are sign-independent,
 except that `Booleans` provides none of these methods.
 
-| Signature                               | Description                            |
-| :-------------------------------------- | :------------------------------------- |
-| `int BYTES`                             | Constant representing the number of bytes needed to represent a `prim` value. |
-| `prim fromByteArray(byte[] bytes)`      | Returns the `prim` value whose big-endian representation is the first `Prims.BYTES` bytes in the array `bytes`. Throws an `IllegalArgumentException` if `bytes.length <= Prims.BYTES`. |
-| `prim fromBytes(byte b1, ..., byte bk)` | Takes `Prims.BYTES` byte arguments. Returns the `prim` value whose byte representation is the specified bytes in big-endian order. |
-| `byte[] toByteArray(prim value)`        | Returns an array containing the big-endian byte representation of `value`. |
+| Signature                          | Description                            |
+| :--------------------------------- | :------------------------------------- |
+| `int BYTES`                        | Constant representing the number of    |
+:                                    : bytes needed to represent a `prim`     :
+:                                    : value.                                 :
+| `prim fromByteArray(byte[] bytes)` | Returns the `prim` value whose         |
+:                                    : big-endian representation is the first :
+:                                    : `Prims.BYTES` bytes in the array       :
+:                                    : `bytes`. Throws an                     :
+:                                    : `IllegalArgumentException` if          :
+:                                    : `bytes.length <= Prims.BYTES`.         :
+| `prim fromBytes(byte b1, ..., byte | Takes `Prims.BYTES` byte arguments.    |
+: bk)`                               : Returns the `prim` value whose byte    :
+:                                    : representation is the specified bytes  :
+:                                    : in big-endian order.                   :
+| `byte[] toByteArray(prim value)`   | Returns an array containing the        |
+:                                    : big-endian byte representation of      :
+:                                    : `value`.                               :
 
 ## Unsigned support
 
@@ -127,12 +183,23 @@ performance penalty.
 
 These methods' signed analogues are provided in the wrapper classes in the JDK.
 
-| Signature                                 | Explanation                     |
-| :---------------------------------------- | :------------------------------ |
-| [`int UnsignedInts.parseUnsignedInt(String)`]<br/>[`long UnsignedLongs.parseUnsignedLong(String)`] | Parses an unsigned value from a string in base 10. |
-| [`int UnsignedInts.parseUnsignedInt(String string, int radix)`]<br/>[`long UnsignedLongs.parseUnsignedLong(String string, int radix)`] | Parses an unsigned value from a string in the specified base. |
-| [`String UnsignedInts.toString(int)`]<br/>[`String UnsignedLongs.toString(long)`] | Returns a string representation of the unsigned value in base 10. |
-| [`String UnsignedInts.toString(int value, int radix)`]<br/>[`String UnsignedLongs.toString(long value, int radix)`] | Returns a string representation of the unsigned value in the specified base. |
+| Signature                                          | Explanation            |
+| :------------------------------------------------- | :--------------------- |
+| [`int                                              | Parses an unsigned     |
+: UnsignedInts.parseUnsignedInt(String)`]<br/>[`long : value from a string in :
+: UnsignedLongs.parseUnsignedLong(String)`]          : base 10.               :
+| [`int UnsignedInts.parseUnsignedInt(String string, | Parses an unsigned     |
+: int radix)`]<br/>[`long                            : value from a string in :
+: UnsignedLongs.parseUnsignedLong(String string, int : the specified base.    :
+: radix)`]                                           :                        :
+| [`String UnsignedInts.toString(int)`]<br/>[`String | Returns a string       |
+: UnsignedLongs.toString(long)`]                     : representation of the  :
+:                                                    : unsigned value in      :
+:                                                    : base 10.               :
+| [`String UnsignedInts.toString(int value, int      | Returns a string       |
+: radix)`]<br/>[`String UnsignedLongs.toString(long  : representation of the  :
+: value, int radix)`]                                : unsigned value in the  :
+:                                                    : specified base.        :
 
 ### Wrapper
 
@@ -141,12 +208,26 @@ use and conversion easier.
 
 | Signature                            | Explanation                           |
 | :----------------------------------- | :------------------------------------ |
-| `UnsignedPrim plus(UnsignedPrim)`, `minus`, `times`, `dividedBy`, `mod` | Simple arithmetic operations. |                                 :
-| `UnsignedPrim valueOf(BigInteger)`   | Returns the value from a `BigInteger` as an `UnsignedPrim`, or throw an `IAE` if the specified `BigInteger` is negative or does not fit. |
-| `UnsignedPrim valueOf(long)`         | Returns the value from the `long` as an `UnsignedPrim`, or throw an `IAE` if the specified `long` is negative or does not fit. |
-| `UnsignedPrim fromPrimBits(prim value)` | View the given value as unsigned. For example, `UnsignedInteger.fromIntBits(1 << 31)` has the value 2<sup>31</sup>, even though `1 << 31` is negative as an `int`. |
-| `BigInteger bigIntegerValue()`       | Get the value of this `UnsignedPrim` as a `BigInteger`. |
-| `toString()`, `toString(int radix)`  | Returns a string representation of this unsigned value. |
+| `UnsignedPrim plus(UnsignedPrim)`,   | Simple arithmetic operations.         |
+: `minus`, `times`, `dividedBy`, `mod` :                                       :
+| `UnsignedPrim valueOf(BigInteger)`   | Returns the value from a `BigInteger` |
+:                                      : as an `UnsignedPrim`, or throw an     :
+:                                      : `IAE` if the specified `BigInteger`   :
+:                                      : is negative or does not fit.          :
+| `UnsignedPrim valueOf(long)`         | Returns the value from the `long` as  |
+:                                      : an `UnsignedPrim`, or throw an `IAE`  :
+:                                      : if the specified `long` is negative   :
+:                                      : or does not fit.                      :
+| `UnsignedPrim fromPrimBits(prim      | View the given value as unsigned. For |
+: value)`                              : example,                              :
+:                                      : `UnsignedInteger.fromIntBits(1 <<     :
+:                                      : 31)` has the value 2<sup>31</sup>,    :
+:                                      : even though `1 << 31` is negative as  :
+:                                      : an `int`.                             :
+| `BigInteger bigIntegerValue()`       | Get the value of this `UnsignedPrim`  |
+:                                      : as a `BigInteger`.                    :
+| `toString()`, `toString(int radix)`  | Returns a string representation of    |
+:                                      : this unsigned value.                  :
 
 [`Arrays`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/Arrays.html
 [`Integer`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/lang/Integer.html

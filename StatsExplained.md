@@ -13,6 +13,7 @@ variations may be accepted; check Javadoc for full details.)
 Links to named classes are given at the [bottom](#links) of the page.
 
 <a name="mean"></a>
+
 ## Mean (only) of existing values
 
 ```java
@@ -22,6 +23,7 @@ double mean = doubleStream.average().getAsDouble();
 ```
 
 <a name="max"></a>
+
 ## Maximum (only) of existing values (ditto for minimum)
 
 ```java
@@ -41,6 +43,7 @@ double max = Ordering.natural().max(iterableOfDouble);
 ```
 
 <a name="sum"></a>
+
 ## Sum (only) of existing values
 
 ```java
@@ -52,6 +55,7 @@ double sum = Stats.of(values).sum();
 ```
 
 <a name="mean_max"></a>
+
 ## Both mean and maximum of existing values
 
 ```java
@@ -65,6 +69,7 @@ double max = stats.max();
 ```
 
 <a name="stddev"></a>
+
 ## Standard deviation of existing values
 
 Choose between `populationStandardDeviation` and `sampleStandardDeviation`; see
@@ -80,6 +85,7 @@ double stddev = primitiveStream.collect(toStats()).populationStandardDeviation()
 (The `toStats()` method is statically imported from `Stats`.)
 
 <a name="accumulate"></a>
+
 ## Mean and sample standard deviation of incoming values
 
 This approach is useful when you don't want to store up all the values in
@@ -101,6 +107,7 @@ double stddev = accum.sampleStandardDeviation();
 ```
 
 <a name="median"></a>
+
 ## Median (only) of existing values
 
 ```java
@@ -108,6 +115,7 @@ double median = Quantiles.median().compute(values);
 ```
 
 <a name="percentile"></a>
+
 ## 95th percentile of existing values
 
 ```java
@@ -115,6 +123,7 @@ double percentile95 = Quantiles.percentiles().index(95).compute(values);
 ```
 
 <a name="percentiles"></a>
+
 ## Find the 90th, 99th, and 99.9th percentile
 
 ```java
@@ -124,6 +133,7 @@ double p99 = largeValues.get(990); // for example
 ```
 
 <a name="correlation"></a>
+
 ## Find the statistical correlation between two sets of values
 
 ```java
@@ -138,6 +148,7 @@ double correl = accum.pearsonsCorrelationCoefficient();
 ```
 
 <a name="linear"></a>
+
 ## Find a linear approximation for a set of ordered pairs
 
 ```java
@@ -155,6 +166,7 @@ double estimateXWhenYEquals5 = bestFit.inverse().transform(5);
 ```
 
 <a name="links"></a>
+
 ## Links to classes used in these examples
 
 *   [`Arrays`]

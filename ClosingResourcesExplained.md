@@ -60,11 +60,11 @@ still has the same issues with exceptions as above.
 There's an important difference between input and output streams when it comes
 to closing resources.
 
-With _input_ stream, an error that occurs when attempting to close the stream is
+With *input* stream, an error that occurs when attempting to close the stream is
 unlikely to be significant to your program: you're done with it, you've read
 everything you need.
 
-With _output_ streams, exceptions thrown when closing the stream must be treated
+With *output* streams, exceptions thrown when closing the stream must be treated
 as just as significant as exceptions thrown when actually using the stream. The
 reason for this is that output streams may buffer data that is written to them
 and need to flush buffered data to the underlying output sink when `close()` is
@@ -88,17 +88,17 @@ try (InputStream in = openInputStream();
 ```
 
 Both streams will automatically be closed at the end of the `try` block, and if
-multiple exceptions are thrown, the first exception thrown will _suppress_ the
+multiple exceptions are thrown, the first exception thrown will *suppress* the
 other two, and the stack traces of all the exceptions will be present in the
 single exception thrown from the `try` block. It's easy, it fixes all the
 problems, use it!
 
 ## Sources and Sinks
 
-`ByteSource` and `CharSource` represent readable _sources_ of binary and
+`ByteSource` and `CharSource` represent readable *sources* of binary and
 character data, respectively. `ByteSink` and `CharSink` represent writable
-_sinks_ for binary and character data, respectively. All should be able to open
-multiple _independent_ streams (e.g. `InputStream` or `Writer`) for reading from
+*sinks* for binary and character data, respectively. All should be able to open
+multiple *independent* streams (e.g. `InputStream` or `Writer`) for reading from
 or writing to them.
 
 When possible, creating an implementation of one of these types (or using a

@@ -33,8 +33,8 @@ real-world use cases for a proposed feature. Maybe we can't think of an
 application for some feature &mdash; but you came across one just yesterday, or
 this new feature would make your current project massively easier.
 
-Join [guava-discuss] for general discussion about Guava, and [guava-issues]
-to follow Guava issues, feature requests, and discussions.
+Join [guava-discuss] for general discussion about Guava, and [guava-issues] to
+follow Guava issues, feature requests, and discussions.
 
 ## Feature Requests
 
@@ -158,8 +158,11 @@ code for review.
 
 [guava-discuss]: https://groups.google.com/forum/?fromgroups#!forum/guava-discuss
 [guava-issues]: https://groups.google.com/forum/?fromgroups#!forum/guava-issues
+
 [utility times ubiquity]: PhilosophyExplained#utility-times-ubiquity
 [utility]: PhilosophyExplained#utility
+
 [Google Individual CLA]: https://developers.google.com/open-source/cla/individual
 [Google Corporate CLA]: https://developers.google.com/open-source/cla/corporate
+
 [contributor-set-up]: ContributorSetUp

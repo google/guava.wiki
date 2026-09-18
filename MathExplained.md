@@ -36,22 +36,22 @@ BigInteger sideLength = BigIntegerMath.sqrt(area, CEILING);
 *   These utilities are already exhaustively tested for unusual overflow
     conditions. Overflow semantics, if relevant, are clearly specified in the
     associated documentation. When a precondition fails, it fails fast.
-*   They have been benchmarked and optimized.
-    While performance inevitably varies depending on particular hardware
-    details, their speed is competitive with -- and in some cases, significantly
-    better than -- analogous functions in Apache Commons `MathUtils`.
-*   They are designed to encourage readable, correct
-    programming habits. The meaning of `IntMath.log2(x, CEILING)` is unambiguous
-    and obvious even on a casual read-through. The meaning of `32 -
-    Integer.numberOfLeadingZeros(x - 1)` is not.
+*   They have been benchmarked and optimized. While performance inevitably
+    varies depending on particular hardware details, their speed is competitive
+    with -- and in some cases, significantly better than -- analogous functions
+    in Apache Commons `MathUtils`.
+*   They are designed to encourage readable, correct programming habits. The
+    meaning of `IntMath.log2(x, CEILING)` is unambiguous and obvious even on a
+    casual read-through. The meaning of `32 - Integer.numberOfLeadingZeros(x -
+    1)` is not.
 
-_Note: these utilities are not especially compatible with GWT, nor are
-they optimized for GWT, due to differing overflow logic._
+*Note: these utilities are not especially compatible with GWT, nor are they
+optimized for GWT, due to differing overflow logic.*
 
 ## Math on Integral Types
 
-These utilities deal primarily with three integral types: `int`, `long`,
-and `BigInteger`. The math utilities on these types are conveniently named
+These utilities deal primarily with three integral types: `int`, `long`, and
+`BigInteger`. The math utilities on these types are conveniently named
 [`IntMath`], [`LongMath`], and [`BigIntegerMath`].
 
 ### Checked Arithmetic
@@ -94,12 +94,17 @@ CEILING)` is completely unambiguous even on a casual read-through.
 Additionally, each of these functions internally use only integer arithmetic,
 except in constructing initial approximations for use in `sqrt`.
 
-| Operation         | `IntMath`          | `LongMath`      | `BigIntegerMath`     |
-| :---------------- | :----------------- | :-------------- | :------------------- |
-| Division          | [`divide(int, int, RoundingMode)`] | [`divide(long, long, RoundingMode)`] | [`divide(BigInteger, BigInteger, RoundingMode)`] |
-| Base-2 logarithm  | [`log2(int, RoundingMode)`] | [`log2(long, RoundingMode)`] | [`log2(BigInteger, RoundingMode)`] |
-| Base-10 logarithm | [`log10(int, RoundingMode)`] | [`log10(long, RoundingMode)`] | [`log10(BigInteger, RoundingMode)`] |
-| Square root       | [`sqrt(int, RoundingMode)`] | [`sqrt(long, RoundingMode)`] | [`sqrt(BigInteger, RoundingMode)`] |
+| Operation   | `IntMath`          | `LongMath`      | `BigIntegerMath`     |
+| :---------- | :----------------- | :-------------- | :------------------- |
+| Division    | [`divide(int, int, | [`divide(long,  | [`divide(BigInteger, |
+:             : RoundingMode)`]    : long,           : BigInteger,          :
+:             :                    : RoundingMode)`] : RoundingMode)`]      :
+| Base-2      | [`log2(int,        | [`log2(long,    | [`log2(BigInteger,   |
+: logarithm   : RoundingMode)`]    : RoundingMode)`] : RoundingMode)`]      :
+| Base-10     | [`log10(int,       | [`log10(long,   | [`log10(BigInteger,  |
+: logarithm   : RoundingMode)`]    : RoundingMode)`] : RoundingMode)`]      :
+| Square root | [`sqrt(int,        | [`sqrt(long,    | [`sqrt(BigInteger,   |
+:             : RoundingMode)`]    : RoundingMode)`] : RoundingMode)`]      :
 
 ```java
 BigIntegerMath.sqrt(BigInteger.TEN.pow(99), RoundingMode.HALF_EVEN);
@@ -124,13 +129,23 @@ Binomial coefficient (returns `MAX_VALUE` if too big) | [`binomial(int, int)`][`
 Floating point arithmetic is pretty thoroughly covered by the JDK, but we added
 a few useful methods to [`DoubleMath`].
 
-| Method                                | Description                           |
-| :------------------------------------ | :------------------------------------ |
-| [`isMathematicalInteger(double)`]     | Tests if the input is finite and an  exact integer. |
-| [`roundToInt(double, RoundingMode)`]  | Rounds the specified number and casts it to an int, if it fits into an int, failing fast otherwise. |
-| [`roundToLong(double, RoundingMode)`] | Rounds the specified number and casts it to a long, if it fits into a long, failing fast otherwise. |
-| [`roundToBigInteger(double, RoundingMode)`] | Rounds the specified number to a `BigInteger`, if it is finite, failing fast otherwise. |
-| [`log2(double, RoundingMode)`]       | Takes the base-2 logarithm, and rounds to an `int` using the specified `RoundingMode`. Faster than `Math.log(double)`. |
+| Method                               | Description                           |
+| :----------------------------------- | :------------------------------------ |
+| [`isMathematicalInteger(double)`]    | Tests if the input is finite and an   |
+:                                      : exact integer.                        :
+| [`roundToInt(double, RoundingMode)`] | Rounds the specified number and casts |
+:                                      : it to an int, if it fits into an int, :
+:                                      : failing fast otherwise.               :
+| [`roundToLong(double,                | Rounds the specified number and casts |
+: RoundingMode)`]                      : it to a long, if it fits into a long, :
+:                                      : failing fast otherwise.               :
+| [`roundToBigInteger(double,          | Rounds the specified number to a      |
+: RoundingMode)`]                      : `BigInteger`, if it is finite,        :
+:                                      : failing fast otherwise.               :
+| [`log2(double, RoundingMode)`]       | Takes the base-2 logarithm, and       |
+:                                      : rounds to an `int` using the          :
+:                                      : specified `RoundingMode`. Faster than :
+:                                      : `Math.log(double)`.                   :
 
 [`BigIntegerMath`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/math/BigIntegerMath.html
 [`DoubleMath`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/math/DoubleMath.html

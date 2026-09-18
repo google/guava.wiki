@@ -11,19 +11,26 @@ the utility classes [`ByteStreams`] and [`CharStreams`].
 
 Most Guava stream-related utilities deal with an entire stream at a time and/or
 handle buffering themselves for efficiency. Also note that Guava methods that
-take a stream do _not_ close the stream: closing streams is generally the
+take a stream do *not* close the stream: closing streams is generally the
 responsibility of the code that opens the stream.
 
 Some of the methods provided by these classes include:
 
-| **`ByteStreams`**                                   | **`CharStreams`**                      |
-| :-------------------------------------------------- | :------------------------------------- |
-| [`byte[] toByteArray(InputStream)`][ByteStreams.toByteArray] | [`String toString(Readable)`] |
-| N/A                                                 | [`List<String> readLines(Readable)`]   |
-| [`long copy(InputStream, OutputStream)`]            | [`long copy(Readable, Appendable)`]    |
-| [`void readFully(InputStream, byte[])`][ByteStreams.readFully] | N/A                         |
-| [`void skipFully(InputStream, long)`]               | [`void skipFully(Reader, long)`]       |
-| [`OutputStream nullOutputStream()`]                 | [`Writer nullWriter()`]                |
+| **`ByteStreams`**                                   | **`CharStreams`**     |
+| :-------------------------------------------------- | :-------------------- |
+| [`byte[]                                            | [`String              |
+: toByteArray(InputStream)`][ByteStreams.toByteArray] : toString(Readable)`]  :
+| N/A                                                 | [`List<String>        |
+:                                                     : readLines(Readable)`] :
+| [`long copy(InputStream, OutputStream)`]            | [`long copy(Readable, |
+:                                                     : Appendable)`]         :
+| [`void readFully(InputStream,                       | N/A                   |
+: byte[])`][ByteStreams.readFully]                    :                       :
+| [`void skipFully(InputStream, long)`]               | [`void                |
+:                                                     : skipFully(Reader,     :
+:                                                     : long)`]               :
+| [`OutputStream nullOutputStream()`]                 | [`Writer              |
+:                                                     : nullWriter()`]        :
 
 ## Sources and sinks
 
@@ -31,7 +38,7 @@ It's common to create I/O utility methods that help you to avoid dealing with
 streams at all when doing basic operations. For example, Guava has
 `Files.toByteArray(File)` and `Files.write(File, byte[])`. However, you end up
 with similar methods scattered all over, each dealing with a different kind of
-_source_ of data or _sink_ to which data can be written. For example, Guava has
+*source* of data or *sink* to which data can be written. For example, Guava has
 `Resources.toByteArray(URL)` which does the same thing as
 `Files.toByteArray(File)`, but using a `URL` as the source of data rather than a
 file.
@@ -72,7 +79,7 @@ In addition, you can extend the source and sink classes yourself to create new
 implementations.
 
 **Note:** While it can be tempting to create a source or sink that wraps an
-_open_ stream (such as an `InputStream`), this should be avoided. Your
+*open* stream (such as an `InputStream`), this should be avoided. Your
 source/sink should instead open a new stream each time its `openStream()` method
 is called. This allows the source or sink to control the full lifecycle of that
 stream and allows it to be usable multiple times rather that becoming unusable
@@ -108,27 +115,32 @@ These methods are all named:
 
 ##### Source operations
 
-| **`ByteSource`**                          | **`CharSource`**                          |
-| :---------------------------------------- | :---------------------------------------- |
-| [`byte[] read()`][ByteSource.read]        | [`String read()`]                         |
-| N/A                                       | [`ImmutableList<String> readLines()`]     |
-| N/A                                       | [`String readFirstLine()`]                |
-| [`long copyTo(ByteSink)`]                 | [`long copyTo(CharSink)`]                 |
-| [`long copyTo(OutputStream)`]             | [`long copyTo(Appendable)`]               |
-| [`Optional<Long> sizeIfKnown()`]          | [`Optional<Long> lengthIfKnown()`]        |
-| [`long size()`]                           | [`long length()`]                         |
-| [`boolean isEmpty()`][ByteSource.isEmpty] | [`boolean isEmpty()`][CharSource.isEmpty] |
-| [`boolean contentEquals(ByteSource)`]     | N/A                                       |
-| [`HashCode hash(HashFunction)`]           | N/A                                       |
+| **`ByteSource`**                   | **`CharSource`**                      |
+| :--------------------------------- | :------------------------------------ |
+| [`byte[] read()`][ByteSource.read] | [`String read()`]                     |
+| N/A                                | [`ImmutableList<String> readLines()`] |
+| N/A                                | [`String readFirstLine()`]            |
+| [`long copyTo(ByteSink)`]          | [`long copyTo(CharSink)`]             |
+| [`long copyTo(OutputStream)`]      | [`long copyTo(Appendable)`]           |
+| [`Optional<Long> sizeIfKnown()`]   | [`Optional<Long> lengthIfKnown()`]    |
+| [`long size()`]                    | [`long length()`]                     |
+| [`boolean                          | [`boolean                             |
+: isEmpty()`][ByteSource.isEmpty]    : isEmpty()`][CharSource.isEmpty]       :
+| [`boolean                          | N/A                                   |
+: contentEquals(ByteSource)`]        :                                       :
+| [`HashCode hash(HashFunction)`]    | N/A                                   |
 
 ##### Sink operations
 
-| **`ByteSink`**                         | **`CharSink`**                                                |
-| :------------------------------------- | :------------------------------------------------------------ |
-| [`void write(byte[])`][ByteSink.write] | [`void write(CharSequence)`]                                  |
-| [`long writeFrom(InputStream)`]        | [`long writeFrom(Readable)`]                                  |
-| N/A                                    | [`void writeLines(Iterable<? extends CharSequence>)`]         |
-| N/A                                    | [`void writeLines(Iterable<? extends CharSequence>, String)`] |
+| **`ByteSink`**                  | **`CharSink`**                       |
+| :------------------------------ | :----------------------------------- |
+| [`void                          | [`void write(CharSequence)`]         |
+: write(byte[])`][ByteSink.write] :                                      :
+| [`long writeFrom(InputStream)`] | [`long writeFrom(Readable)`]         |
+| N/A                             | [`void writeLines(Iterable<? extends |
+:                                 : CharSequence>)`]                     :
+| N/A                             | [`void writeLines(Iterable<? extends |
+:                                 : CharSequence>, String)`]             :
 
 #### Examples
 
@@ -156,13 +168,19 @@ Resources.asByteSource(url).copyTo(Files.asByteSink(file));
 In addition to methods for creating file sources and sinks, the `Files` class
 contains a number of convenience methods that you might be interested in.
 
-| Method                              | Description                                                       |
-| :---------------------------------- | :---------------------------------------------------------------- |
-| [`createParentDirs(File)`]          | Creates necessary but nonexistent parent directories of the file. |
-| [`getFileExtension(String)`]        | Gets the file extension of the file described by the path.        |
-| [`getNameWithoutExtension(String)`] | Gets the name of the file with its extension removed              |
-| [`simplifyPath(String)`]            | Cleans up the path. Not always consistent with your filesystem; test carefully! |
-| [`fileTraverser()`]                 | Returns a `Traverser` that can traverse file trees                |
+| Method                              | Description                           |
+| :---------------------------------- | :------------------------------------ |
+| [`createParentDirs(File)`]          | Creates necessary but nonexistent     |
+:                                     : parent directories of the file.       :
+| [`getFileExtension(String)`]        | Gets the file extension of the file   |
+:                                     : described by the path.                :
+| [`getNameWithoutExtension(String)`] | Gets the name of the file with its    |
+:                                     : extension removed                     :
+| [`simplifyPath(String)`]            | Cleans up the path. Not always        |
+:                                     : consistent with your filesystem; test :
+:                                     : carefully!                            :
+| [`fileTraverser()`]                 | Returns a `Traverser` that can        |
+:                                     : traverse file trees                   :
 
 [`ByteStreams`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/io/ByteStreams.html
 [`CharStreams`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/io/CharStreams.html

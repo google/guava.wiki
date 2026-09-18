@@ -1,6 +1,6 @@
 # Conditional Failures
 
-A _conditional failure_, or _runtime check_, is any code that throws an
+A *conditional failure*, or *runtime check*, is any code that throws an
 exception if and only if a boolean condition holds. Of course, such code is
 prevalent in well-designed software. This page provides an overview of the
 common kinds of such checks.
@@ -18,10 +18,10 @@ A **precondition check** ensures that the caller of a public method has obeyed
 the requirements of the method's specification. For example, a `sqrt` function
 may accept only nonnegative arguments.
 
-A conventional **assertion** is a check that should only fail if the _class
-itself_ (that contains the check) is broken in some way. (In some cases this can
+A conventional **assertion** is a check that should only fail if the *class
+itself* (that contains the check) is broken in some way. (In some cases this can
 extend to the package.) These can take various forms including postconditions,
-class invariants, and _internal_ preconditions (on non-public methods).
+class invariants, and *internal* preconditions (on non-public methods).
 
 A **verification check** is used when you lack high confidence that an API you
 consume will meet its (real or implied) specification. It's easiest to
@@ -46,19 +46,28 @@ this case the caller isn't expected to have known better. It's similar to a
 verification check, but failure of the dependency is not unexpected. For
 example, trying to read a line from a file when end-of-file has already been
 reached is no one's fault; simply an exceptional result. Use a checked or
-unchecked exception according to the advice in _Effective Java, Second Edition_
+unchecked exception according to the advice in *Effective Java, Second Edition*
 Item 58, page 244.
 
 ### Summary
 
-| Kind of check | The throwing method is saying... | Commonly indicated with... |
-|:--------------|:---------------------------------|:------------------|
-| [Precondition] | "You messed up (caller)."        | [`IllegalArgumentException`], [`IllegalStateException`] |
-| Assertion     | "I messed up."                   | [`assert`], [`AssertionError`] |
-| [Verification]  | "Someone I depend on messed up." | [`VerifyException`] |
-| Test assertion | "The code I'm testing messed up." | [`assertThat`], [`assertEquals`], [`AssertionError`] |
-| Impossible condition | "What the? the world is messed up!" | [`AssertionError`] |
-| Exceptional result | "No one messed up, exactly (at least in this VM)." | other checked or unchecked exceptions |
+| Kind of check        | The throwing method   | Commonly indicated with...    |
+:                      : is saying...          :                               :
+| :------------------- | :-------------------- | :---------------------------- |
+| [Precondition]       | "You messed up        | [`IllegalArgumentException`], |
+:                      : (caller)."            : [`IllegalStateException`]     :
+| Assertion            | "I messed up."        | [`assert`],                   |
+:                      :                       : [`AssertionError`]            :
+| [Verification]       | "Someone I depend on  | [`VerifyException`]           |
+:                      : messed up."           :                               :
+| Test assertion       | "The code I'm testing | [`assertThat`],               |
+:                      : messed up."           : [`assertEquals`],             :
+:                      :                       : [`AssertionError`]            :
+| Impossible condition | "What the? the world  | [`AssertionError`]            |
+:                      : is messed up!"        :                               :
+| Exceptional result   | "No one messed up,    | other checked or unchecked    |
+:                      : exactly (at least in  : exceptions                    :
+:                      : this VM)."            :                               :
 
 ### It's not the condition itself, it's the context
 

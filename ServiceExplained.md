@@ -20,11 +20,11 @@ The normal lifecycle of a `Service` is
 A stopped service may not be restarted. If the service fails where starting,
 running, or stopping, it goes into state [`Service.State.FAILED`][FAILED].
 
-A service can be started _asynchronously_ using [`startAsync()`] if the service
+A service can be started *asynchronously* using [`startAsync()`] if the service
 is [`NEW`][NEW]. So you should structure your application to have a unique place
 where each service is started.
 
-Stopping the service is analogous, using the _asynchronous_ [`stopAsync()`]
+Stopping the service is analogous, using the *asynchronous* [`stopAsync()`]
 method. But unlike [`startAsync()`], it is safe to call this method multiple
 times. This is to make it possible to handle races that may occur when shutting
 down services.
@@ -32,20 +32,20 @@ down services.
 Service also provides several methods to wait for service transitions to
 complete.
 
-*   _asynchronously_ using [`addListener()`]. `addListener()` allows you to add
+*   *asynchronously* using [`addListener()`]. `addListener()` allows you to add
     a [`Service.Listener`] that will be invoked on every state transition of the
     service. N.B. if a service is not [`NEW`][NEW] when the listener is added,
-    then any state transitions that have already occurred will _not_ be replayed
+    then any state transitions that have already occurred will *not* be replayed
     on the listener.
-*   _synchronously_ using [`awaitRunning()`]. This is uninterruptible, throws no
+*   *synchronously* using [`awaitRunning()`]. This is uninterruptible, throws no
     checked exceptions, and returns once the service has finished starting. If
     the service fails to start, this throws an `IllegalStateException`.
     Similarly, [`awaitTerminated()`] waits for the service to reach a terminal
     state ([`TERMINATED`][TERMINATED] or [`FAILED`][FAILED]). Both methods also
     have overloads that allow timeouts to be specified.
 
-The [`Service`] interface is subtle and complicated. _We do not recommend
-implementing it directly_. Instead please use one of the abstract base classes
+The [`Service`] interface is subtle and complicated. *We do not recommend
+implementing it directly*. Instead please use one of the abstract base classes
 in guava as the base for your implementation. Each base class supports a
 specific threading model.
 
@@ -142,7 +142,7 @@ To implement `AbstractService` you must implement 2 methods.
     eventually call [`notifyStopped()`] if shutdown succeeded or
     [`notifyFailed()`] if shutdown failed.
 
-Your `doStart` and `doStop`, methods should be _fast_. If you need to do
+Your `doStart` and `doStop`, methods should be *fast*. If you need to do
 expensive initialization, such as reading files, opening network connections, or
 any operation that might block, you should consider moving that work to another
 thread.
@@ -167,7 +167,7 @@ collection of `Services`. Then you can manage them:
 Or inspect them:
 
 *   [`isHealthy()`] returns `true` if all services are `RUNNING`.
-*   [`servicesByState()`] returns a _consistent_ snapshot of all the services
+*   [`servicesByState()`] returns a *consistent* snapshot of all the services
     indexed by their state.
 *   [`startupTimes()`] returns a map from `Service` under management to how long
     it took for that service to start in milliseconds. The returned map is

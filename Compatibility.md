@@ -6,8 +6,8 @@ Starting with v21.0, Guava requires JDK 8. Starting with v22.0, Guava has an
 Android flavor as well, which you can use by appending `-android` to the version
 string when [building].
 
-It's especially important when using Guava in Android applications to [use
-ProGuard] to strip out the parts of Guava that aren't used. Guava is one of
+It's especially important when using Guava in Android applications to
+[use ProGuard] to strip out the parts of Guava that aren't used. Guava is one of
 the [most common][android-usage] dependencies for Android applications.
 
 ## Older JDKs
@@ -37,11 +37,11 @@ Sometimes we will add a more specific overload of an existing method. Code
 compiled against the old version of Guava will still run against the new version
 of Guava. Additionally, any code that compiles against the new version of Guava
 will also compile against the old version of Guava. However, code compiled
-against the new version of Guava might not _run_ against the old version because
+against the new version of Guava might not *run* against the old version because
 it may compile against the new overload.
 
-An example of this is [`MoreObjects.toStringHelper`], which originally
-accepted an Object but which now has `String` and `Class` overloads, as well.
+An example of this is [`MoreObjects.toStringHelper`], which originally accepted
+an Object but which now has `String` and `Class` overloads, as well.
 `Object.toStringHelper(anything)` compiles under any version of Guava, but if
 the static type of `anything` is `String` or `Class`, a compile against a recent
 Guava version will select a new overload.
@@ -58,7 +58,7 @@ Second, we sometimes replace a `@Beta` method with a version that returns a more
 specific type. In this case, code compiled against a version of Guava from
 before the change might not run against a version of Guava from after the
 change, and vice versa. However, code that compiles against the old version of
-Guava will _almost_ always compile against the new version of Guava. (The
+Guava will *almost* always compile against the new version of Guava. (The
 reverse is often true, too, when the code doesn't take advantage of the new
 return type.)
 

@@ -45,14 +45,14 @@ Obtaining a `Cache` is done using the `CacheBuilder` builder pattern as
 demonstrated by the example code above, but customizing your cache is the
 interesting part.
 
-_Note:_ If you do not need the features of a `Cache`, `ConcurrentHashMap` is
+*Note:* If you do not need the features of a `Cache`, `ConcurrentHashMap` is
 more memory-efficient -- but it is extremely difficult or impossible to
 duplicate most `Cache` features with any old `ConcurrentMap`.
 
 ## Population
 
-The first question to ask yourself about your cache is: is there some _sensible
-default_ function to load or compute a value associated with a key? If so, you
+The first question to ask yourself about your cache is: is there some *sensible
+default* function to load or compute a value associated with a key? If so, you
 should use a `CacheLoader`. If not, or if you need to override the default, but
 you still want atomic "get-if-absent-compute" semantics, you should pass a
 `Callable` into a `get` call. Elements can be inserted directly, using
@@ -88,7 +88,7 @@ The canonical way to query a `LoadingCache` is with the method [`get(K)`]. This
 will either return an already cached value, or else use the cache's
 `CacheLoader` to atomically load a new value into the cache. Because
 `CacheLoader` might throw an `Exception`, `LoadingCache.get(K)` throws
-`ExecutionException`. (If the cache loader throws an _unchecked_ exception,
+`ExecutionException`. (If the cache loader throws an *unchecked* exception,
 `get(K)` will throw an `UncheckedExecutionException` wrapping it.) You can also
 choose to use `getUnchecked(K)`, which wraps all exceptions in
 `UncheckedExecutionException`, but this may lead to surprising behavior if the
@@ -162,7 +162,7 @@ values into the underlying cache.
 
 ## Eviction
 
-The cold hard reality is that we almost _certainly_ don't have enough memory to
+The cold hard reality is that we almost *certainly* don't have enough memory to
 cache everything we could cache. You must decide: when is it not worth keeping a
 cache entry? Guava provides three basic types of eviction: size-based eviction,
 time-based eviction, and reference-based eviction.
@@ -171,7 +171,7 @@ time-based eviction, and reference-based eviction.
 
 If your cache should not grow beyond a certain size, just use
 [`CacheBuilder.maximumSize(long)`]. The cache will try to evict entries that
-haven't been used recently or very often. _Warning_: the cache may evict entries
+haven't been used recently or very often. *Warning*: the cache may evict entries
 before this limit is exceeded -- typically when the cache size is approaching
 the limit.
 
@@ -239,7 +239,7 @@ entries, by using [weak references] for keys or values, and by using
     equality to compare values, instead of `equals()`.
 *   [`CacheBuilder.softValues()`] wraps values in soft references. Softly
     referenced objects are garbage-collected in a globally least-recently-used
-    manner, _in response to memory demand_. Because of the performance
+    manner, *in response to memory demand*. Because of the performance
     implications of using soft references, we generally recommend using the more
     predictable [maximum cache size][size-based eviction] instead. Use of
     `softValues()` will cause values to be compared using identity (`==`)
@@ -292,7 +292,7 @@ you have an expensive removal listener, use
 
 ### When Does Cleanup Happen?
 
-Caches built with `CacheBuilder` do _not_ perform cleanup and evict values
+Caches built with `CacheBuilder` do *not* perform cleanup and evict values
 "automatically," or instantly after a value expires, or anything of the sort.
 Instead, it performs small amounts of maintenance during write operations, or
 during occasional read operations if writes are rare.
@@ -357,7 +357,7 @@ LoadingCache<Key, Graph> graphs = CacheBuilder.newBuilder()
 
 Automatically timed refreshing can be added to a cache using
 [`CacheBuilder.refreshAfterWrite(long, TimeUnit)`]. In contrast to
-`expireAfterWrite`, `refreshAfterWrite` will make a key _eligible_ for refresh
+`expireAfterWrite`, `refreshAfterWrite` will make a key *eligible* for refresh
 after the specified duration, but a refresh will only be actually initiated when
 the entry is queried. (If `CacheLoader.reload` is implemented to be
 asynchronous, then the query will not be slowed down by the refresh.) So, for
@@ -388,7 +388,7 @@ applications.
 You can view any `Cache` as a `ConcurrentMap` using its `asMap` view, but how
 the `asMap` view interacts with the `Cache` requires some explanation.
 
-*   `cache.asMap()` contains all entries that are _currently loaded_ in the
+*   `cache.asMap()` contains all entries that are *currently loaded* in the
     cache. So, for example, `cache.asMap().keySet()` contains all the currently
     loaded keys.
 *   `asMap().get(key)` is essentially equivalent to `cache.getIfPresent(key)`,
@@ -426,11 +426,11 @@ wrapped in an `ExecutionException`.
 In principle, we could unwrap this exception for you. However, this forces all
 `LoadingCache` users to handle `InterruptedException`, even though the majority
 of `CacheLoader` implementations never throw it. Maybe that's still worthwhile
-when you consider that all _non-loading_ threads' waits could still be
+when you consider that all *non-loading* threads' waits could still be
 interrupted. But many caches are used only in a single thread. Their users must
 still catch the impossible `InterruptedException`. And even those users who
 share their caches across threads will be able to interrupt their `get` calls
-only _sometimes_, based on which thread happens to make a request first.
+only *sometimes*, based on which thread happens to make a request first.
 
 Our guiding principle in this decision is for the cache to behave as though all
 values are loaded in the calling thread. This principle makes it easy to

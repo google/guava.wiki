@@ -69,11 +69,13 @@ Range.lessThan(4.0); // double values strictly less than 4
 Additionally, Range instances can be constructed by passing the bound types
 explicitly:
 
-Range type                                   | Method
-:------------------------------------------- | :-----
-Bounded on both ends                         | [`range(C, BoundType, C, BoundType)`]
-Unbounded on top (`(a..+∞)` or `[a..+∞)`)    | [`downTo(C, BoundType)`]
-Unbounded on bottom (`(-∞..b)` or `(-∞..b]`) | [`upTo(C, BoundType)`]
+| Range type                        | Method                                |
+| :-------------------------------- | :------------------------------------ |
+| Bounded on both ends              | [`range(C, BoundType, C, BoundType)`] |
+| Unbounded on top (`(a..+∞)` or    | [`downTo(C, BoundType)`]              |
+: `[a..+∞)`)                        :                                       :
+| Unbounded on bottom (`(-∞..b)` or | [`upTo(C, BoundType)`]                |
+: `(-∞..b]`)                        :                                       :
 
 Here, [`BoundType`] is an enum containing the values `CLOSED` and `OPEN`.
 
@@ -86,8 +88,8 @@ Range.range(1, CLOSED, 4, OPEN); // another way of writing Range.closedOpen(1, 4
 
 The fundamental operation of a `Range` is its [`contains(C)`] methods, which
 behaves exactly as you might expect. Additionally, a `Range` may be used as a
-`Predicate`, and used in [functional idioms](functional). Any `Range`
-also supports `containsAll(Iterable<? extends C>)`.
+`Predicate`, and used in [functional idioms](functional). Any `Range` also
+supports `containsAll(Iterable<? extends C>)`.
 
 ```java
 Range.closed(1, 3).contains(2); // returns true

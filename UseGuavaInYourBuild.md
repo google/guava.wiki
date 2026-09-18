@@ -117,10 +117,10 @@ Or, if you don't use Guava directly, use [dependency management] to select the
 newest version of Guava for all your dependencies. However, this can fail in
 some cases:
 
--   One of your dependencies uses `@Beta` APIs against [our
-    warnings][important-warnings].
--   One of your dependencies uses a version of Guava from the days [when we were
-    still removing non-`@Beta` APIs][important-warnings].
+-   One of your dependencies uses `@Beta` APIs against
+    [our warnings][important-warnings].
+-   One of your dependencies uses a version of Guava from the days
+    [when we were still removing non-`@Beta` APIs][important-warnings].
 
 In these cases, you may be able to find an older version of Guava that satisfies
 all your dependencies. However, the only general solution is for all projects to
@@ -135,11 +135,11 @@ that we can prioritize better.
 
 Second, if you don't need to expose *Guava types* to users in your API (e.g.,
 expose a `public` method that returns `ImmutableList`), you can configure your
-build to *shade/relocate* Guava: You write your code against Guava as usual,
-and your build creates a private copy of Guava, rewrites your compiled code to
-use it, and includes it in your artifact. All you need is some Maven
-configuration like that shown below. Just substitute in a package of your own
-for `my.organization` in the `shadedPattern`:
+build to *shade/relocate* Guava: You write your code against Guava as usual, and
+your build creates a private copy of Guava, rewrites your compiled code to use
+it, and includes it in your artifact. All you need is some Maven configuration
+like that shown below. Just substitute in a package of your own for
+`my.organization` in the `shadedPattern`:
 
 ```xml
       <plugin>

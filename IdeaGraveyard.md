@@ -3,9 +3,9 @@
 The goal for this page is to flesh it out to contain a reasonably complete
 explanation of why we rejected each of these ideas.
 
-Something missing? [Search for an issue report, or file a new
-one.](https://github.com/google/guava/issues?q=is%3Aissue) Let us know on the
-issue discussion if you think an idea belongs here.
+Something missing?
+[Search for an issue report, or file a new one.](https://github.com/google/guava/issues?q=is%3Aissue)
+Let us know on the issue discussion if you think an idea belongs here.
 
 ## com.google.common.base
 
@@ -66,7 +66,7 @@ be better served in other ways.
 We realize there are many valid arguments in favor of throwing IAE on a null
 argument. In fact, if we had a time machine to go back >15 years, we might even
 try to push things in that direction. However, we have decided to stick with the
-JDK and _Effective Java_ preference of `NullPointerException`.
+JDK and *Effective Java* preference of `NullPointerException`.
 
 If you're steadfast in your belief that IAE is right, you still have
 `checkArgument(arg != null)`, just without the convenience of it returning
@@ -85,8 +85,8 @@ A CountingIterator has a variety of possible uses, and I saw most of them in
 going through our internal Google uses. Roughly from most common to least, they
 are:
 
-1) CountingIterator was used in our GXP templating system's [gxp:loop
-element](http://gxp.googlecode.com/svn/trunk/docs/gxp-ref.html#gxp:loop-element).
+1\) CountingIterator was used in our GXP templating system's
+[gxp:loop element](http://gxp.googlecode.com/svn/trunk/docs/gxp-ref.html#gxp:loop-element).
 It used to be difficult to count elements in GXP. `gxp:loop` has since been
 changed a while back to support a `key` attribute. It defines a variable in
 which the count is kept. This turns out to be much nicer:
@@ -176,8 +176,8 @@ ListIterator, which exposes nextIndex().
 5) CountingIterator can be defined as an `Iterator<Counted<E>>` so that it can
 be used as input to methods like transform(), filter(), and toMap(). However,
 such code tends to be unusually verbose as Java functional code goes. It's a
-candidate for [rewriting with a for()
-loop](https://github.com/google/guava/wiki/FunctionalExplained#caveats).
+candidate for
+[rewriting with a for() loop](https://github.com/google/guava/wiki/FunctionalExplained#caveats).
 
 One more thing that I discovered was some weirdness in how CountingIterator's
 getIndex() method behaves. The method's value is incremented at each call to
@@ -229,7 +229,7 @@ fast, safe, and provides many other advantages besides.
 See [issue 505](https://github.com/google/guava/issues/505).
 
 The biggest concern here is that too many operations become expensive,
-linear-time propositions. If you want to filter a list and get a _list_ back,
+linear-time propositions. If you want to filter a list and get a *list* back,
 and not just a `Collection` or an `Iterable`, you can use
 `ImmutableList.copyOf(Iterables.filter(list, predicate))`, which "states up
 front" what it's doing and how expensive it is.
@@ -287,7 +287,7 @@ persistent data structure as one which "always preserves the previous version of
 itself when it is modified." Efficient persistent data structures are a
 well-known area of research, and many sophisticated structures are known.
 
-Guava's immutable collections, on the other hand, are _not_ designed as
+Guava's immutable collections, on the other hand, are *not* designed as
 persistent data structures. They are designed to implement -- extremely
 efficiently, both in terms of CPU time and memory -- collections which do not
 change, in any way, after being built, and they aim to be at least as efficient
@@ -295,7 +295,7 @@ as the corresponding mutable collection types. Rewriting these data structures
 for persistence would entail significant constant-factor (or worse) overhead to
 the overwhelming majority of users of these types.
 
-While it might be possible to provide a parallel API to support _inefficiently_
+While it might be possible to provide a parallel API to support *inefficiently*
 modifying Guava immutable collections -- e.g. a method on `ImmutableList` to
 create a copied `ImmutableList` with a new element added -- we feel this is only
 likely to confuse users who expect those methods to have sublinear performance,

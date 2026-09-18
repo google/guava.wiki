@@ -1,6 +1,6 @@
 # Guava's Philosophy
 
-_In progress_
+*In progress*
 
 ## What Guava Is
 
@@ -9,7 +9,7 @@ utilities that Googlers use every day in their code. The Guava utilities have
 been carefully designed, tested, optimized and used in production at Google. You
 don't need to write them, test them, or optimize them: you can just use them.
 
-Guava is a _productivity multiplier_ for Java projects across the board: we aim
+Guava is a *productivity multiplier* for Java projects across the board: we aim
 to make working in the Java language more pleasant and more productive. The JDK
 utilities, e.g. the Collections API, have been widely adopted and have
 significantly simplified virtually all Java code. We hope to continue in that
@@ -36,7 +36,7 @@ We'd also like to mention that:
 *   Guava has staggering numbers of unit tests: as of July 2012, the guava-tests
     package includes over 286,000 individual test cases. Most of these are
     automatically generated, not written by hand, but Guava's test coverage is
-    _extremely_ thorough, especially for `com.google.common.collect`.
+    *extremely* thorough, especially for `com.google.common.collect`.
 *   Guava is under active development and has a strong, vocal, and involved user
     base.
 *   The best libraries seem obvious in retrospect, but achieving this state is
@@ -51,12 +51,12 @@ difficult, so we tend to hold off on adding features we're not sure about.
 users away from a failed feature ourselves.)
 
 <a name="utility-times-ubiquity"></a> Guava's primary metric when deciding
-whether to add a new feature is frequently summed up as _utility times
-ubiquity_.
+whether to add a new feature is frequently summed up as *utility times
+ubiquity*.
 
-<a name="utility"></a> A feature is said to have _utility_ when it represents a
+<a name="utility"></a> A feature is said to have *utility* when it represents a
 substantial improvement on the simplest available workaround. In principle,
-there is always _some_ workaround -- even if it's just writing that utility
+there is always *some* workaround -- even if it's just writing that utility
 method, or that data structure, yourself. On the other hand, adding a feature to
 Guava might
 
@@ -68,12 +68,12 @@ Guava might
 
 as compared to the available workarounds.
 
-<a name="ubiquity"></a> A feature has _ubiquity_ when there are a diverse range
+<a name="ubiquity"></a> A feature has *ubiquity* when there are a diverse range
 of use cases for it.
 
 When trying to estimate the ubiquity of a feature, we frequently use the Google
 internal code base as a reference: if not one project inside Google found a use
-for some code, then does _anybody_ really need that feature? Having such a large
+for some code, then does *anybody* really need that feature? Having such a large
 code base to examine gives us lots of data to work with...and it's always nice
 to be able to cite hard numbers.
 
@@ -83,7 +83,7 @@ their product.
 
 A few general design principles Guava aims for are:
 
-*   There should always be some use case for which the API is clearly the _best_
+*   There should always be some use case for which the API is clearly the *best*
     solution possible. If we're not sure this is the best API possible for the
     job, think about it until we are sure.
 *   The semantics of methods and classes should be obvious and intuitive from
@@ -114,7 +114,7 @@ reason, we will mark the component as @Beta. More details on this are below.
 
 ### Beta APIs
 
-Beta APIs represent Guava features that we aren't ready to freeze for _whatever_
+Beta APIs represent Guava features that we aren't ready to freeze for *whatever*
 reason: because the methods might not find enough users, because they might be
 moved, because their uses might be too narrow to include them in Guava.
 
@@ -127,22 +127,22 @@ at any time. If your code is a library itself (i.e. it is used on the CLASSPATH
 of users outside your own control), you should not use beta APIs, unless you
 repackage them (e.g. using [ProGuard]).
 
-All this said, @Beta features _tend_ to remain relatively stable. If we decide
+All this said, @Beta features *tend* to remain relatively stable. If we decide
 to delete a @Beta feature, we will typically deprecate it for one release before
 deleting it.
 
-On the other hand, if you want something taken out of @Beta, _file an issue._ We
+On the other hand, if you want something taken out of @Beta, *file an issue.* We
 generally promote features out of @Beta only when it's specifically requested,
 so if you don't ask, it won't happen.
 
 ### Non-Beta APIs
 
-APIs without `@Beta` will remain binary-compatible for the indefinite
-future. (Previously, we sometimes removed such APIs after a deprecation period.
-The last release to remove non-`@Beta` APIs was Guava 21.0.) Even `@Deprecated`
-APIs will remain (again, unless they are `@Beta`). We have no plans to start
-removing things again, but officially, we're leaving our options open in case
-of surprises (like, say, a serious security problem).
+APIs without `@Beta` will remain binary-compatible for the indefinite future.
+(Previously, we sometimes removed such APIs after a deprecation period. The last
+release to remove non-`@Beta` APIs was Guava 21.0.) Even `@Deprecated` APIs will
+remain (again, unless they are `@Beta`). We have no plans to start removing
+things again, but officially, we're leaving our options open in case of
+surprises (like, say, a serious security problem).
 
 ## Support and Feedback
 

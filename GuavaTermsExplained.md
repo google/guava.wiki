@@ -26,7 +26,7 @@ See [symmetric][] for the analogous property of relations.
 ## equal
 
 In referring to [privitives][], `p1` and `p2` are called equal if and only if
-`p1 == p2`. In referring to objects, _unless specified otherwise_, `a1` and `a2`
+`p1 == p2`. In referring to objects, *unless specified otherwise*, `a1` and `a2`
 are called equal if and only if `a1.equals(a2)`. When we intend identity
 equality we will clearly say, "the same instance as." (Range is an example of a
 class that specifies a different meaning for "equal".)
@@ -52,8 +52,8 @@ only advances the backing iterator when a new element is demanded.
 
 A [relation][] is said to be a **partial ordering** if it is [reflexive][],
 [transitive][], and [antisymmetric][]. If it also has the property that
-`a.relation(b) || b.relation(a)` for all `a` and `b`, it is a [total
-ordering][].
+`a.relation(b) || b.relation(a)` for all `a` and `b`, it is a
+[total ordering][].
 
 ## primitive
 
@@ -84,8 +84,8 @@ For example, when we say that a `Comparator` must define a total ordering, we
 mean that the relation `comparator.compare(a, b) <= 0` satisfies:
 
 *   `comparator.compare(a, b) <= 0 && comparator.compare(b, a) <= 0` does imply
-    that `comparator.compare(a, b) == 0`, and if the ordering is _consistent
-    with equals_, `a.equals(b)`.
+    that `comparator.compare(a, b) == 0`, and if the ordering is *consistent
+    with equals*, `a.equals(b)`.
 *   `comparator.compare(a, b) <= 0 && comparator.compare(b, c) <= 0` implies
     that `comparator.compare(a, c) <= 0`.
 *   For all `a, b`, `comparator.compare(a, b) <= 0 || comparator.compare(b, a)
