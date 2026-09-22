@@ -51,23 +51,14 @@ Item 58, page 244.
 
 ### Summary
 
-| Kind of check        | The throwing method   | Commonly indicated with...    |
-:                      : is saying...          :                               :
-| :------------------- | :-------------------- | :---------------------------- |
-| [Precondition]       | "You messed up        | [`IllegalArgumentException`], |
-:                      : (caller)."            : [`IllegalStateException`]     :
-| Assertion            | "I messed up."        | [`assert`],                   |
-:                      :                       : [`AssertionError`]            :
-| [Verification]       | "Someone I depend on  | [`VerifyException`]           |
-:                      : messed up."           :                               :
-| Test assertion       | "The code I'm testing | [`assertThat`],               |
-:                      : messed up."           : [`assertEquals`],             :
-:                      :                       : [`AssertionError`]            :
-| Impossible condition | "What the? the world  | [`AssertionError`]            |
-:                      : is messed up!"        :                               :
-| Exceptional result   | "No one messed up,    | other checked or unchecked    |
-:                      : exactly (at least in  : exceptions                    :
-:                      : this VM)."            :                               :
+| Kind of check | The throwing method is saying... | Commonly indicated with... |
+|:--------------|:---------------------------------|:------------------|
+| [Precondition] | "You messed up (caller)."        | [`IllegalArgumentException`], [`IllegalStateException`] |
+| Assertion     | "I messed up."                   | [`assert`], [`AssertionError`] |
+| [Verification]  | "Someone I depend on messed up." | [`VerifyException`] |
+| Test assertion | "The code I'm testing messed up." | [`assertThat`], [`assertEquals`], [`AssertionError`] |
+| Impossible condition | "What the? the world is messed up!" | [`AssertionError`] |
+| Exceptional result | "No one messed up, exactly (at least in this VM)." | other checked or unchecked exceptions |
 
 ### It's not the condition itself, it's the context
 

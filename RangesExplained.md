@@ -69,13 +69,11 @@ Range.lessThan(4.0); // double values strictly less than 4
 Additionally, Range instances can be constructed by passing the bound types
 explicitly:
 
-| Range type                        | Method                                |
-| :-------------------------------- | :------------------------------------ |
-| Bounded on both ends              | [`range(C, BoundType, C, BoundType)`] |
-| Unbounded on top (`(a..+∞)` or    | [`downTo(C, BoundType)`]              |
-: `[a..+∞)`)                        :                                       :
-| Unbounded on bottom (`(-∞..b)` or | [`upTo(C, BoundType)`]                |
-: `(-∞..b]`)                        :                                       :
+Range type                                   | Method
+:------------------------------------------- | :-----
+Bounded on both ends                         | [`range(C, BoundType, C, BoundType)`]
+Unbounded on top (`(a..+∞)` or `[a..+∞)`)    | [`downTo(C, BoundType)`]
+Unbounded on bottom (`(-∞..b)` or `(-∞..b]`) | [`upTo(C, BoundType)`]
 
 Here, [`BoundType`] is an enum containing the values `CLOSED` and `OPEN`.
 

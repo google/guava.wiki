@@ -114,50 +114,12 @@ callbacks. With slightly more work, we can "fan-in," or trigger a
 `ListenableFuture` to get computed as soon as several other futures have *all*
 finished: see [the implementation of `Futures.allAsList`] for an example.
 
-| Method                                              | Description         | See also                                     |
-| :-------------------------------------------------- | :------------------ | :------------------------------------------- |
-| [`transformAsync(ListenableFuture<A>,               | Returns a new       | [`transformAsync(ListenableFuture<A>,        |
-: AsyncFunction<A, B>, Executor)`]`*`                 : `ListenableFuture`  : AsyncFunction<A, B>)`]                       :
-:                                                     : whose result is the :                                              :
-:                                                     : product of applying :                                              :
-:                                                     : the given           :                                              :
-:                                                     : `AsyncFunction` to  :                                              :
-:                                                     : the result of the   :                                              :
-:                                                     : given               :                                              :
-:                                                     : `ListenableFuture`. :                                              :
-| [`transform(ListenableFuture<A>, Function<A, B>,    | Returns a new       | [`transform(ListenableFuture<A>, Function<A, |
-: Executor)`]                                         : `ListenableFuture`  : B>)`]                                        :
-:                                                     : whose result is the :                                              :
-:                                                     : product of applying :                                              :
-:                                                     : the given           :                                              :
-:                                                     : `Function` to the   :                                              :
-:                                                     : result of the given :                                              :
-:                                                     : `ListenableFuture`. :                                              :
-| [`allAsList(Iterable<ListenableFuture<V>>)`]        | Returns a           | [`allAsList(ListenableFuture<V>...)`]        |
-:                                                     : `ListenableFuture`  :                                              :
-:                                                     : whose value is a    :                                              :
-:                                                     : list containing the :                                              :
-:                                                     : values of each of   :                                              :
-:                                                     : the input futures,  :                                              :
-:                                                     : in order. If any of :                                              :
-:                                                     : the input futures   :                                              :
-:                                                     : fails or is         :                                              :
-:                                                     : cancelled, this     :                                              :
-:                                                     : future fails or is  :                                              :
-:                                                     : cancelled.          :                                              :
-| [`successfulAsList(Iterable<ListenableFuture<V>>)`] | Returns a           | [`successfulAsList(ListenableFuture<V>...)`] |
-:                                                     : `ListenableFuture`  :                                              :
-:                                                     : whose value is a    :                                              :
-:                                                     : list containing the :                                              :
-:                                                     : values of each of   :                                              :
-:                                                     : the successful      :                                              :
-:                                                     : input futures, in   :                                              :
-:                                                     : order. The values   :                                              :
-:                                                     : corresponding to    :                                              :
-:                                                     : failed or cancelled :                                              :
-:                                                     : futures are         :                                              :
-:                                                     : replaced with       :                                              :
-:                                                     : `null`.             :                                              :
+| Method | Description | See also |
+|:-------|:------------|:---------|
+| [`transformAsync(ListenableFuture<A>, AsyncFunction<A, B>, Executor)`]`*` | Returns a new `ListenableFuture` whose result is the product of applying the given `AsyncFunction` to the result of the given `ListenableFuture`.  | [`transformAsync(ListenableFuture<A>, AsyncFunction<A, B>)`] |
+| [`transform(ListenableFuture<A>, Function<A, B>, Executor)`] | Returns a new `ListenableFuture` whose result is the product of applying the given `Function` to the result of the given `ListenableFuture`. | [`transform(ListenableFuture<A>, Function<A, B>)`] |
+| [`allAsList(Iterable<ListenableFuture<V>>)`] | Returns a `ListenableFuture` whose value is a list containing the values of each of the input futures, in order.  If any of the input futures fails or is cancelled, this future fails or is cancelled. | [`allAsList(ListenableFuture<V>...)`] |
+| [`successfulAsList(Iterable<ListenableFuture<V>>)`] | Returns a `ListenableFuture` whose value is a list containing the values of each of the successful input futures, in order.  The values corresponding to failed or cancelled futures are replaced with `null`. | [`successfulAsList(ListenableFuture<V>...)`] |
 
 `*` An [`AsyncFunction<A, B>`] provides one method, `ListenableFuture<B> apply(A
 input)`. It can be used to asynchronously transform a value.

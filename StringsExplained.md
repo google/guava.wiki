@@ -194,14 +194,11 @@ Many needs can be satisfied by the provided `CharMatcher` factory methods:
 
 Other common ways to obtain a `CharMatcher` include:
 
-| Method                  | Description                                      |
-| :---------------------- | :----------------------------------------------- |
-| [`anyOf(CharSequence)`] | Specify all the characters you wish matched. For |
-:                         : example, `CharMatcher.anyOf("aeiou")` matches    :
-:                         : lowercase English vowels.                        :
-| [`is(char)`]            | Specify exactly one character to match.          |
-| [`inRange(char, char)`] | Specify a range of characters to match, e.g.     |
-:                         : `CharMatcher.inRange('a', 'z')`.                 :
+Method                  | Description
+:---------------------- | :----------
+[`anyOf(CharSequence)`] | Specify all the characters you wish matched. For example, `CharMatcher.anyOf("aeiou")` matches lowercase English vowels.
+[`is(char)`]            | Specify exactly one character to match.
+[`inRange(char, char)`] | Specify a range of characters to match, e.g. `CharMatcher.inRange('a', 'z')`.
 
 Additionally, `CharMatcher` has [`negate()`], [`and(CharMatcher)`], and
 [`or(CharMatcher)`]. These provide simple boolean operations on `CharMatcher`.
@@ -212,27 +209,14 @@ Additionally, `CharMatcher` has [`negate()`], [`and(CharMatcher)`], and
 the specified characters in any `CharSequence`. There are more methods provided
 than we can list here, but some of the most commonly used are:
 
-| Method                               | Description                           |
-| :----------------------------------- | :------------------------------------ |
-| [`collapseFrom(CharSequence, char)`] | Replace each group of consecutive     |
-:                                      : matched characters with the specified :
-:                                      : character. For example,               :
-:                                      : `WHITESPACE.collapseFrom(string, '    :
-:                                      : ')` collapses whitespaces down to a   :
-:                                      : single space.                         :
-| [`matchesAllOf(CharSequence)`]       | Test if this matcher matches all      |
-:                                      : characters in the sequence. For       :
-:                                      : example, `ASCII.matchesAllOf(string)` :
-:                                      : tests if all characters in the string :
-:                                      : are ASCII.                            :
-| [`removeFrom(CharSequence)`]         | Removes matching characters from the  |
-:                                      : sequence.                             :
-| [`retainFrom(CharSequence)`]         | Removes all non-matching characters   |
-:                                      : from the sequence.                    :
-| [`trimFrom(CharSequence)`]           | Removes leading and trailing matching |
-:                                      : characters.                           :
-| [`replaceFrom(CharSequence,          | Replace matching characters with a    |
-: CharSequence)`]                      : given sequence.                       :
+Method                                      | Description
+:------------------------------------------ | :----------
+[`collapseFrom(CharSequence, char)`]        | Replace each group of consecutive matched characters with the specified character. For example, `WHITESPACE.collapseFrom(string, ' ')` collapses whitespaces down to a single space.
+[`matchesAllOf(CharSequence)`]              | Test if this matcher matches all characters in the sequence. For example, `ASCII.matchesAllOf(string)` tests if all characters in the string are ASCII.
+[`removeFrom(CharSequence)`]                | Removes matching characters from the sequence.
+[`retainFrom(CharSequence)`]                | Removes all non-matching characters from the sequence.
+[`trimFrom(CharSequence)`]                  | Removes leading and trailing matching characters.
+[`replaceFrom(CharSequence, CharSequence)`] | Replace matching characters with a given sequence.
 
 (Note: all of these methods return a `String`, except for `matchesAllOf`, which
 returns a `boolean`.)

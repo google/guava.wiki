@@ -15,17 +15,14 @@ Implementation               | `add`  | `add(i, elem)` | `remove(i)` | `contains
 
 ## `Set`
 
-| Implementation        | `add`  | `remove` | `contains` | Iteration | `size` |
-| :-------------------- | :----- | :------- | :--------- | :-------- | :----- |
-| `HashSet` (JDK)       | *O(1)* | *O(1)*   | *O(1)*     | *O(max    | *O(1)* |
-:                       :        :          :            : n)* `*`   :        :
-| `LinkedHashSet` (JDK) | *O(1)* | *O(1)*   | *O(1)*     | *O(n)*    | *O(1)* |
-| `TreeSet` (JDK)       | *O(log | *O(log   | *O(log n)* | *O(n)*    | *O(1)* |
-:                       : n)*    : n)*      :            :           : `**`   :
-| `CopyOnWriteArraySet` | *O(n)* | *O(n)*   | *O(n)*     | *O(n)*    | *O(1)* |
-: (JDK)                 :        :          :            :           :        :
-| `ImmutableSet`        | N/A    | N/A      | *O(1)*     | *O(n)*    | *O(1)* |
-| `ImmutableSortedSet`  | N/A    | N/A      | *O(log n)* | *O(n)*    | *O(1)* |
+Implementation              | `add`      | `remove`   | `contains` | Iteration      | `size`
+:-------------------------- | :--------- | :--------- | :--------- | :------------- | :-----
+`HashSet` (JDK)             | *O(1)*     | *O(1)*     | *O(1)*     | *O(max n)* `*` | *O(1)*
+`LinkedHashSet` (JDK)       | *O(1)*     | *O(1)*     | *O(1)*     | *O(n)*         | *O(1)*
+`TreeSet` (JDK)             | *O(log n)* | *O(log n)* | *O(log n)* | *O(n)*         | *O(1)* `**`
+`CopyOnWriteArraySet` (JDK) | *O(n)*     | *O(n)*     | *O(n)*     | *O(n)*         | *O(1)*
+`ImmutableSet`              | N/A        | N/A        | *O(1)*     | *O(n)*         | *O(1)*
+`ImmutableSortedSet`        | N/A        | N/A        | *O(log n)* | *O(n)*         | *O(1)*
 
 `*` `HashSet` iteration takes time proportional to the maximum number of
 elements the `HashSet` has ever had, not proportional to the current number of

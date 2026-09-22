@@ -85,34 +85,23 @@ We list some of the most common `Optional` operations here.
 
 Each of these are static methods on `Optional`.
 
-| Method                       | Description                                   |
-| :--------------------------- | :-------------------------------------------- |
-| [`Optional.of(T)`]           | Make an Optional containing the given         |
-:                              : non-null value, or fail fast on null.         :
-| [`Optional.absent()`]        | Return an absent Optional of some type.       |
-| [`Optional.fromNullable(T)`] | Turn the given possibly-null reference into   |
-:                              : an Optional, treating non-null as present and :
-:                              : null as absent.                               :
+Method                       | Description
+:--------------------------- | :----------
+[`Optional.of(T)`]           | Make an Optional containing the given non-null value, or fail fast on null.
+[`Optional.absent()`]        | Return an absent Optional of some type.
+[`Optional.fromNullable(T)`] | Turn the given possibly-null reference into an Optional, treating non-null as present and null as absent.
 
 ### Query methods
 
 Each of these are non-static methods on a particular `Optional<T>` value.
 
-| Method                  | Description                                       |
-| :---------------------- | :------------------------------------------------ |
-| [`boolean isPresent()`] | Returns `true` if this `Optional` contains a      |
-:                         : non-null instance.                                :
-| [`T get()`]             | Returns the contained `T` instance, which must be |
-:                         : present; otherwise, throws an                     :
-:                         : `IllegalStateException`.                          :
-| [`T or(T)`]             | Returns the present value in this `Optional`, or  |
-:                         : if there is none, returns the specified default.  :
-| [`T orNull()`]          | Returns the present value in this `Optional`, or  |
-:                         : if there is none, returns `null`. The inverse     :
-:                         : operation of `fromNullable`.                      :
-| [`Set<T> asSet()`]      | Returns an immutable singleton `Set` containing   |
-:                         : the instance in this `Optional`, if there is one, :
-:                         : or otherwise an empty immutable set.              :
+Method                  | Description
+:---------------------- | :----------
+[`boolean isPresent()`] | Returns `true` if this `Optional` contains a non-null instance.
+[`T get()`]             | Returns the contained `T` instance, which must be present; otherwise, throws an `IllegalStateException`.
+[`T or(T)`]             | Returns the present value in this `Optional`, or if there is none, returns the specified default.
+[`T orNull()`]          | Returns the present value in this `Optional`, or if there is none, returns `null`. The inverse operation of `fromNullable`.
+[`Set<T> asSet()`]      | Returns an immutable singleton `Set` containing the instance in this `Optional`, if there is one, or otherwise an empty immutable set.
 
 `Optional` provides several more handy utility methods besides these; consult
 the Javadoc for details.

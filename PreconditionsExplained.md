@@ -24,67 +24,14 @@ checkArgument(numChildren >= 0, "numChildren (%s) cannot be negative", numChildr
 checkArgument(i < j, "Expected i < j, but %s >= %s", i, j);
 ```
 
-| Signature (not including   | Description           | Exception thrown on failure |
-: extra args)                :                       :                             :
-| :------------------------- | :-------------------- | :-------------------------- |
-| [`checkArgument(boolean)`] | Checks that the       | `IllegalArgumentException`  |
-:                            : `boolean` is `true`.  :                             :
-:                            : Use for validating    :                             :
-:                            : arguments to methods. :                             :
-| [`checkNotNull(T)`]        | Checks that the value | `NullPointerException`      |
-:                            : is not null. Returns  :                             :
-:                            : the value directly,   :                             :
-:                            : so you can use        :                             :
-:                            : `checkNotNull(value)` :                             :
-:                            : inline.               :                             :
-| [`checkState(boolean)`]    | Checks some state of  | `IllegalStateException`     |
-:                            : the object, not       :                             :
-:                            : dependent on the      :                             :
-:                            : method arguments. For :                             :
-:                            : example, an           :                             :
-:                            : `Iterator` might use  :                             :
-:                            : this to check that    :                             :
-:                            : `next` has been       :                             :
-:                            : called before any     :                             :
-:                            : call to `remove`.     :                             :
-| [`checkElementIndex(int    | Checks that `index`   | `IndexOutOfBoundsException` |
-: index, int size)`]         : is a valid *element*  :                             :
-:                            : index into a list,    :                             :
-:                            : string, or array with :                             :
-:                            : the specified size.   :                             :
-:                            : An element index may  :                             :
-:                            : range from 0          :                             :
-:                            : inclusive to `size`   :                             :
-:                            : **exclusive**. You    :                             :
-:                            : don't pass the list,  :                             :
-:                            : string, or array      :                             :
-:                            : directly; you just    :                             :
-:                            : pass its              :                             :
-:                            : size.<br>Returns      :                             :
-:                            : `index`.              :                             :
-| [`checkPositionIndex(int   | Checks that `index`   | `IndexOutOfBoundsException` |
-: index, int size)`]         : is a valid *position* :                             :
-:                            : index into a list,    :                             :
-:                            : string, or array with :                             :
-:                            : the specified size. A :                             :
-:                            : position index may    :                             :
-:                            : range from 0          :                             :
-:                            : inclusive to `size`   :                             :
-:                            : **inclusive**. You    :                             :
-:                            : don't pass the list,  :                             :
-:                            : string, or array      :                             :
-:                            : directly; you just    :                             :
-:                            : pass its              :                             :
-:                            : size.<br>Returns      :                             :
-:                            : `index`.              :                             :
-| [`checkPositionIndexes(int | Checks that `start`   | `IndexOutOfBoundsException` |
-: start, int end, int        : and `end` are both in :                             :
-: size)`]                    : the range `[0, size]` :                             :
-:                            : (and that `end` is at :                             :
-:                            : least as large as     :                             :
-:                            : `start`). Comes with  :                             :
-:                            : its own error         :                             :
-:                            : message.              :                             :
+Signature (not including extra args)                   | Description                                                                                                                                                                                                                                                                 | Exception thrown on failure
+:----------------------------------------------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :--------------------------
+[`checkArgument(boolean)`]                             | Checks that the `boolean` is `true`. Use for validating arguments to methods.                                                                                                                                                                                               | `IllegalArgumentException`
+[`checkNotNull(T)`]                                    | Checks that the value is not null. Returns the value directly, so you can use `checkNotNull(value)` inline.                                                                                                                                                                 | `NullPointerException`
+[`checkState(boolean)`]                                | Checks some state of the object, not dependent on the method arguments. For example, an `Iterator` might use this to check that `next` has been called before any call to `remove`.                                                                                         | `IllegalStateException`
+[`checkElementIndex(int index, int size)`]             | Checks that `index` is a valid _element_ index into a list, string, or array with the specified size. An element index may range from 0 inclusive to `size` **exclusive**. You don't pass the list, string, or array directly; you just pass its size.<br>Returns `index`.  | `IndexOutOfBoundsException`
+[`checkPositionIndex(int index, int size)`]            | Checks that `index` is a valid _position_ index into a list, string, or array with the specified size. A position index may range from 0 inclusive to `size` **inclusive**. You don't pass the list, string, or array directly; you just pass its size.<br>Returns `index`. | `IndexOutOfBoundsException`
+[`checkPositionIndexes(int start, int end, int size)`] | Checks that `start` and `end` are both in the range `[0, size]` (and that `end` is at least as large as `start`). Comes with its own error message.                                                                                                                              | `IndexOutOfBoundsException`
 
 We preferred rolling our own preconditions checks over e.g. the comparable
 utilities from Apache Commons for a few reasons. Briefly:

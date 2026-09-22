@@ -31,14 +31,10 @@ if (failure != null) {
 
 Here are quick summaries of the propagation methods provided by Guava:
 
-| Signature                            | Explanation                           |
-| :----------------------------------- | :------------------------------------ |
-| [`void throwIfInstanceOf(Throwable,  | Propagates the throwable as-is, if    |
-: Class<X extends Exception>) throws   : and only if it is an instance of `X`. :
-: X`]                                  :                                       :
-| [`void throwIfUnchecked(Throwable)`] | Throws `throwable` as-is only if it   |
-:                                      : is a `RuntimeException` or an         :
-:                                      : `Error`.                              :
+| Signature                                                                    | Explanation                                                                         |
+| :--------------------------------------------------------------------------- | :---------------------------------------------------------------------------------- |
+| [`void throwIfInstanceOf(Throwable, Class<X extends Exception>) throws X`]   | Propagates the throwable as-is, if and only if it is an instance of `X`.            |
+| [`void throwIfUnchecked(Throwable)`]                                         | Throws `throwable` as-is only if it is a `RuntimeException` or an `Error`.          |
 
 NOTE: We deprecated [`Throwables.propagate(Throwable)`] in v20.0.
 [Read about why](https://github.com/google/guava/wiki/Why-we-deprecated-Throwables.propagate).
