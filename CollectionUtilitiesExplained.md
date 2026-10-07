@@ -553,7 +553,7 @@ however, using [`ImmutableTable`] instead in most cases.
 *   [`unmodifiableTable`]
 *   [`unmodifiableRowSortedTable`]
 
-[`java.util.Collections`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/Collections.html
+[`java.util.Collections`]: https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/Collections.html
 [`Collections2`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Collections2.html
 [`Lists`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Lists.html
 [`Sets`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Sets.html
@@ -696,8 +696,8 @@ however, using [`ImmutableTable`] instead in most cases.
 [`unmodifiableRowSortedTable`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Tables.html#unmodifiableRowSortedTable(com.google.common.collect.RowSortedTable)
 [`Comparators.max(a, b)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Comparators.html#max(T,T)
 [`Comparators.max(a, b, cmp)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Comparators.html#max(T,T,java.util.Comparator)
-[`Math.max(a, b)`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/lang/Math.html#max(long,long)
+[`Math.max(a, b)`]: https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/Math.html#max(long,long)
 [`Longs.max(a, b, c)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/Longs.html#max(long...)
 [`Ints.max(a, b, c)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/Ints.html#max(int...)
-[`Collections.max(asList(a, b, c))`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/Collections.html#max(java.util.Collection)
-[`Collections.max(asList(a, b, c), cmp)`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/Collections.html#max(java.util.Collection,java.util.Comparator)
+[`Collections.max(asList(a, b, c))`]: https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/Collections.html#max(java.util.Collection)
+[`Collections.max(asList(a, b, c), cmp)`]: https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/Collections.html#max(java.util.Collection,java.util.Comparator)

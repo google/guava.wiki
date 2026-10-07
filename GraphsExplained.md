@@ -1000,10 +1000,10 @@ the greatest impact.
     recent additions such as [`Traverser`] and immutable graph builders. He also
     has a major influence on the future direction of the project.
 
-[`Comparable`]: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Comparable.html
-[`Comparator`]: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Comparator.html
-[`Iterable`]: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Iterable.html
-[`Object.hashCode()`]: https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#hashCode()
+[`Comparable`]: https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/Comparable.html
+[`Comparator`]: https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/Comparator.html
+[`Iterable`]: https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/Iterable.html
+[`Object.hashCode()`]: https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/lang/Object.html#hashCode()
 [`ImmutableSet`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/ImmutableSet.html
 [`Iterables`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/collect/Iterables.html
 [`ElementOrder.stable()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/graph/ElementOrder.html#stable()

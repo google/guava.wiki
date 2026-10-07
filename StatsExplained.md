@@ -184,13 +184,13 @@ double estimateXWhenYEquals5 = bestFit.inverse().transform(5);
 *   [`StatsAccumulator`]
 *   [`Streams`]
 
-[`Arrays`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/Arrays.html
-[`Collections`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/Collections.html
+[`Arrays`]: https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/Arrays.html
+[`Collections`]: https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/Collections.html
 
 [`Doubles`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/Doubles.html
 
-[`DoubleStream`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/stream/DoubleStream.html
-[`DoubleSummaryStatistics`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/DoubleSummaryStatistics.html
+[`DoubleStream`]: https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/stream/DoubleStream.html
+[`DoubleSummaryStatistics`]: https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/util/DoubleSummaryStatistics.html
 
 [`ImmutableIntArray`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/primitives/ImmutableIntArray.html
 [`LinearTransformation`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/math/LinearTransformation.html

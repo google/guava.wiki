@@ -311,7 +311,7 @@ class.
 [`retainFrom(CharSequence)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/CharMatcher.html#retainFrom(java.lang.CharSequence)
 [`trimFrom(CharSequence)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/CharMatcher.html#trimFrom(java.lang.CharSequence)
 [`replaceFrom(CharSequence, CharSequence)`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/CharMatcher.html#replaceFrom(java.lang.CharSequence,java.lang.CharSequence)
-[`StandardCharsets`]: https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/nio/charset/StandardCharsets.html
+[`StandardCharsets`]: https://docs.oracle.com/en/java/javase/27/docs/api/java.base/java/nio/charset/StandardCharsets.html
 [`LOWER_CAMEL`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/CaseFormat.html#LOWER_CAMEL
 [`LOWER_HYPHEN`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/CaseFormat.html#LOWER_HYPHEN
 [`LOWER_UNDERSCORE`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/base/CaseFormat.html#LOWER_UNDERSCORE
