@@ -275,7 +275,9 @@ ImmutableGraph<Country> countryAdjacencyGraph =
     *   calling the static methods `directed()` or `undirected()`. Each Graph
         instance that the `Builder` provides will be directed or undirected.
     *   calling the static method `from()`, which gives you a `Builder` based on
-        an existing graph instance.
+        the properties of an existing graph instance (without copying its nodes
+        or edges; to copy its contents as well, use [`Graphs.copyOf()`] or
+        `Immutable*.copyOf()`).
 *   After you've created your `Builder` instance, you can optionally specify
     other characteristics and capabilities.
 *   Building mutable graphs
@@ -352,6 +354,10 @@ guarantee* that it will not be mutated by the caller, as (if it is in fact a
 provide a contractual guarantee that a graph which is a method parameter or
 return value cannot be modified, you should use the `Immutable` implementations;
 more on this below.
+
+You can create an instance of a `Mutable*` type either with the corresponding
+`Builder` (e.g., `GraphBuilder.directed().build()`) or by creating a mutable
+copy of an existing graph with [`Graphs.copyOf()`].
 
 ### `Immutable*` implementations
 
@@ -1024,5 +1030,6 @@ the greatest impact.
 [`Files.fileTraverser()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/io/Files.html#fileTraverser()
 [`MoreFiles.fileTraverser()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/io/MoreFiles.html#fileTraverser()
 [`Graphs.java`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/graph/Graphs.html
+[`Graphs.copyOf()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/graph/Graphs.html#copyOf(com.google.common.graph.Graph)
 [`Graphs.transpose()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/graph/Graphs.html#transpose(com.google.common.graph.Graph)
 [`Graphs.transitiveClosure()`]: https://guava.dev/releases/snapshot-jre/api/docs/com/google/common/graph/Graphs.html#transitiveClosure(com.google.common.graph.Graph)
